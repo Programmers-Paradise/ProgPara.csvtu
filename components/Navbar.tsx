@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { CodeBracketsIcon } from "@/components/Icons";
+import Image from "next/image";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -48,9 +49,9 @@ export function Navbar() {
           {/* Brand logo tag inside nav */}
           <a
             href="#home"
-            className="flex items-center gap-2 font-mono text-xs font-black tracking-widest text-[#7C3AED] bg-white/10 px-3.5 py-1 rounded-md hover:text-white transition-colors"
+            className="flex items-center gap-2.5 font-mono text-xs font-black tracking-widest text-[#7C3AED] bg-white/10 px-3.5 py-1.5 rounded-lg hover:text-white transition-colors"
           >
-            <CodeBracketsIcon className="w-4 h-4 text-[#7C3AED]" />
+            <Image src="/ppts.png" alt="PPTS Logo" width={24} height={24} className="w-6 h-6 object-contain" />
             <span>PROGPARA//</span>
           </a>
 

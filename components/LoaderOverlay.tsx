@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WrenchIcon, CodeBracketsIcon } from "@/components/Icons";
+import Image from "next/image";
 
 interface LoaderOverlayProps {
   onEnter?: () => void;
@@ -240,11 +241,18 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
           </span>
         </div>
 
-        {/* Title matching shared image */}
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#1A1C1A] uppercase font-sans">
-          PROGPARA <br />
-          <span className="text-[#7C3AED]">TECHNICAL SOCIETY</span>
-        </h1>
+        {/* PPTS Logo Image replacing middle text */}
+        <div className="relative mt-20 mb-4 py-2 flex items-center justify-center">
+          <div className="absolute inset-0 bg-[#7C3AED]/15 rounded-full blur-2xl animate-pulse" />
+          <Image
+            src="/ppts-3.png"
+            alt="Programmers Paradise Technical Society (PPTS)"
+            width={240}
+            height={240}
+            priority
+            className="relative z-10 w-44 sm:w-56 h-auto object-contain drop-shadow-[0_0_20px_rgba(124,58,237,0.4)]"
+          />
+        </div>
 
         {/* Progress % */}
         <p className="font-mono text-2xl sm:text-3xl font-bold text-[#7C3AED]">

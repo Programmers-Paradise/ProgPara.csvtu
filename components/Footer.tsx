@@ -7,6 +7,7 @@ import {
   GithubIcon,
   CodeBracketsIcon,
 } from "@/components/Icons";
+import Image from "next/image";
 
 export function Footer() {
   const quickLinks = [
@@ -39,8 +40,8 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-[#7C3AED]/20">
           {/* Brand Info */}
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 font-mono text-xs font-black tracking-widest text-[#7C3AED] bg-[#1A1729] px-3 py-1 rounded-md border border-[#7C3AED]/30 w-fit">
-              <CodeBracketsIcon className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <div className="flex items-center gap-2 font-mono text-xs font-black tracking-widest text-[#7C3AED] bg-[#1A1729] px-3.5 py-1.5 rounded-lg border border-[#7C3AED]/30 w-fit">
+              <Image src="/ppts.png" alt="PPTS Logo" width={20} height={20} className="w-5 h-5 object-contain" />
               <span>PROGPARA // CSVTU</span>
             </div>
             <h3 className="text-lg font-black uppercase text-[#F5F3FF] tracking-tight">
