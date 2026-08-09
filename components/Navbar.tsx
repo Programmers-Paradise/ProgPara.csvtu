@@ -11,6 +11,7 @@ export function Navbar() {
   const navItems = [
     { label: "Home", href: "#home" },
     { label: "Team", href: "#team" },
+    { label: "Clubs", href: "#clubs" },
     { label: "Projects", href: "#projects" },
     { label: "About Us", href: "#about" },
     { label: "Events", href: "#events" },

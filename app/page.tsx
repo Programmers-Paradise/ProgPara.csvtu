@@ -5,6 +5,7 @@ import { LoaderOverlay } from "@/components/LoaderOverlay";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { TeamSection } from "@/components/TeamSection";
+import { ClubsSection } from "@/components/ClubsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { AboutSection } from "@/components/AboutSection";
 import { EventsSection } from "@/components/EventsSection";
@@ -31,6 +32,7 @@ export default function Home() {
         <div className="w-full flex flex-col items-center gap-12 sm:gap-16 pt-4">
           <HeroSection />
           <TeamSection />
+          <ClubsSection />
           <ProjectsSection />
           <AboutSection />
           <EventsSection />
