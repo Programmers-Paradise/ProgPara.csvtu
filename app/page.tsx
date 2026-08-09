@@ -1,0 +1,43 @@
+"use client";
+
+import { ZoomBackground } from "@/components/ZoomBackground";
+import { LoaderOverlay } from "@/components/LoaderOverlay";
+import { Navbar } from "@/components/Navbar";
+import { HeroSection } from "@/components/HeroSection";
+import { TeamSection } from "@/components/TeamSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
+import { AboutSection } from "@/components/AboutSection";
+import { EventsSection } from "@/components/EventsSection";
+import { GallerySection } from "@/components/GallerySection";
+import { Footer } from "@/components/Footer";
+import { CustomCursor } from "@/components/CustomCursor";
+
+export default function Home() {
+  return (
+    <main className="relative min-h-screen w-full flex flex-col items-center overflow-x-hidden">
+      {/* Custom Spring Follower Cursor */}
+      <CustomCursor />
+
+      {/* Background zoom on scroll */}
+      <ZoomBackground />
+
+      {/* Interactive canvas loading screen */}
+      <LoaderOverlay />
+
+      {/* Main page content wrapper */}
+      <div className="relative z-10 w-full flex flex-col items-center">
+        <Navbar />
+
+        <div className="w-full flex flex-col items-center gap-12 sm:gap-16 pt-4">
+          <HeroSection />
+          <TeamSection />
+          <ProjectsSection />
+          <AboutSection />
+          <EventsSection />
+          <GallerySection />
+          <Footer />
+        </div>
+      </div>
+    </main>
+  );
+}
