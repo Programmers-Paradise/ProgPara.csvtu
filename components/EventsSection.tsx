@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Calendar, ArrowRight, CheckCircle2, Radio, Clock } from "lucide-react";
 
 export function EventsSection() {
@@ -14,6 +14,18 @@ export function EventsSection() {
     hours: 14,
     minutes: 36,
     seconds: 20,
+  });
+
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
   });
 
   useEffect(() => {
@@ -39,18 +51,18 @@ export function EventsSection() {
   };
 
   return (
-    <section id="events" className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t border-[#7C3AED]/20">
+    <section id="events" className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t border-[#7C3AED]/20 overflow-x-clip">
       {/* Hero Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
         {/* Left text */}
         <div className="lg:col-span-8">
           <p className="font-mono text-xs uppercase tracking-widest text-[#A78BFA] font-bold mb-4 flex items-center gap-2">
             <Radio className="w-4 h-4 animate-pulse text-[#A78BFA]" />
-            SYSTEM_SCHEDULE // YEAR_2026
+            EVENTS_ORGANIZED // YEAR_2026
           </p>
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[0.85] text-[#F5F3FF] mb-8">
-            UPCOMING <br />
-            <span className="text-purple-gradient">OPERATIONS</span>
+            EVENTS <br />
+            <span className="text-purple-gradient">ORGANIZED</span>
           </h2>
           <div className="w-32 h-1 bg-gradient-to-r from-[#A78BFA] to-[#7C6FE0] mb-8 rounded-full shadow-[0_0_15px_rgba(167,139,250,0.5)]" />
           <p className="text-base sm:text-lg text-[#9C94B8] font-medium leading-relaxed max-w-2xl">
@@ -120,18 +132,23 @@ export function EventsSection() {
         </div>
       </div>
 
-      {/* Timeline Section */}
-      <div className="relative max-w-4xl mx-auto mb-24">
-        {/* Central Vertical Timeline Progress Line */}
-        <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-1 bg-[#1A1729] -translate-x-1/2 z-0" />
-        <div className="absolute left-4 sm:left-1/2 top-0 h-full w-1 bg-gradient-to-b from-[#A78BFA] via-[#7C6FE0] to-[#A78BFA] -translate-x-1/2 z-0 shadow-[0_0_15px_rgba(167,139,250,0.8)]" />
-
-        {/* Event 1 */}
+      {/* Timeline Section with Scroll-driven Flowing Line & Pop-up Cards */}
+      <div ref={timelineRef} className="relative max-w-4xl mx-auto mb-24">
+        {/* Static Background Line Track */}
+        <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-1.5 bg-[#1A1729] -translate-x-1/2 z-0 rounded-full" />
+        
+        {/* Flowing Illuminated Progress Line */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          style={{ scaleY, transformOrigin: "top" }}
+          className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-1.5 bg-gradient-to-b from-[#A78BFA] via-[#7C6FE0] to-[#C4B5FD] -translate-x-1/2 z-0 shadow-[0_0_20px_rgba(167,139,250,0.9)] rounded-full"
+        />
+
+        {/* Event 1 - Pop Left */}
+        <motion.div
+          initial={{ opacity: 0, x: -80, scale: 0.9, rotate: -1.5 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
           className="relative flex flex-col sm:flex-row items-center justify-between mb-16 z-10"
         >
           <div className="w-full sm:w-[45%] mb-6 sm:mb-0">
@@ -178,18 +195,26 @@ export function EventsSection() {
             </motion.div>
           </div>
 
-          {/* Timeline Node Dot */}
-          <div className="w-6 h-6 rounded-full bg-[#A78BFA] border-2 border-[#0A0A0F] absolute left-4 sm:left-1/2 -translate-x-1/2 z-20 shadow-[0_0_18px_rgba(167,139,250,0.9)] animate-pulse" />
+          {/* Animated Timeline Node Dot */}
+          <motion.div
+            initial={{ scale: 0, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: false, amount: 0.5 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="w-7 h-7 rounded-full bg-[#A78BFA] border-2 border-[#0A0A0F] absolute left-4 sm:left-1/2 -translate-x-1/2 z-20 shadow-[0_0_20px_rgba(167,139,250,0.9)] flex items-center justify-center"
+          >
+            <div className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
+          </motion.div>
 
           <div className="hidden sm:block w-[45%]" />
         </motion.div>
 
-        {/* Event 2 */}
+        {/* Event 2 - Pop Right */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          initial={{ opacity: 0, x: 80, scale: 0.9, rotate: 1.5 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
           className="relative flex flex-col sm:flex-row-reverse items-center justify-between z-10"
         >
           <div className="w-full sm:w-[45%] mb-6 sm:mb-0">
@@ -236,8 +261,16 @@ export function EventsSection() {
             </motion.div>
           </div>
 
-          {/* Timeline Node Dot */}
-          <div className="w-6 h-6 rounded-full bg-[#A78BFA] border-2 border-[#0A0A0F] absolute left-4 sm:left-1/2 -translate-x-1/2 z-20 shadow-[0_0_18px_rgba(167,139,250,0.9)] animate-pulse" />
+          {/* Animated Timeline Node Dot */}
+          <motion.div
+            initial={{ scale: 0, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: false, amount: 0.5 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="w-7 h-7 rounded-full bg-[#A78BFA] border-2 border-[#0A0A0F] absolute left-4 sm:left-1/2 -translate-x-1/2 z-20 shadow-[0_0_20px_rgba(167,139,250,0.9)] flex items-center justify-center"
+          >
+            <div className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
+          </motion.div>
 
           <div className="hidden sm:block w-[45%]" />
         </motion.div>

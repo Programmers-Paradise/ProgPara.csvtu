@@ -23,7 +23,9 @@ export const metadata: Metadata = {
   description:
     "ProgPara Technical Society (PPTS). The official programming, technology, and engineering society of CSVTU University Teaching Department.",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/ppts.png",
+    shortcut: "/ppts.png",
+    apple: "/ppts.png",
   },
 };
 
@@ -34,6 +36,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${orbitron.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}>
+      <head>
+        <link rel="icon" href="/ppts.png" type="image/png" sizes="any" />
+        <link rel="apple-touch-icon" href="/ppts.png" />
+      </head>
       <body className="antialiased bg-[#0A0A0F] text-[#F5F3FF] selection:bg-[#A78BFA]/30">
         {children}
       </body>

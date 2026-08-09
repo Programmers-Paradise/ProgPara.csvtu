@@ -10,6 +10,7 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { AboutSection } from "@/components/AboutSection";
 import { EventsSection } from "@/components/EventsSection";
 import { GallerySection } from "@/components/GallerySection";
+import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
 
@@ -37,6 +38,7 @@ export default function Home() {
           <AboutSection />
           <EventsSection />
           <GallerySection />
+          <ContactSection />
           <Footer />
         </div>
       </div>

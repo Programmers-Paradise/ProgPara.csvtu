@@ -16,7 +16,7 @@ export function Navbar() {
     { label: "About Us", href: "#about" },
     { label: "Events", href: "#events" },
     { label: "Gallery", href: "#gallery" },
-    { label: "Contact Us", href: "#footer" },
+    { label: "Contact Us", href: "#contact" },
   ];
 
   useEffect(() => {

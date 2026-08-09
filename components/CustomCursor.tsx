@@ -7,8 +7,19 @@ export function CustomCursor() {
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const checkMobile = () => {
+      // Disable custom cursor on touch devices or screens smaller than 768px (mobile/tablet)
+      const isTouch = window.matchMedia("(pointer: coarse)").matches;
+      const isSmallScreen = window.innerWidth < 768;
+      setIsMobile(isTouch || isSmallScreen);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
       if (!isVisible) setIsVisible(true);
@@ -34,15 +45,16 @@ export function CustomCursor() {
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
+      window.removeEventListener("resize", checkMobile);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
     };
   }, [isVisible]);
 
-  if (!isVisible) return null;
+  if (isMobile || !isVisible) return null;
 
   return (
-    <>
+    <div className="hidden md:block">
       {/* Small Precision Dot */}
       <motion.div
         className="fixed top-0 left-0 w-2.5 h-2.5 bg-[#7C3AED] rounded-full pointer-events-none z-[9999] mix-blend-difference"
@@ -66,6 +78,7 @@ export function CustomCursor() {
         }}
         transition={{ type: "spring", stiffness: 350, damping: 25, mass: 0.5 }}
       />
-    </>
+    </div>
   );
 }
+
