@@ -82,7 +82,7 @@ export function LoadingScreen({ visible }: { visible: boolean }) {
       {visible && (
         <motion.div
           key="ppts-loader"
-          className="fixed inset-0 z-50 flex select-none flex-col items-center justify-center overflow-hidden bg-[#000000] px-4 sm:px-8"
+          className="fixed inset-0 z-50 flex select-none flex-col items-center justify-center overflow-hidden bg-[#0A0A0F] px-4 sm:px-8"
           exit={{
             opacity: 0,
             scale: 1.04,

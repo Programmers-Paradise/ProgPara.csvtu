@@ -28,7 +28,7 @@ export function HeroSection() {
 
           {/* Heading */}
           <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black text-[#F5F3FF] leading-[0.95] tracking-tight uppercase mb-6 font-sans">
-            Programmers <br />
+            Programmers<br />
             <span className="text-purple-gradient">Paradise</span> <br />
             Technical Society_
           </h1>

@@ -102,7 +102,7 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
         rings.forEach((ring) => {
           ctx.beginPath();
           ctx.arc(centerX, centerY, ring.radius, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(124, 58, 237, 0.08)";
+          ctx.strokeStyle = "rgba(124, 58, 237, 0.18)";
           ctx.lineWidth = 1;
           ctx.stroke();
         });
@@ -135,7 +135,7 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
               ctx.beginPath();
               ctx.moveTo(particlePositions[i].x, particlePositions[i].y);
               ctx.lineTo(particlePositions[j].x, particlePositions[j].y);
-              ctx.strokeStyle = `rgba(124, 58, 237, ${0.2 * (1 - dist / 90)})`;
+              ctx.strokeStyle = `rgba(167, 139, 250, ${0.3 * (1 - dist / 90)})`;
               ctx.lineWidth = 0.8;
               ctx.stroke();
             }
@@ -214,6 +214,7 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
     // Fade out and dismiss after blast animation finishes
     setTimeout(() => {
       setDismissed(true);
+      window.scrollTo(0, 0);
       if (onEnter) onEnter();
     }, 650);
   };
@@ -222,11 +223,14 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#f4f4f0] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0A0F] transition-opacity duration-500 ${
         isExploding ? "opacity-0 transition-opacity duration-700 delay-300 pointer-events-none" : "opacity-100"
       }`}
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
+
+      {/* Ambient Radial Gradient Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#1A102F]/60 via-[#0A0A0F] to-[#050508] pointer-events-none" />
 
       <div
         className={`relative z-10 flex flex-col items-center text-center gap-4 px-6 max-w-lg transition-transform duration-500 ${
@@ -234,28 +238,28 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
         }`}
       >
         {/* Header Badge */}
-        <div className="flex items-center gap-2 mb-1 bg-white/80 border border-[#7C3AED]/30 px-3.5 py-1 rounded-full shadow-sm">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED] animate-ping" />
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#7C3AED] font-bold">
+        <div className="flex items-center gap-2 mb-1 bg-[#12111A]/90 border border-[#7C3AED]/50 px-4 py-1.5 rounded-full shadow-[0_0_20px_rgba(124,58,237,0.25)] backdrop-blur-md">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#A78BFA] animate-ping" />
+          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#C4B5FD] font-bold">
             PROGPARA // INITIALIZING
           </span>
         </div>
 
         {/* PPTS Logo Image replacing middle text */}
-        <div className="relative mt-20 mb-4 py-2 flex items-center justify-center">
-          <div className="absolute inset-0 bg-[#7C3AED]/15 rounded-full blur-2xl animate-pulse" />
+        <div className="relative mt-16 mb-4 py-2 flex items-center justify-center">
+          <div className="absolute inset-0 bg-[#7C3AED]/25 rounded-full blur-3xl animate-pulse" />
           <Image
             src="/ppts-3.png"
             alt="Programmers Paradise Technical Society (PPTS)"
             width={240}
             height={240}
             priority
-            className="relative z-10 w-44 sm:w-56 h-auto object-contain drop-shadow-[0_0_20px_rgba(124,58,237,0.4)]"
+            className="relative z-10 w-44 sm:w-56 h-auto object-contain drop-shadow-[0_0_30px_rgba(167,139,250,0.5)]"
           />
         </div>
 
         {/* Progress % */}
-        <p className="font-mono text-2xl sm:text-3xl font-bold text-[#7C3AED]">
+        <p className="font-mono text-2xl sm:text-3xl font-bold text-[#A78BFA] drop-shadow-[0_0_10px_rgba(167,139,250,0.3)]">
           {Math.min(progress, 100)}%
         </p>
 
@@ -264,8 +268,8 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
           onClick={handleEnterClick}
           className={`mt-4 px-8 py-3.5 rounded-xl font-mono text-xs font-black uppercase tracking-widest transition-all duration-300 shadow-md ${
             isLoaded
-              ? "bg-[#7C3AED] text-white hover:bg-[#6D28D9] hover:scale-105 cursor-pointer animate-bounce shadow-[0_0_20px_rgba(124,58,237,0.4)]"
-              : "bg-[#1A1C1A] text-white opacity-80 cursor-pointer hover:bg-[#7C3AED]"
+              ? "bg-[#7C3AED] text-white hover:bg-[#6D28D9] hover:scale-105 cursor-pointer animate-bounce shadow-[0_0_25px_rgba(124,58,237,0.6)]"
+              : "bg-[#12111A] text-[#9C94B8] border border-[#7C3AED]/40 hover:border-[#A78BFA] hover:text-white cursor-pointer"
           }`}
         >
           ENTER SYSTEM
