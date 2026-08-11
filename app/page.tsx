@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ZoomBackground } from "@/components/ZoomBackground";
 import { LoaderOverlay } from "@/components/LoaderOverlay";
 import { Navbar } from "@/components/Navbar";
+import { ScrollProgressNav } from "@/components/ScrollProgressNav";
 import { HeroSection } from "@/components/HeroSection";
 import { TeamSection } from "@/components/TeamSection";
 import { ClubsSection } from "@/components/ClubsSection";
@@ -17,6 +18,8 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { ReturnToTop } from "@/components/ReturnToTop";
 
 export default function Home() {
+  const [activeSection, setActiveSection] = useState("home");
+
   // Ensure page always opens at top on load / refresh
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -32,6 +35,9 @@ export default function Home() {
       {/* Custom Spring Follower Cursor */}
       <CustomCursor />
 
+      {/* Sticky Scroll Progress Bar & Floating Dot Navigation */}
+      <ScrollProgressNav activeSection={activeSection} setActiveSection={setActiveSection} />
+
       {/* Background zoom on scroll */}
       <ZoomBackground />
 
@@ -43,7 +49,7 @@ export default function Home() {
 
       {/* Main page content wrapper */}
       <div className="relative z-10 w-full flex flex-col items-center">
-        <Navbar />
+        <Navbar activeSection={activeSection} />
 
         <div className="w-full flex flex-col items-center gap-12 sm:gap-16 pt-4">
           <HeroSection />

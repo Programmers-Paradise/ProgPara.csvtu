@@ -233,15 +233,24 @@ export function ProjectsSection() {
                 </h4>
               </div>
 
-              {currentProject.liveUrl && currentProject.liveUrl !== "#" && (
+              {currentProject.liveUrl && currentProject.liveUrl !== "#" ? (
                 <a
                   href={currentProject.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 bg-[#1F1B30] hover:bg-[#7C3AED] rounded-lg text-[#F5F3FF] transition-colors border border-[#7C3AED]/40"
+                  aria-label={`Open live demo for ${currentProject.title}`}
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>
+              ) : (
+                <span
+                  className="px-3 py-1.5 bg-[#1A1729] text-[#9C94B8] rounded-lg border border-[#7C3AED]/30 font-mono text-[10px] uppercase font-bold cursor-not-allowed opacity-75"
+                  title="Deployment in progress"
+                  aria-disabled="true"
+                >
+                  DEMO COMING SOON
+                </span>
               )}
             </div>
 

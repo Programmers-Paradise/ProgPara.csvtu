@@ -5,9 +5,15 @@ import { Menu, X } from "lucide-react";
 import { CodeBracketsIcon } from "@/components/Icons";
 import Image from "next/image";
 
-export function Navbar() {
+interface NavbarProps {
+  activeSection?: string;
+}
+
+export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [internalActiveSection, setInternalActiveSection] = useState("home");
+
+  const activeSection = externalActiveSection || internalActiveSection;
 
   const navItems = [
     { label: "Home", href: "#home" },
@@ -21,26 +27,29 @@ export function Navbar() {
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
+    if (externalActiveSection) return;
 
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
+    const sections = navItems.map((item) => item.href.substring(1));
+    const sectionElements = sections
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+
+    if (sectionElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setInternalActiveSection(entry.target.id);
           }
-        }
-      }
-    };
+        });
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 }
+    );
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    sectionElements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [externalActiveSection]);
 
   return (
     <header className="sticky top-0 z-50 w-full flex justify-center pt-0 px-2 sm:px-4 pointer-events-none">

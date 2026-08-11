@@ -284,7 +284,7 @@ export function AboutSection() {
             UPCOMING PROJECTS
           </h3>
           <a
-            href="#footer"
+            href="#contact"
             className="inline-flex items-center gap-2 btn-glow px-6 py-3 rounded-xl font-mono text-xs font-black uppercase tracking-widest shadow-md hover:translate-x-1"
           >
             <span>WANT TO CONTRIBUTE ?</span>

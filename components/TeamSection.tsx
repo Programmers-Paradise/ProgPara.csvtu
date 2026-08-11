@@ -344,14 +344,25 @@ export function TeamSection() {
                 <p className="text-[#A78BFA] font-mono text-[10px] font-bold uppercase tracking-wider">
                   {fac.role}
                 </p>
-                <a
-                  href={fac.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 text-[#0A66C2] bg-[#1A1729] p-1.5 rounded border border-[#7C3AED]/30 hover:scale-110 transition-transform"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                </a>
+                {fac.linkedin && fac.linkedin !== "#" ? (
+                  <a
+                    href={fac.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 text-[#0A66C2] bg-[#1A1729] p-1.5 rounded border border-[#7C3AED]/30 hover:scale-110 transition-transform"
+                    aria-label={`${fac.name} LinkedIn Profile`}
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <span
+                    className="mt-2 text-gray-500 bg-[#1A1729]/50 p-1.5 rounded border border-[#7C3AED]/15 cursor-not-allowed opacity-50 flex items-center gap-1 font-mono text-[9px]"
+                    title="Profile Coming Soon"
+                    aria-disabled="true"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </span>
+                )}
               </div>
             </div>
           ))}
@@ -361,6 +372,8 @@ export function TeamSection() {
         <div className="flex flex-col items-center">
           <button
             onClick={() => setShowOtherFaculty(!showOtherFaculty)}
+            aria-expanded={showOtherFaculty}
+            aria-controls="additional-faculty-grid"
             className="inline-flex items-center gap-2 border border-dashed border-[#7C3AED]/50 text-[#C4B5FD] px-5 py-2 font-mono text-[11px] font-bold uppercase rounded-full hover:bg-[#7C3AED]/10 transition-all cursor-pointer shadow-sm"
           >
             <span>VIEW OTHER FACULTY</span>
@@ -370,7 +383,10 @@ export function TeamSection() {
           </button>
 
           {showOtherFaculty && (
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl w-full p-4 bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-xl shadow-lg animate-in fade-in duration-200">
+            <div
+              id="additional-faculty-grid"
+              className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl w-full p-4 bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-xl shadow-lg animate-in fade-in duration-200"
+            >
               {additionalFaculty.map((item) => (
                 <div
                   key={item.name}

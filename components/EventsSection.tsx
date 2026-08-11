@@ -123,7 +123,7 @@ export function EventsSection() {
             </div>
 
             <a
-              href="#footer"
+              href="#contact"
               className="mt-2 w-full py-3 btn-glow rounded-xl font-mono text-xs font-black uppercase tracking-widest text-center block shadow-md"
             >
               REGISTER FOR HACKATHON
@@ -186,7 +186,7 @@ export function EventsSection() {
               </p>
 
               <a
-                href="#footer"
+                href="#contact"
                 className="inline-flex items-center gap-2 btn-glow px-6 py-2.5 font-mono text-xs font-black uppercase tracking-wider rounded-xl shadow-sm"
               >
                 <span>Join_Hackathon</span>
@@ -252,7 +252,7 @@ export function EventsSection() {
               </p>
 
               <a
-                href="#footer"
+                href="#contact"
                 className="inline-flex items-center gap-2 btn-glow px-6 py-2.5 font-mono text-xs font-black uppercase tracking-wider rounded-xl shadow-sm"
               >
                 <span>Join_Battle</span>

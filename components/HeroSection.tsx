@@ -52,7 +52,7 @@ export function HeroSection() {
             </a>
 
             <a
-              href="#footer"
+              href="#contact"
               className="inline-flex items-center justify-center gap-2.5 bg-[#1A1729] text-[#F5F3FF] px-8 py-4 rounded-xl font-mono text-xs font-black tracking-widest uppercase hover:bg-[#231F38] hover:border-[#C4B5FD] transition-all shadow-md border border-[#7C3AED]/40"
             >
               <span>Join Society</span>

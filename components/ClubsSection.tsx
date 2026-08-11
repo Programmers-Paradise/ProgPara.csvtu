@@ -1787,7 +1787,7 @@ Submitted via ProgPara Technical Society Portal
           </div>
 
           <a
-            href="#footer"
+            href="#contact"
             className="inline-flex items-center justify-center gap-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-mono text-xs font-black uppercase px-6 py-3.5 rounded-xl border border-[#A78BFA] shadow-[4px_4px_0px_0px_#1A1729] transition-all hover:translate-y-[-2px] shrink-0"
           >
             <span>SUBMIT CHAPTER PROPOSAL</span>
