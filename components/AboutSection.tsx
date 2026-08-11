@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React from "react";
 import { Compass, Cpu, Sparkles, Layers, ShieldCheck } from "lucide-react";
-import Lenis from "lenis";
+import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 
 const aboutCards = [
   {
@@ -87,146 +86,7 @@ const upcomingProjects = [
   },
 ];
 
-interface StickyCardProps {
-  i: number;
-  total: number;
-  tag: string;
-  icon: any;
-  title: string;
-  mainText: string;
-  subText: string;
-  terminalText?: string[];
-  details?: { heading: string; desc: string }[];
-  progress: any;
-  range: [number, number];
-  targetScale: number;
-}
-
-const StickyCardItem = ({
-  i,
-  tag,
-  icon: IconComponent,
-  title,
-  mainText,
-  subText,
-  terminalText,
-  details,
-  progress,
-  range,
-  targetScale,
-}: StickyCardProps) => {
-  // Smooth scale transform over scroll progress
-  const scale = useTransform(progress, range, [1, targetScale]);
-
-  return (
-    <div
-      className="sticky w-full flex justify-center"
-      style={{
-        top: `${100 + i * 32}px`,
-        zIndex: i + 1,
-        marginTop: i === 0 ? "0px" : "120px",
-      }}
-    >
-      <motion.div
-        style={{ scale }}
-        className="bg-[#12111A] border-2 border-[#7C3AED]/50 rounded-3xl p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col items-center text-center max-w-4xl w-full origin-top relative"
-      >
-        {/* macOS Window Dots */}
-        <div className="flex gap-1.5 absolute top-4 left-6">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-        </div>
-
-        {/* Top Badge Icon + Tag */}
-        <div className="flex items-center justify-center gap-3 mb-4 mt-2">
-          <div className="w-10 h-10 bg-[#7C3AED] text-white rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(124,58,237,0.4)]">
-            <IconComponent className="w-5 h-5 text-white" />
-          </div>
-          <span className="font-mono text-xs uppercase tracking-widest text-[#A78BFA] font-bold">
-            {tag}
-          </span>
-        </div>
-
-        {/* Heading */}
-        <h3 className="text-3xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight mb-3">
-          {title}
-        </h3>
-
-        {/* Accent Line */}
-        <div className="w-14 h-1 bg-[#A78BFA] rounded-full mb-5 shadow-[0_0_10px_rgba(167,139,250,0.6)]" />
-
-        {/* Body Text */}
-        <p className="text-base sm:text-lg text-[#F5F3FF] leading-relaxed max-w-2xl mb-3 font-semibold">
-          {mainText}
-        </p>
-
-        <p className="text-xs sm:text-sm text-[#9C94B8] leading-relaxed max-w-xl mb-6 font-medium">
-          {subText}
-        </p>
-
-        {/* Terminal Block */}
-        {terminalText && (
-          <div className="font-mono text-xs text-center space-y-1.5 text-[#C4B5FD] bg-[#0A0A0F] border border-[#7C3AED]/40 p-4 rounded-2xl max-w-lg w-full shadow-inner">
-            {terminalText.map((line, idx) => (
-              <p
-                key={idx}
-                className={idx === 0 ? "text-[#A78BFA] font-bold" : "text-[#F5F3FF]"}
-              >
-                {line}
-              </p>
-            ))}
-          </div>
-        )}
-
-        {/* Details Grid */}
-        {details && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl w-full bg-[#0A0A0F] border border-[#7C3AED]/40 p-4 rounded-2xl">
-            {details.map((d, idx) => (
-              <div key={idx}>
-                <p className="font-mono text-[11px] font-black uppercase text-[#A78BFA] mb-1">
-                  {d.heading}
-                </p>
-                <p className="text-xs text-[#9C94B8] leading-relaxed font-medium">
-                  {d.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-      </motion.div>
-    </div>
-  );
-};
-
 export function AboutSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Initialize Lenis smooth scrolling engine
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
   return (
     <section id="about" className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t border-[#7C3AED]/20">
       {/* Top Header */}
@@ -248,33 +108,95 @@ export function AboutSection() {
         </div>
       </header>
 
-      {/* Pure Sticky Card Stack Container with No Outer Gaps */}
-      <div
-        ref={containerRef}
-        className="relative w-full max-w-4xl mx-auto flex flex-col items-center pb-[40vh]"
-      >
+      {/* Pure ScrollStack Card Stack Container */}
+      <div className="relative w-full max-w-4xl mx-auto flex flex-col items-center">
         <div className="mb-8 font-mono text-xs uppercase tracking-widest text-[#A78BFA]/70 text-center flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] animate-ping" />
           <span>SCROLL DOWN TO STACK CARDS</span>
         </div>
 
-        {aboutCards.map((card, i) => {
-          const targetScale = Math.max(0.82, 1 - (aboutCards.length - i - 1) * 0.05);
-          const step = 1 / aboutCards.length;
-          const range: [number, number] = [i * step, 1];
+        <ScrollStack
+          useWindowScroll={true}
+          stackPosition="20%"
+          scaleEndPosition="10%"
+          itemDistance={40}
+          baseScale={0.85}
+          itemScale={0.03}
+        >
+          {aboutCards.map((card) => {
+            const IconComponent = card.icon;
+            return (
+              <ScrollStackItem
+                key={card.id}
+                itemClassName="bg-[#12111A] border-2 border-[#7C3AED]/50 rounded-3xl p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col items-center text-center max-w-4xl w-full origin-top relative"
+              >
+                {/* macOS Window Dots */}
+                <div className="flex gap-1.5 absolute top-4 left-6">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                </div>
 
-          return (
-            <StickyCardItem
-              key={card.id}
-              i={i}
-              total={aboutCards.length}
-              {...card}
-              progress={scrollYProgress}
-              range={range}
-              targetScale={targetScale}
-            />
-          );
-        })}
+                {/* Top Badge Icon + Tag */}
+                <div className="flex items-center justify-center gap-3 mb-4 mt-2">
+                  <div className="w-10 h-10 bg-[#7C3AED] text-white rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(124,58,237,0.4)]">
+                    <IconComponent className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#A78BFA] font-bold">
+                    {card.tag}
+                  </span>
+                </div>
+
+                {/* Heading */}
+                <h3 className="text-3xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight mb-3">
+                  {card.title}
+                </h3>
+
+                {/* Accent Line */}
+                <div className="w-14 h-1 bg-[#A78BFA] rounded-full mb-5 shadow-[0_0_10px_rgba(167,139,250,0.6)]" />
+
+                {/* Body Text */}
+                <p className="text-base sm:text-lg text-[#F5F3FF] leading-relaxed max-w-2xl mb-3 font-semibold">
+                  {card.mainText}
+                </p>
+
+                <p className="text-xs sm:text-sm text-[#9C94B8] leading-relaxed max-w-xl mb-6 font-medium">
+                  {card.subText}
+                </p>
+
+                {/* Terminal Block */}
+                {card.terminalText && (
+                  <div className="font-mono text-xs text-center space-y-1.5 text-[#C4B5FD] bg-[#0A0A0F] border border-[#7C3AED]/40 p-4 rounded-2xl max-w-lg w-full shadow-inner">
+                    {card.terminalText.map((line, idx) => (
+                      <p
+                        key={idx}
+                        className={idx === 0 ? "text-[#A78BFA] font-bold" : "text-[#F5F3FF]"}
+                      >
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                )}
+
+                {/* Details Grid */}
+                {card.details && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl w-full bg-[#0A0A0F] border border-[#7C3AED]/40 p-4 rounded-2xl">
+                    {card.details.map((d, idx) => (
+                      <div key={idx}>
+                        <p className="font-mono text-[11px] font-black uppercase text-[#A78BFA] mb-1">
+                          {d.heading}
+                        </p>
+                        <p className="text-xs text-[#9C94B8] leading-relaxed font-medium">
+                          {d.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </ScrollStackItem>
+            );
+          })}
+        </ScrollStack>
       </div>
 
       {/* Upcoming Projects Header + Marquee */}

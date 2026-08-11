@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useState, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
-  Maximize2,
-  ChevronLeft,
-  ChevronRight,
+  Filter,
   ArrowUpRight,
-  Sparkles,
-  Move,
-  Grid,
+  MoveHorizontal,
+  ArrowDown,
 } from "lucide-react";
+import "./GallerySection.css";
 
 export interface GalleryPhoto {
   id: string;
@@ -24,19 +22,16 @@ export interface GalleryPhoto {
     | "WORKSHOP"
     | "EXPO"
     | "SPRINT"
-    | "SUMMIT";
+    | "SUMMIT"
+    | "AI"
+    | "CYBER";
   date: string;
   location: string;
   metric: string;
   image: string;
   desc: string;
   specs: string;
-  canvasPos: {
-    top: string;
-    left: string;
-    width: string;
-    height: string;
-  };
+  aspectRatio: string;
 }
 
 const galleryPhotos: GalleryPhoto[] = [
@@ -53,7 +48,7 @@ const galleryPhotos: GalleryPhoto[] = [
       "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85",
     desc: "48-hour continuous hackathon bringing together top student developers from CSVTU UTD to build AI, IoT, and Cloud solutions for real campus challenges.",
     specs: "Next.js 16 // PyTorch // Docker K8s",
-    canvasPos: { top: "18%", left: "46%", width: "320px", height: "230px" },
+    aspectRatio: "aspect-[4/5]",
   },
   {
     id: "photo-02",
@@ -68,7 +63,7 @@ const galleryPhotos: GalleryPhoto[] = [
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85",
     desc: "System blueprint detailing PPTS server infrastructure, Nginx load balancing, PostgreSQL indexing, and zero-downtime CI/CD container pipelines.",
     specs: "Kubernetes // Nginx // Redis // Postgres",
-    canvasPos: { top: "50%", left: "62%", width: "310px", height: "360px" },
+    aspectRatio: "aspect-[16/10]",
   },
   {
     id: "photo-03",
@@ -83,7 +78,7 @@ const galleryPhotos: GalleryPhoto[] = [
       "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85",
     desc: "Hands-on engineering workshop covering Docker containerization, Kubernetes pod management, and automated GitHub Actions deployments.",
     specs: "Docker // K8s // Linux // GitHub Actions",
-    canvasPos: { top: "42%", left: "14%", width: "300px", height: "230px" },
+    aspectRatio: "aspect-[3/4]",
   },
   {
     id: "photo-04",
@@ -98,7 +93,7 @@ const galleryPhotos: GalleryPhoto[] = [
       "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85",
     desc: "Exhibition showcase presenting student IoT hardware microcontrollers, edge computer vision invigilation nodes, and AI code judge demos.",
     specs: "Arduino // Raspberry Pi // OpenCV // FastAPI",
-    canvasPos: { top: "68%", left: "32%", width: "260px", height: "200px" },
+    aspectRatio: "aspect-[1/1]",
   },
   {
     id: "photo-05",
@@ -113,7 +108,7 @@ const galleryPhotos: GalleryPhoto[] = [
       "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85",
     desc: "24-hour sprint focused on peer code reviews, refactoring legacy campus tools, resolving GitHub issues, and writing API documentation.",
     specs: "TypeScript // React 19 // Next.js // Git",
-    canvasPos: { top: "12%", left: "22%", width: "320px", height: "195px" },
+    aspectRatio: "aspect-[16/9]",
   },
   {
     id: "photo-06",
@@ -128,333 +123,645 @@ const galleryPhotos: GalleryPhoto[] = [
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
     desc: "Annual strategic alignment meeting of domain leads, BE mentors, faculty in-charges, and student secretaries setting engineering goals.",
     specs: "Figma // GitHub Projects // Notion",
-    canvasPos: { top: "15%", left: "76%", width: "290px", height: "210px" },
+    aspectRatio: "aspect-[4/5]",
+  },
+  {
+    id: "photo-07",
+    studyNumber: "STUDY // 07",
+    title: "NEURAL NETWORK MODEL TRAINING",
+    subtitle: "LLM Fine-Tuning & Quantization",
+    category: "AI",
+    date: "MAY 05, 2026",
+    location: "AI High-Performance Computing Cluster",
+    metric: "7B Models // 120 FPS Inference",
+    image:
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=85",
+    desc: "Deep learning lab session training domain-adapted LLMs for code synthesis, automated lab test evaluations, and automated tutoring.",
+    specs: "PyTorch // CUDA // vLLM // Transformers",
+    aspectRatio: "aspect-[3/4]",
+  },
+  {
+    id: "photo-08",
+    studyNumber: "STUDY // 08",
+    title: "CYBERSECURITY & DEFCON WARGAMES",
+    subtitle: "Ethical Hacking & CTF Challenge",
+    category: "CYBER",
+    date: "JUN 12, 2026",
+    location: "Cyber Defense Command Center",
+    metric: "36 Teams // 50 Flag Captures",
+    image:
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=85",
+    desc: "Intensive red-team blue-team cyber wargame testing penetration skills, network defenses, cryptography puzzles, and memory injection payloads.",
+    specs: "Kali Linux // Wireshark // Ghidra // BurpSuite",
+    aspectRatio: "aspect-[16/9]",
+  },
+  {
+    id: "photo-09",
+    studyNumber: "STUDY // 09",
+    title: "QUANTUM ALGORITHM RESEARCH",
+    subtitle: "Qubit Simulation & Cryptography",
+    category: "BLUEPRINT",
+    date: "JUL 20, 2026",
+    location: "Quantum Computing Lab",
+    metric: "64 Qubit Circuits // 99.2% Fidelity",
+    image:
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
+    desc: "Research paper study simulating Shor's algorithm, quantum error correction protocols, and post-quantum lattice encryption.",
+    specs: "Qiskit // Python // Cirq // LaTeX",
+    aspectRatio: "aspect-[1/1]",
+  },
+  {
+    id: "photo-10",
+    studyNumber: "STUDY // 10",
+    title: "AUTONOMOUS ROBOTICS & DRONE LAB",
+    subtitle: "LiDAR Mapping & Swarm Navigation",
+    category: "EXPO",
+    date: "AUG 15, 2026",
+    location: "Robotics Arena - CSVTU UTD",
+    metric: "12 Drones // Real-time SLAM",
+    image:
+      "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=85",
+    desc: "Field testing autonomous drone swarm mapping and indoor LiDAR SLAM trajectory generation for emergency disaster response simulation.",
+    specs: "ROS 2 // Gazebo // C++ // PX4 Flight Stack",
+    aspectRatio: "aspect-[16/10]",
+  },
+  {
+    id: "photo-11",
+    studyNumber: "STUDY // 11",
+    title: "BLOCKCHAIN & DECENTRALIZED IDENTITY",
+    subtitle: "Zero-Knowledge Proof Credentials",
+    category: "BLUEPRINT",
+    date: "SEP 08, 2026",
+    location: "FinTech & Web3 Innovation Studio",
+    metric: "10K Verified Identity Badges",
+    image:
+      "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=85",
+    desc: "Implementation of zero-knowledge rollup smart contracts for decentralized student degree verification and cryptographically secure transcripts.",
+    specs: "Solidity // Hardhat // Circom // Ethers.js",
+    aspectRatio: "aspect-[4/5]",
+  },
+  {
+    id: "photo-12",
+    studyNumber: "STUDY // 12",
+    title: "HIGH FREQUENCY TRADING ENGINE",
+    subtitle: "Sub-Microsecond Matching Core",
+    category: "SPRINT",
+    date: "OCT 02, 2026",
+    location: "Algorithmic Engineering Lab",
+    metric: "1.2M Orders/sec // < 800ns Latency",
+    image:
+      "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=85",
+    desc: "Lock-free low latency order matching engine written in C++23 featuring SIMD vectorization, DPDK network bypassing, and memory-mapped order books.",
+    specs: "C++23 // Linux Kernel DPDK // gRPC",
+    aspectRatio: "aspect-[3/4]",
+  },
+  {
+    id: "photo-13",
+    studyNumber: "STUDY // 13",
+    title: "AUGMENTED REALITY SPATIAL STUDIO",
+    subtitle: "Real-time 3D CAD Visualization",
+    category: "WORKSHOP",
+    date: "NOV 10, 2026",
+    location: "AR/VR Simulation Hub",
+    metric: "4K Render Resolution // 90 Hz",
+    image:
+      "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1200&q=85",
+    desc: "Interactive spatial computing workshop building WebXR CAD engineering inspectors for architectural blueprints and circuit assembly.",
+    specs: "Three.js // WebXR // WebGPU // GLSL",
+    aspectRatio: "aspect-[16/9]",
+  },
+  {
+    id: "photo-14",
+    studyNumber: "STUDY // 14",
+    title: "GENERATIVE AI & AGENTIC WORKFLOWS",
+    subtitle: "Multi-Agent System Orchestration",
+    category: "AI",
+    date: "DEC 01, 2026",
+    location: "AI Systems Engineering Studio",
+    metric: "50+ Autonomous Agents",
+    image:
+      "https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1200&q=85",
+    desc: "Autonomous software development agent swarm collaborating on code generation, unit test creation, automated bug fixing, and documentation.",
+    specs: "Python // LangGraph // FastAPI // Ollama",
+    aspectRatio: "aspect-[1/1]",
+  },
+  {
+    id: "photo-15",
+    studyNumber: "STUDY // 15",
+    title: "GLOBAL CSVTU DEVELOPER HACKFEST",
+    subtitle: "International Open Source Summit",
+    category: "HACKATHON",
+    date: "DEC 20, 2026",
+    location: "CSVTU UTD Convention Arena",
+    metric: "1000+ Engineers // 100+ Demos",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85",
+    desc: "Grand finale open-source convention hosting keynote presentations, live code showdowns, student product launches, and industry hiring fairs.",
+    specs: "React 19 // Rust // WASM // Tailwind v4",
+    aspectRatio: "aspect-[16/10]",
   },
 ];
 
+const categories = [
+  "ALL",
+  "HACKATHON",
+  "BLUEPRINT",
+  "WORKSHOP",
+  "EXPO",
+  "SPRINT",
+  "SUMMIT",
+  "AI",
+  "CYBER",
+] as const;
+
 export function GallerySection() {
-  // State: false = Initial Stacked Position ("The Gallery")
-  //        true = Expanded Infinite Draggable Canvas Mode ("• CLICK & DRAG CANVAS")
-  const [isCanvasOpen, setIsCanvasOpen] = useState(false);
-  const [activeStackIndex, setActiveStackIndex] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
-  const [hasDragged, setHasDragged] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [pinDistance, setPinDistance] = useState<number>(0);
+  const [pinState, setPinState] = useState<"before" | "pinned" | "after">("before");
 
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const rafIdRef = useRef<number | null>(null);
 
-  const activePhoto = galleryPhotos[activeStackIndex];
+  const filteredPhotos =
+    selectedCategory === "ALL"
+      ? galleryPhotos
+      : galleryPhotos.filter((photo) => photo.category === selectedCategory);
+
+  // Quick Skip Gallery Action
+  const handleSkipGallery = () => {
+    const contactSection = document.getElementById("contact") || document.querySelector("footer");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    } else if (sectionRef.current) {
+      const sectionBottom = sectionRef.current.offsetTop + sectionRef.current.offsetHeight;
+      window.scrollTo({ top: sectionBottom, behavior: "smooth" });
+    }
+  };
+
+  // Dynamic Pin Distance Measurement
+  useEffect(() => {
+    const measurePinDistance = () => {
+      if (!trackRef.current) return;
+
+      const isMobile = window.innerWidth < 640;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (isMobile || prefersReducedMotion) {
+        setPinDistance(0);
+        return;
+      }
+
+      const rowScrollWidth = trackRef.current.scrollWidth;
+      const viewportWidth = window.innerWidth;
+      const calculatedPinDistance = Math.max(rowScrollWidth - viewportWidth + 160, 0);
+
+      setPinDistance(calculatedPinDistance);
+    };
+
+    measurePinDistance();
+
+    const timer = setTimeout(measurePinDistance, 100);
+    const resizeObserver = new ResizeObserver(() => {
+      measurePinDistance();
+    });
+
+    if (trackRef.current) {
+      resizeObserver.observe(trackRef.current);
+      const imgs = trackRef.current.querySelectorAll("img");
+      imgs.forEach((img) => {
+        if (img.complete) {
+          measurePinDistance();
+        } else {
+          img.addEventListener("load", measurePinDistance, { once: true });
+        }
+      });
+    }
+
+    window.addEventListener("resize", measurePinDistance);
+
+    return () => {
+      clearTimeout(timer);
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", measurePinDistance);
+    };
+  }, [filteredPhotos]);
+
+  // High Performance Scroll & Translation Engine
+  useEffect(() => {
+    const handleScroll = () => {
+      const isMobile = window.innerWidth < 640;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (isMobile || prefersReducedMotion) {
+        setPinState("before");
+        if (trackRef.current) {
+          trackRef.current.style.transform = "none";
+          const maxScroll = trackRef.current.scrollWidth - trackRef.current.clientWidth;
+          if (maxScroll > 0) {
+            const p = Math.min(Math.max(trackRef.current.scrollLeft / maxScroll, 0), 1);
+            setScrollProgress(p);
+          }
+        }
+        cardRefs.current.forEach((card, idx) => {
+          if (card) {
+            card.style.transform = "none";
+            card.style.opacity = "1";
+          }
+          const img = imgRefs.current[idx];
+          if (img) {
+            img.style.transform = "none";
+          }
+        });
+        return;
+      }
+
+      if (!sectionRef.current || !trackRef.current || pinDistance <= 0) return;
+
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowWidth = window.innerWidth;
+      const currentScroll = -rect.top;
+
+      if (currentScroll < 0) {
+        setPinState("before");
+        setScrollProgress(0);
+        if (trackRef.current) {
+          trackRef.current.style.transform = "translate3d(0, 0, 0)";
+        }
+      } else if (currentScroll >= 0 && currentScroll <= pinDistance) {
+        setPinState("pinned");
+        const progress = Math.min(Math.max(currentScroll / pinDistance, 0), 1);
+        setScrollProgress(progress);
+
+        const translateX = -progress * pinDistance;
+        if (trackRef.current) {
+          trackRef.current.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
+        }
+      } else {
+        setPinState("after");
+        setScrollProgress(1);
+        if (trackRef.current) {
+          trackRef.current.style.transform = `translate3d(${-pinDistance.toFixed(2)}px, 0, 0)`;
+        }
+      }
+
+      // Cinematic Card Center Scale & Parallax
+      const viewportCenter = windowWidth / 2;
+      let closestIdx = 0;
+      let minDistance = Infinity;
+
+      cardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+
+        const cardRect = card.getBoundingClientRect();
+        const cardCenter = cardRect.left + cardRect.width / 2;
+        const distFromCenter = Math.abs(cardCenter - viewportCenter);
+
+        if (distFromCenter < minDistance) {
+          minDistance = distFromCenter;
+          closestIdx = idx;
+        }
+
+        const normDist = Math.min(distFromCenter / (windowWidth * 0.65), 1);
+        const scale = 1 - normDist * 0.08;
+        const opacity = 1 - normDist * 0.35;
+
+        card.style.transform = `scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(2);
+
+        const img = imgRefs.current[idx];
+        if (img) {
+          const imgParallaxX = (cardCenter - viewportCenter) * -0.06;
+          img.style.transform = `translate3d(${imgParallaxX.toFixed(2)}px, 0, 0) scale(1.1)`;
+        }
+      });
+
+      setActiveCardIndex(closestIdx);
+    };
+
+    const onScrollOrResize = () => {
+      if (rafIdRef.current === null) {
+        rafIdRef.current = requestAnimationFrame(() => {
+          handleScroll();
+          rafIdRef.current = null;
+        });
+      }
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    const trackEl = trackRef.current;
+    if (trackEl) {
+      trackEl.addEventListener("scroll", onScrollOrResize, { passive: true });
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      if (trackEl) {
+        trackEl.removeEventListener("scroll", onScrollOrResize);
+      }
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, [filteredPhotos, pinDistance]);
+
+  // Wheel Interception
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      const isMobile = window.innerWidth < 640;
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (isMobile || prefersReducedMotion || pinDistance <= 0) return;
+      if (!sectionRef.current) return;
+
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      const isPinned = rect.top <= 10 && rect.bottom >= windowHeight - 10;
+
+      if (isPinned) {
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const currentScroll = -rect.top;
+
+        const isScrollingDown = delta > 0;
+        const isScrollingUp = delta < 0;
+
+        const atEnd = currentScroll >= pinDistance - 5;
+        const atStart = currentScroll <= 5;
+
+        if ((isScrollingDown && !atEnd) || (isScrollingUp && !atStart)) {
+          e.preventDefault();
+          window.scrollBy({
+            top: delta * 1.1,
+            left: 0,
+            behavior: "instant" as ScrollBehavior,
+          });
+        }
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    return () => window.removeEventListener("wheel", handleWheel);
+  }, [pinDistance]);
+
+  // Keyboard accessibility
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedPhoto(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const viewportHeight = typeof window !== "undefined" ? window.innerHeight : 800;
+  const outerWrapperHeight = pinDistance > 0 ? `${pinDistance + viewportHeight}px` : "auto";
+
+  const percentScrolled = Math.round(scrollProgress * 100);
+  const percentRemaining = 100 - percentScrolled;
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
-      className="w-full border-t border-[#7C3AED]/20 py-16 bg-transparent text-left relative overflow-hidden"
+      className="horizontal-gallery-section w-full bg-transparent border-t border-[#7C3AED]/20 relative"
+      style={{
+        height: outerWrapperHeight,
+      }}
     >
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 mb-6">
-        {/* Top Header Label */}
-        <div className="flex items-center justify-between font-mono text-[10px] text-[#A78BFA] font-bold uppercase tracking-widest mb-3">
-          <div className="flex items-center gap-2">
-            <span className="text-[#7C3AED] font-black">+</span>
-            <span>PIXELFLAKES // GALLERY ARCHIVE</span>
-            <span className="text-[#7C3AED] font-black">//</span>
-            <span>CSVTU PPTS</span>
-          </div>
-          <div className="hidden sm:flex items-center gap-2">
-            <span>CLICK &apos;• EXPLORE&apos; TO EXPAND INFINITE CANVAS</span>
-            <span className="text-[#7C3AED] font-black">+</span>
+      {/* VISIBLE PINNED VIEWPORT CONTAINER */}
+      <div
+        className="horizontal-sticky-wrapper"
+        style={
+          pinState === "pinned"
+            ? {
+                position: "fixed",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: "100vh",
+                zIndex: 40,
+                backgroundColor: "transparent",
+              }
+            : pinState === "after"
+            ? {
+                position: "absolute",
+                bottom: 0,
+                top: "auto",
+                left: 0,
+                right: 0,
+                height: "100vh",
+                backgroundColor: "transparent",
+              }
+            : {
+                position: "absolute",
+                top: 0,
+                bottom: "auto",
+                left: 0,
+                right: 0,
+                height: "100vh",
+                backgroundColor: "transparent",
+              }
+        }
+      >
+        {/* TOP HEADER & FILTER ROW WITH DEDICATED DARK BACKDROP CONTAINER */}
+        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 z-20">
+          <div className="w-full bg-[#0A0A0F]/92 backdrop-blur-xl border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col gap-3">
+            {/* Title & Skip Button */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                {/* Top Label */}
+                <div className="flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#A78BFA] font-bold uppercase tracking-widest mb-1">
+                  <span className="text-[#7C3AED] font-black">+</span>
+                  <span>PIXELFLAKES // GALLERY ARCHIVE</span>
+                  <span className="text-[#7C3AED] font-black">//</span>
+                  <span>CSVTU PPTS</span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight uppercase leading-none">
+                    The Gallery
+                  </h2>
+
+                  {/* HEADER VISUAL PROGRESS BADGE */}
+                  <div className="inline-flex items-center gap-2.5 bg-[#7C3AED]/25 border border-[#A78BFA]/50 px-3.5 py-1.5 rounded-full shadow-[0_0_15px_rgba(124,58,237,0.35)]">
+                    <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-pulse" />
+                    <span className="font-mono text-xs font-bold text-[#A78BFA] uppercase tracking-wider">
+                      PROGRESS
+                    </span>
+                    <div className="w-20 sm:w-28 h-2 bg-[#161426] rounded-full overflow-hidden border border-[#7C3AED]/50 relative">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#7C3AED] via-[#A78BFA] to-[#DDD6FE] transition-all duration-150 ease-out shadow-[0_0_12px_#A78BFA]"
+                        style={{ width: `${Math.max(percentScrolled, 3)}%` }}
+                      />
+                    </div>
+                    <span className="font-mono text-xs font-black text-white">
+                      {percentScrolled}%
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons: Skip Gallery */}
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={handleSkipGallery}
+                  className="px-4 py-1.5 rounded-full font-mono text-[10px] font-bold text-white bg-[#7C3AED]/80 hover:bg-[#7C3AED] border border-[#A78BFA]/50 transition-all flex items-center gap-1.5 cursor-pointer shadow-[0_0_15px_rgba(124,58,237,0.4)] hover:scale-105"
+                >
+                  <span>SKIP GALLERY</span>
+                  <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
+                </button>
+              </div>
+            </div>
+
+            {/* Category Filters Divider & Pills */}
+            <div className="flex flex-wrap items-center gap-1.5 no-scrollbar overflow-x-auto pt-2.5 border-t border-white/10">
+              <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono font-bold text-[#A78BFA] mr-2 uppercase">
+                <Filter className="w-3.5 h-3.5 text-[#7C3AED]" />
+                <span>FILTER:</span>
+              </div>
+              {categories.map((cat) => {
+                const isActive = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "bg-[#7C3AED] text-white shadow-[0_0_15px_rgba(124,58,237,0.5)] scale-105"
+                        : "bg-[#161517] text-[#9C94B8] hover:text-white hover:bg-[#2A2733] border border-white/10"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* THE MAIN PIXELFLAKES BOARD WITH LEFT AND RIGHT GAPS */}
-      <div className="max-w-[1300px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="relative w-full h-[620px] sm:h-[680px] bg-[#161517] border-2 border-[#2A2733] rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.9)]">
-          {/* Top Bar inside Board */}
-          <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between p-6 pointer-events-none">
-            {/* Top-Left Logo Mark */}
-            <div className="pointer-events-auto flex items-center gap-2">
-              <div className="w-8 h-8 bg-white text-black font-black text-xs rounded-lg flex items-center justify-center tracking-tighter shadow-md">
-                PP
+        {/* HORIZONTAL MOVING TRACK */}
+        <div className="relative w-full my-auto py-1 overflow-hidden">
+          <div ref={trackRef} className="horizontal-track">
+            {filteredPhotos.map((photo, index) => (
+              <div
+                key={photo.id}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                onClick={() => setSelectedPhoto(photo)}
+                tabIndex={0}
+                role="button"
+                aria-label={`View photo study: ${photo.title}`}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedPhoto(photo);
+                  }
+                }}
+                className={`horizontal-card ${photo.aspectRatio} group relative rounded-3xl overflow-hidden border-2 border-[#2A2733] hover:border-white/80 bg-[#161517] cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED]`}
+              >
+                <div className="horizontal-card-img-wrapper">
+                  <img
+                    ref={(el) => {
+                      imgRefs.current[index] = el;
+                    }}
+                    src={photo.image}
+                    alt={photo.title}
+                    loading="lazy"
+                    className="horizontal-card-img filter contrast-105"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+
+                  <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
+                    <span className="bg-black/80 backdrop-blur-md text-white font-mono text-[9px] font-black px-2.5 py-1 rounded-md border border-white/20 uppercase tracking-widest">
+                      {photo.studyNumber}
+                    </span>
+                    <span className="bg-[#7C3AED]/80 backdrop-blur-md text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded border border-white/20 uppercase tracking-widest">
+                      {photo.category}
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-4 left-4 right-4 z-10 text-left">
+                    <span className="font-mono text-[9px] sm:text-[10px] text-[#A78BFA] font-bold uppercase tracking-widest block mb-0.5">
+                      {photo.subtitle}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-black text-white uppercase tracking-tight leading-tight group-hover:text-[#F5F3FF] transition-colors mb-2">
+                      {photo.title}
+                    </h3>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-white/15">
+                      <span className="font-mono text-[9px] text-[#9C94B8]">
+                        📍 {photo.location}
+                      </span>
+                      <div className="flex items-center gap-1 font-mono text-[9px] font-bold text-white group-hover:text-[#A78BFA] transition-colors">
+                        <span>INSPECT</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
-                PROGPARA // ARCHIVE
+            ))}
+          </div>
+        </div>
+
+        {/* BOTTOM CONTROL BAR WITH DEDICATED DARK BACKDROP CONTAINER & HIGH-VISIBILITY PROGRESS BAR */}
+        <div className="max-w-[1400px] w-full mx-auto px-4 sm:px-8 lg:px-12 z-30">
+          <div className="w-full bg-[#0A0A0F]/95 backdrop-blur-xl border border-white/20 rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 shadow-[0_10px_30px_rgba(0,0,0,0.8)] flex flex-wrap items-center justify-between gap-4 sm:gap-6">
+            {/* Active Card Counter */}
+            <div className="flex items-center gap-2 sm:gap-3 font-mono text-xs font-bold text-[#A78BFA]">
+              <span className="text-white font-black text-sm">
+                {String(activeCardIndex + 1).padStart(2, "0")}
+              </span>
+              <span className="text-[#7C3AED]">//</span>
+              <span>{String(filteredPhotos.length).padStart(2, "0")} STUDIES</span>
+            </div>
+
+            {/* REAL-TIME PROGRESS BAR & REMAINING PERCENTAGE BADGE AT BOTTOM */}
+            <div className="flex flex-1 max-w-[320px] sm:max-w-md items-center gap-3">
+              <span className="font-mono text-xs font-black text-white w-9 text-left">
+                {percentScrolled}%
+              </span>
+
+              {/* Visual Progress Bar Track */}
+              <div className="flex-1 h-3 bg-[#161426] rounded-full overflow-hidden border border-[#7C3AED]/60 shadow-[0_0_12px_rgba(124,58,237,0.5)] relative">
+                <div
+                  className="h-full bg-gradient-to-r from-[#7C3AED] via-[#A78BFA] to-[#DDD6FE] transition-all duration-150 ease-out shadow-[0_0_15px_#A78BFA]"
+                  style={{ width: `${Math.max(percentScrolled, 3)}%` }}
+                />
+              </div>
+
+              <span className="font-mono text-xs font-bold text-[#A78BFA] whitespace-nowrap">
+                {percentRemaining}% LEFT
               </span>
             </div>
 
-            {/* Top-Right Toggle Mode Square Button */}
-            <button
-              onClick={() => {
-                setIsCanvasOpen(!isCanvasOpen);
-                x.set(0);
-                y.set(0);
-              }}
-              className="pointer-events-auto w-10 h-10 bg-white/10 hover:bg-white text-white hover:text-black rounded-lg border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg hover:scale-105"
-              title={
-                isCanvasOpen
-                  ? "Close Canvas View"
-                  : "Expand to Infinite Canvas Grid"
-              }
-            >
-              {isCanvasOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
-                  <div className="bg-current rounded-[1px]" />
-                  <div className="bg-current rounded-[1px]" />
-                  <div className="bg-current rounded-[1px]" />
-                  <div className="bg-current rounded-[1px]" />
-                </div>
-              )}
-            </button>
+            {/* Scroll Down Helper Badge */}
+            <div className="hidden md:flex items-center gap-2 font-mono text-[10px] font-bold text-white uppercase tracking-widest bg-white/10 px-3.5 py-1.5 rounded-full border border-white/15">
+              <MoveHorizontal className="w-3.5 h-3.5 text-[#7C3AED] animate-pulse" />
+              <span>SCROLL DOWN TO SLIDE GALLERY</span>
+            </div>
           </div>
-
-          {/* Background Wireframe CAD Building Vectors */}
-          <div className="absolute inset-0 pointer-events-none opacity-20 flex items-center justify-center">
-            <svg
-              className="w-[900px] h-[500px] text-white/30"
-              viewBox="0 0 800 500"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.75"
-            >
-              <path
-                d="M50 400 L200 150 L450 150 L600 400 Z"
-                strokeDasharray="4 4"
-              />
-              <path d="M200 150 L200 400 M450 150 L450 400" />
-              <path
-                d="M100 320 L550 320 M150 240 L500 240 M220 180 L430 180"
-                strokeDasharray="2 2"
-              />
-              <circle cx="325" cy="270" r="90" strokeDasharray="3 3" />
-              <circle cx="325" cy="270" r="140" strokeDasharray="1 4" />
-              <line x1="50" y1="450" x2="750" y2="450" strokeWidth="1.5" />
-            </svg>
-          </div>
-
-          {/* ========================================================================= */}
-          {/* STATE 1: INITIAL STACKED POSITION ("The Gallery")                */}
-          {/* ========================================================================= */}
-          <AnimatePresence mode="wait">
-            {!isCanvasOpen && (
-              <motion.div
-                key="stacked-initial-state"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.04 }}
-                transition={{ duration: 0.4 }}
-                className="w-full h-full relative flex flex-col justify-between p-6 sm:p-12 z-20"
-              >
-                {/* Center 3D Stacked Cards Carousel */}
-                <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-                  <div className="relative w-[300px] sm:w-[380px] h-[380px] sm:h-[460px] flex items-center justify-center pointer-events-auto">
-                    {galleryPhotos.map((photo, index) => {
-                      const offset = index - activeStackIndex;
-                      const isCenter = offset === 0;
-                      if (Math.abs(offset) > 2) return null;
-
-                      return (
-                        <motion.div
-                          key={photo.id}
-                          layout
-                          animate={{
-                            x: offset * 90,
-                            scale: isCenter ? 1 : 0.82,
-                            rotateY: offset * -15,
-                            zIndex: 20 - Math.abs(offset) * 5,
-                            opacity: isCenter
-                              ? 1
-                              : Math.abs(offset) === 1
-                                ? 0.7
-                                : 0.3,
-                          }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 260,
-                            damping: 26,
-                          }}
-                          onClick={() => {
-                            if (isCenter) {
-                              setIsCanvasOpen(true); // ON CLICK ANIMATION TRIGGER: EXPANDS TO CANVAS!
-                            } else {
-                              setActiveStackIndex(index);
-                            }
-                          }}
-                          className={`absolute w-full h-full rounded-2xl overflow-hidden border-2 cursor-pointer shadow-2xl group ${
-                            isCenter
-                              ? "border-white shadow-[0_20px_50px_rgba(0,0,0,0.9)]"
-                              : "border-white/20 hover:border-white/60"
-                          }`}
-                        >
-                          <img
-                            src={photo.image}
-                            alt={photo.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 filter contrast-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                          {/* Hover Badge over Center Card (Exact Dribbble "• EXPLORE" badge!) */}
-                          {isCenter && (
-                            <div className="absolute inset-0 flex items-center justify-center">
-                              <div className="bg-black/90 text-white backdrop-blur-md px-5 py-2.5 rounded-full border border-white/30 font-mono text-xs font-bold uppercase tracking-widest shadow-2xl group-hover:scale-110 transition-transform flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
-                                <span>• EXPLORE</span>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Top Study Tag */}
-                          <div className="absolute top-4 left-4 bg-black/80 text-white font-mono text-[10px] font-black px-2.5 py-1 rounded border border-white/20 uppercase">
-                            {photo.studyNumber}
-                          </div>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Bottom Left Big Headline ("The Gallery") */}
-                <div className="mt-auto relative z-20 max-w-md pointer-events-auto">
-                  <span className="font-mono text-xs text-[#A78BFA] font-bold uppercase tracking-widest block mb-2">
-                    PIXELFLAKES ARCHIVE
-                  </span>
-                  <h3 className="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase leading-[0.88] mb-4">
-                    The Gallery
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#9C94B8] font-medium leading-relaxed">
-                    Identity is unique and we believe that in a world where
-                    limitations are falling quicker than we realize, the only
-                    thing stopping us from creating that identity is
-                    imagination.
-                  </p>
-                </div>
-
-                {/* Bottom Right Controls */}
-                <div className="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 z-20 pointer-events-auto flex items-center gap-6">
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() =>
-                        setActiveStackIndex((prev) =>
-                          prev === 0 ? galleryPhotos.length - 1 : prev - 1,
-                        )
-                      }
-                      className="w-10 h-10 bg-white/10 hover:bg-white text-white hover:text-black rounded-xl border border-white/20 flex items-center justify-center transition-all cursor-pointer"
-                    >
-                      <ChevronLeft className="w-5 h-5" />
-                    </button>
-                    <button
-                      onClick={() =>
-                        setActiveStackIndex(
-                          (prev) => (prev + 1) % galleryPhotos.length,
-                        )
-                      }
-                      className="w-10 h-10 bg-white/10 hover:bg-white text-white hover:text-black rounded-xl border border-white/20 flex items-center justify-center transition-all cursor-pointer"
-                    >
-                      <ChevronRight className="w-5 h-5" />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* ========================================================================= */}
-          {/* STATE 2: EXPANDED INFINITE 2D DRAG CANVAS ("• CLICK & DRAG CANVAS")        */}
-          {/* ========================================================================= */}
-          <AnimatePresence mode="wait">
-            {isCanvasOpen && (
-              <motion.div
-                key="canvas-expanded-state"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
-                ref={viewportRef}
-                className="w-full h-full relative overflow-hidden bg-[#121118] cursor-grab active:cursor-grabbing z-20 select-none"
-              >
-                {/* Floating Pill Badge: "• CLICK & DRAG CANVAS" */}
-                <div className="absolute top-6 left-1/2 -translate-x-1/2 z-30 bg-black/90 backdrop-blur-md px-5 py-2 rounded-full border border-white/30 shadow-2xl flex items-center gap-2.5 pointer-events-none">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F] animate-ping" />
-                  <span className="font-mono text-xs font-black text-white uppercase tracking-widest">
-                    • CLICK & DRAG CANVAS
-                  </span>
-                </div>
-
-                {/* Background Blueprint Grid Lines */}
-                <div
-                  className="absolute inset-0 pointer-events-none opacity-20"
-                  style={{
-                    backgroundImage: `
-                      linear-gradient(to right, rgba(124, 58, 237, 0.35) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(124, 58, 237, 0.35) 1px, transparent 1px)
-                    `,
-                    backgroundSize: "70px 70px",
-                  }}
-                />
-
-                {/* 2D Draggable Canvas Space */}
-                <motion.div
-                  ref={canvasRef}
-                  drag
-                  dragConstraints={{
-                    left: -650,
-                    right: 650,
-                    top: -450,
-                    bottom: 450,
-                  }}
-                  dragElastic={0.08}
-                  dragTransition={{ power: 0.3, timeConstant: 250 }}
-                  onDragStart={() => setHasDragged(true)}
-                  onDragEnd={() => setTimeout(() => setHasDragged(false), 60)}
-                  style={{ x, y }}
-                  className="w-[1900px] h-[1300px] absolute -top-[300px] -left-[300px] select-none"
-                >
-                  {/* Floating Scattered Gallery Photo Cards */}
-                  {galleryPhotos.map((photo) => (
-                    <motion.div
-                      key={photo.id}
-                      whileHover={{ scale: 1.06, zIndex: 40 }}
-                      onClick={() => {
-                        if (!hasDragged) setSelectedPhoto(photo);
-                      }}
-                      style={{
-                        top: photo.canvasPos.top,
-                        left: photo.canvasPos.left,
-                        width: photo.canvasPos.width,
-                        height: photo.canvasPos.height,
-                      }}
-                      className="absolute rounded-2xl overflow-hidden border-2 border-white/30 hover:border-white shadow-[0_15px_45px_rgba(0,0,0,0.85)] cursor-pointer group transition-colors bg-[#12111A]"
-                    >
-                      <img
-                        src={photo.image}
-                        alt={photo.title}
-                        draggable={false}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 pointer-events-none filter contrast-105 brightness-95"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-
-                      {/* Top Badge: STUDY // 01 */}
-                      <div className="absolute top-2.5 left-2.5 bg-black/80 text-white font-mono text-[9px] font-black px-2.5 py-1 rounded-md border border-white/20 tracking-widest uppercase">
-                        {photo.studyNumber}
-                      </div>
-
-                      {/* Bottom Overlay Info */}
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 text-left">
-                        <h4 className="text-xs sm:text-sm font-black uppercase text-white tracking-tight truncate leading-tight drop-shadow-md">
-                          {photo.title}
-                        </h4>
-                        <p className="text-[9px] font-mono text-[#A78BFA] font-bold uppercase truncate mt-0.5">
-                          {photo.category}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
 
@@ -466,16 +773,15 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedPhoto(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/92 backdrop-blur-2xl animate-in fade-in duration-200 text-left"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/92 backdrop-blur-2xl text-left"
           >
             <motion.div
-              initial={{ scale: 0.88, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.88, opacity: 0 }}
+              exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
               className="bg-[#12111A] border-2 border-white/30 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative"
             >
-              {/* macOS Window Controls */}
               <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
                 <div className="flex gap-1.5 items-center">
                   <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
@@ -488,12 +794,12 @@ export function GallerySection() {
                 <button
                   onClick={() => setSelectedPhoto(null)}
                   className="text-white/70 hover:text-white bg-white/10 p-2 rounded-xl border border-white/20 transition-colors cursor-pointer"
+                  aria-label="Close photo details"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Main Photo Display */}
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/20 mb-6 shadow-2xl">
                 <img
                   src={selectedPhoto.image}
@@ -502,7 +808,6 @@ export function GallerySection() {
                 />
               </div>
 
-              {/* Specs & Description */}
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-mono font-bold uppercase text-[#A78BFA] bg-white/10 px-3 py-1 rounded-md border border-white/20">
@@ -521,7 +826,7 @@ export function GallerySection() {
                   {selectedPhoto.desc}
                 </p>
 
-                <div className="bg-[#1A1729] p-4 rounded-xl border border-[#7C3AED]/30 font-mono text-xs text-[#C4B5FD] flex flex-wrap justify-between gap-3">
+                <div className="bg-[#1A1729] p-4 rounded-xl border border-[#7C3AED]/30 font-mono text-[#C4B5FD] flex flex-wrap justify-between gap-3">
                   <div>
                     <span className="text-[#A78BFA] font-bold uppercase">
                       METRIC:
