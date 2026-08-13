@@ -72,6 +72,17 @@ export const currentTeamMembers: TeamMember[] = [
     github: "https://github.com/",
   },
   {
+    name: "Abhay Singh Sisoodiya",
+    role: "ADVISOR",
+    email: "abhaysingh2005xyz@gmail.com",
+    badge: "Advisor",
+    batchYear: "2023",
+    image: "https://lh3.googleusercontent.com/d/1rb71ZIJPH76E3HcaOMk_-9ooI_KUFiZr",
+    linkedin: "https://www.linkedin.com/in/abhay-singh-sisoodiya-859a63299/",
+    instagram: "https://www.instagram.com/abhaysinghsisoodiya/",
+    github: "https://github.com/Sisoodiya",
+  },
+  {
     name: "DIKESH PATEL",
     role: "HEAD OF TECHNICAL COUNCIL",
     email: "heisdk25@gmail.com",
@@ -205,6 +216,17 @@ export const former2023Members: TeamMember[] = [
     instagram: "",
     isPast: true,
   },
+  {
+    name: "Abhay Singh Sisoodiya",
+    role: "FORMER VICE-PRESIDENT, GNOSVIA",
+    email: "abhaysingh2005xyz@gmail.com",
+    image: "https://lh3.googleusercontent.com/d/1rb71ZIJPH76E3HcaOMk_-9ooI_KUFiZr",
+    badge: "BATCH OF '23",
+    linkedin: "https://www.linkedin.com/in/abhay-singh-sisoodiya-859a63299/",
+    github: "https://github.com/Sisoodiya",
+    instagram: "https://www.instagram.com/abhaysinghsisoodiya/",
+    isPast: true,
+  },
 ];
 
 function MemberAvatar({
@@ -256,7 +278,7 @@ export function TeamSection() {
   const [viewMode, setViewMode] = useState<"current" | "past">("current");
   const [showOtherFaculty, setShowOtherFaculty] = useState(false);
 
-  // Convert lib/members entries for General Council
+  // Convert lib/members entries for General Council (loaded directly from data/members.json)
   const councilFromLib: TeamMember[] = allMembers
     .filter((m) => m.isCurrentCouncil)
     .map((m) => ({
@@ -274,18 +296,25 @@ export function TeamSection() {
       imageScale: m.imageScale,
     }));
 
-  // Merge currentTeamMembers with lib/members (preventing duplicates)
-  const mergedCurrentTeam = [
-    ...currentTeamMembers,
-    ...councilFromLib.filter(
-      (libMem) =>
-        !currentTeamMembers.some(
-          (t) => t.name.trim().toLowerCase() === libMem.name.trim().toLowerCase()
-        )
-    ),
-  ];
+  // Convert lib/members entries for Former Council / Past Members (loaded directly from data/members.json)
+  const pastMembersFromLib: TeamMember[] = allMembers
+    .filter((m) => m.isFormer)
+    .map((m) => ({
+      name: m.name,
+      role: m.formerPosition ? `FORMER ${m.formerPosition.toUpperCase()}` : "FORMER COUNCIL MEMBER",
+      email: m.email,
+      image: m.directPhotoUrl,
+      badge: `BATCH OF '${m.batchYear ? m.batchYear.slice(-2) : "23"}`,
+      linkedin: m.linkedin,
+      github: m.github,
+      instagram: m.instagram,
+      batchYear: m.batchYear,
+      isPast: true,
+      imagePosition: m.imagePosition,
+      imageScale: m.imageScale,
+    }));
 
-  const displayedMembers = viewMode === "current" ? mergedCurrentTeam : former2023Members;
+  const displayedMembers = viewMode === "current" ? councilFromLib : pastMembersFromLib;
 
   return (
     <section
