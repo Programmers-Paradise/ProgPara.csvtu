@@ -14,7 +14,7 @@ export function ZoomBackground() {
 
   // Hardware-accelerated scale, opacity, and parallax Y transforms
   const scale = useTransform(smoothProgress, [0, 1], [1, 1.75]);
-  const opacity = useTransform(smoothProgress, [0, 0.5, 1], [0.35, 0.5, 0.65]);
+  const opacity = useTransform(smoothProgress, [0, 0.5, 1], [0.45, 0.65, 0.8]);
   const y = useTransform(smoothProgress, [0, 1], ["0%", "8%"]);
 
   return (

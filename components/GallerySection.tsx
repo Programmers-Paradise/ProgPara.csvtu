@@ -9,6 +9,7 @@ import {
   MoveHorizontal,
   ArrowDown,
 } from "lucide-react";
+import { DoodleTape } from "@/components/DoodleIllustrations";
 import "./GallerySection.css";
 
 export interface GalleryPhoto {
@@ -677,8 +678,9 @@ export function GallerySection() {
                     setSelectedPhoto(photo);
                   }
                 }}
-                className={`horizontal-card ${photo.aspectRatio} group relative rounded-3xl overflow-hidden border-2 border-[#2A2733] hover:border-white/80 bg-[#161517] cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED]`}
+                className={`horizontal-card ${photo.aspectRatio} group relative rounded-3xl overflow-hidden border-2 border-[#7C3AED]/60 hover:border-[#A78BFA] bg-[#161517] cursor-pointer shadow-[4px_4px_0px_#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]`}
               >
+                <DoodleTape className="absolute -top-3 right-6 z-20" />
                 <div className="horizontal-card-img-wrapper">
                   <img
                     ref={(el) => {

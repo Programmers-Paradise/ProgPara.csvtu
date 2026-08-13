@@ -1,38 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
-  Search,
   Users,
-  BrainCircuit,
-  Code2,
-  ShieldCheck,
-  Cpu,
-  Palette,
   ChevronRight,
   X,
   Sparkles,
   CheckCircle2,
   ArrowUpRight,
-  Server,
   Zap,
-  Calendar,
-  Send,
   Flame,
   Terminal,
   Activity,
-  Award,
   Layers,
-  Lock,
-  Compass,
-  History,
   Check,
   Mail,
   ExternalLink,
   Copy,
+  Send,
+  FolderTree,
+  Cpu,
+  ArrowRight,
+  Building2,
+  Calendar,
 } from "lucide-react";
 import { LinkedinIcon, InstagramIcon, GithubIcon } from "@/components/Icons";
+import {
+  AIRobotMascot,
+  RoboticArmIllustration,
+  CyberShieldLock,
+  AlgoGraphChess,
+  GitTreeOpenSource,
+  DoodleTape,
+  DoodleArrow,
+  DoodleSparkle,
+} from "@/components/DoodleIllustrations";
 
 export interface ClubMember {
   name: string;
@@ -98,11 +101,11 @@ export interface DedicatedClub {
   };
 }
 
-const dedicatedClubsData: DedicatedClub[] = [
+export const dedicatedClubsData: DedicatedClub[] = [
   {
     id: "gnosvia",
     sectionId: "club-gnosvia",
-    name: "GNOSVIA - AI & MACHINE LEARNING LAB",
+    name: "GNOSVIA",
     shortCode: "GNOSVIA // AI-ML",
     tagline: "Pioneering Machine Intelligence, Deep Learning & LLM Systems",
     categoryLabel: "Artificial Intelligence & Machine Learning",
@@ -244,86 +247,6 @@ const dedicatedClubsData: DedicatedClub[] = [
           "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
         badge: "BATCH '26",
       },
-      {
-        name: "Siddharth Sen",
-        role: "GNOSVIA Founder '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Megha Sahu",
-        role: "ML Specialist '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Tarun Gupta",
-        role: "Research Head '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Swati Sahu",
-        role: "Data Lead '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Alok Nair",
-        role: "Lab Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Bhavna Joshi",
-        role: "Neural Eng '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Chirag Shah",
-        role: "MLOps Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Pooja Sahu",
-        role: "ML Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
     ],
     upcomingEvents: [
       {
@@ -368,7 +291,7 @@ const dedicatedClubsData: DedicatedClub[] = [
   {
     id: "nextronix",
     sectionId: "club-nextronix",
-    name: "NEXTRONIX - ROBOTICS & IOT CLUB",
+    name: "NEXTRONIX",
     shortCode: "NEXTRONIX // ROBOTICS-IOT",
     tagline:
       "Innovating Embedded Systems, Autonomous Robotics & Smart IoT Networks",
@@ -471,106 +394,6 @@ const dedicatedClubsData: DedicatedClub[] = [
         image:
           "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
       },
-      {
-        name: "Naman Sharma",
-        role: "Firmware Head '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Riya Kapoor",
-        role: "PCB Designer '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Sahil Khan",
-        role: "Telemetry Lead '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Garima Sahu",
-        role: "Embedded Dev '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Varun Roy",
-        role: "Robotics Lead '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Divyansh Jain",
-        role: "IoT Specialist '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Sneha Deshmukh",
-        role: "Automation Head '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Rohan Agrawal",
-        role: "Wing Founder '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Tanvi Patel",
-        role: "Drone Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Jayesh Sahu",
-        role: "Hardware Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
     ],
     upcomingEvents: [
       {
@@ -615,7 +438,7 @@ const dedicatedClubsData: DedicatedClub[] = [
   {
     id: "aegis",
     sectionId: "club-aegis",
-    name: "AEGIS - BLOCKCHAIN & CYBERSECURITY CLUB",
+    name: "AEGIS",
     shortCode: "AEGIS // CHAIN-SEC",
     tagline:
       "Securing Digital Infrastructure, Smart Contracts & Ethical Hacking",
@@ -709,76 +532,6 @@ const dedicatedClubsData: DedicatedClub[] = [
         image:
           "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
       },
-      {
-        name: "Sameer Verma",
-        role: "Smart Contract Lead '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Nisha Gupta",
-        role: "Red Team Specialist '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Parth Sahu",
-        role: "CTF Captain '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Mayank Sharma",
-        role: "Security Lead '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Isha Srivastava",
-        role: "Crypto Analyst '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Ayush Sahu",
-        role: "Wing Founder '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Deepa Verma",
-        role: "Cybersec Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
     ],
     upcomingEvents: [
       {
@@ -823,7 +576,7 @@ const dedicatedClubsData: DedicatedClub[] = [
   {
     id: "ace",
     sectionId: "club-ace",
-    name: "ACE - COMPETITIVE PROGRAMMING CLUB",
+    name: "ACE",
     shortCode: "ACE // CODE-CP",
     tagline:
       "Mastering Algorithmic Thinking, Data Structures & ICPC Contest Strategy",
@@ -916,66 +669,6 @@ const dedicatedClubsData: DedicatedClub[] = [
         image:
           "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
       },
-      {
-        name: "Vivek Sharma",
-        role: "Grandmaster '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Shreya Gupta",
-        role: "Graph Theory Head '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Abhishek Sahu",
-        role: "CP Lead '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Pallavi Sen",
-        role: "Algo Architect '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Sandeep Sahu",
-        role: "Founding President '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Anjali Patel",
-        role: "ICPC Regionalist '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
     ],
     upcomingEvents: [
       {
@@ -1020,7 +713,7 @@ const dedicatedClubsData: DedicatedClub[] = [
   {
     id: "matrix",
     sectionId: "club-matrix",
-    name: "MATRIX - OPEN SOURCE CLUB",
+    name: "MATRIX",
     shortCode: "MATRIX // OPEN-SOURCE",
     tagline:
       "Driving Open Source Contributions, Developer Tooling & Git Workflows",
@@ -1104,66 +797,6 @@ const dedicatedClubsData: DedicatedClub[] = [
         image:
           "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
       },
-      {
-        name: "Pranav Sharma",
-        role: "GSoC Scholar '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Sanya Gupta",
-        role: "Repo Maintainer '26",
-        year: "Batch 2026",
-        batchYear: "2026",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '26",
-      },
-      {
-        name: "Tarak Sahu",
-        role: "Open Source Lead '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Ritu Verma",
-        role: "DevOps Contributor '25",
-        year: "Batch 2025",
-        batchYear: "2025",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '25",
-      },
-      {
-        name: "Hemant Sahu",
-        role: "Founding Lead '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
-      {
-        name: "Urvashi Patel",
-        role: "GSoC Mentor '24",
-        year: "Batch 2024",
-        batchYear: "2024",
-        isPast: true,
-        image:
-          "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-        badge: "BATCH '24",
-      },
     ],
     upcomingEvents: [
       {
@@ -1207,208 +840,428 @@ const dedicatedClubsData: DedicatedClub[] = [
   },
 ];
 
-function ClubClubSection({
+/**
+ * Clean Animated Count-Up Number Component
+ */
+function StatCountUp({ value, duration = 1.4 }: { value: string | number; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true });
+  const [displayValue, setDisplayValue] = useState<string>("");
+
+  useEffect(() => {
+    if (!isInView) return;
+    const strVal = String(value);
+    const match = strVal.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!match) {
+      setDisplayValue(strVal);
+      return;
+    }
+    const prefix = match[1];
+    const numericVal = parseFloat(match[2]);
+    const suffix = match[3];
+    const isFloat = match[2].includes(".");
+    const decimals = isFloat ? (match[2].split(".")[1] || "").length : 0;
+
+    let startTime: number | null = null;
+    let animationFrameId: number;
+
+    const updateCount = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
+      const easeOutProgress = 1 - Math.pow(1 - progress, 3);
+      const current = numericVal * easeOutProgress;
+
+      const formattedNumber = isFloat
+        ? current.toFixed(decimals)
+        : Math.floor(current).toString();
+
+      setDisplayValue(`${prefix}${formattedNumber}${suffix}`);
+
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(updateCount);
+      } else {
+        setDisplayValue(strVal);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(updateCount);
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [isInView, value, duration]);
+
+  return <span ref={ref}>{displayValue || String(value)}</span>;
+}
+
+/**
+ * Authentic Typing Terminal Component
+ */
+function TerminalBox({ header, lines }: { header: string; lines: string[] }) {
+  const [typedLines, setTypedLines] = useState<string[]>([]);
+  const [lineIdx, setLineIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+
+  useEffect(() => {
+    setTypedLines([]);
+    setLineIdx(0);
+    setCharIdx(0);
+  }, [lines]);
+
+  useEffect(() => {
+    if (lineIdx >= lines.length) return;
+    const currentLine = lines[lineIdx];
+
+    const timer = setTimeout(() => {
+      if (charIdx < currentLine.length) {
+        setTypedLines((prev) => {
+          const next = [...prev];
+          next[lineIdx] = currentLine.slice(0, charIdx + 1);
+          return next;
+        });
+        setCharIdx((c) => c + 1);
+      } else {
+        setLineIdx((l) => l + 1);
+        setCharIdx(0);
+      }
+    }, currentLine.startsWith("$") ? 18 : 10);
+
+    return () => clearTimeout(timer);
+  }, [lineIdx, charIdx, lines]);
+
+  return (
+    <div className="bg-[#08080C] border border-white/10 rounded-2xl p-5 shadow-xl font-mono text-left space-y-3">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#F5F3FF]">
+          <Terminal className="w-4 h-4 text-[#A78BFA]" />
+          <span>{header}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-[#27C93F] animate-ping" />
+          <span className="text-[10px] text-[#9C94B8] uppercase">LIVE</span>
+        </div>
+      </div>
+
+      <div className="space-y-1.5 text-xs text-[#9C94B8] min-h-[120px] leading-relaxed">
+        {typedLines.map((line, idx) => (
+          <p
+            key={idx}
+            className={
+              line.startsWith("$")
+                ? "text-[#C4B5FD] font-bold"
+                : line.startsWith("[")
+                ? "text-[#27C93F] font-bold"
+                : line.startsWith(">>")
+                ? "text-[#F5F3FF]"
+                : "text-[#9C94B8]"
+            }
+          >
+            {line}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Master Chapter Showcase Panel (Right Side in Directory)
+ */
+function ChapterShowcase({
   club,
   onApply,
 }: {
   club: DedicatedClub;
-  onApply: () => void;
+  onApply: (club: DedicatedClub) => void;
 }) {
-  const [viewMode, setViewMode] = useState<"current" | "past">("current");
-  const [selectedPastYear, setSelectedPastYear] = useState<
-    "2024" | "2025" | "2026"
-  >("2024");
-
-  const currentMembers = club.members.filter(
-    (m) => !m.isPast || m.batchYear === "2027",
-  );
-  const pastMembersForYear = club.members.filter(
-    (m) => m.isPast && m.batchYear === selectedPastYear,
-  );
-
-  const activeMembers =
-    viewMode === "current" ? currentMembers : pastMembersForYear;
+  const renderMascot = () => {
+    switch (club.id) {
+      case "gnosvia":
+        return <AIRobotMascot size={80} />;
+      case "nextronix":
+        return <RoboticArmIllustration size={80} />;
+      case "aegis":
+        return <CyberShieldLock size={80} />;
+      case "ace":
+        return <AlgoGraphChess size={80} />;
+      case "matrix":
+        return <GitTreeOpenSource size={80} />;
+      default:
+        return null;
+    }
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.1 }}
-      transition={{ duration: 0.6, delay: 0.15 }}
-      className="bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-3xl p-6 sm:p-8 text-left shadow-2xl"
+      key={club.id}
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -15 }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      className="cartoon-box p-6 sm:p-10 text-left space-y-10 relative overflow-hidden"
     >
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6 border-b border-[#7C3AED]/20 pb-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#A78BFA]" />
-            <h4 className="text-xl font-black uppercase text-[#F5F3FF] tracking-tight">
-              {club.name} —{" "}
-              {viewMode === "current"
-                ? "CURRENT Club"
-                : `BATCH OF ${selectedPastYear} Club`}{" "}
-              ({activeMembers.length})
-            </h4>
+      <DoodleTape className="absolute -top-3 right-10" />
+
+      {/* Chapter Branding Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-b-2 border-[#7C3AED]/30 pb-8">
+        <div className="flex items-center gap-5">
+          {/* Cartoon Mascot Box */}
+          <div
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#1A1729] border-2 p-2 flex items-center justify-center shrink-0 shadow-[3px_3px_0px_#7C3AED] relative group"
+            style={{ borderColor: club.accentColor }}
+          >
+            {renderMascot()}
           </div>
-          <p className="text-xs text-[#9C94B8] font-mono mt-1">
-            {viewMode === "current"
-              ? "Active student leaders, domain specialists, and mentors shaping this wing."
-              : `Student leaders and members from the Batch of ${selectedPastYear}.`}
+
+          <div className="space-y-1">
+            <span
+              className="inline-block text-[11px] font-mono font-black uppercase tracking-wider px-3 py-1 rounded-full border-2"
+              style={{
+                color: club.accentColor,
+                backgroundColor: `${club.accentColor}18`,
+                borderColor: `${club.accentColor}60`,
+              }}
+            >
+              {club.categoryLabel}
+            </span>
+
+            {/* Parent/Child Badge */}
+            {club.id === "ace" && (
+              <span className="ml-2 inline-block text-[10px] font-mono font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#F59E0B] text-black shadow">
+                ★ PARENT CLUB OF MATRIX
+              </span>
+            )}
+            {club.id === "matrix" && (
+              <span className="ml-2 inline-block text-[10px] font-mono font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#EC4899] text-white shadow">
+                🔗 CHILD CLUB UNDER ACE
+              </span>
+            )}
+
+            <h3 className="text-3xl sm:text-5xl font-black uppercase text-[#F5F3FF] tracking-tight">
+              {club.name}
+            </h3>
+            <p className="text-sm font-semibold text-[#9C94B8]">
+              {club.tagline}
+            </p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => onApply(club)}
+          className="btn-glow px-6 py-3.5 rounded-2xl font-mono text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer text-white shrink-0 shadow-lg"
+          style={{ backgroundColor: club.accentColor, borderColor: "#A78BFA" }}
+        >
+          <Sparkles className="w-4 h-4 text-white" />
+          <span>JOIN {club.id.toUpperCase()}</span>
+        </button>
+      </div>
+
+      {/* 4 Clean Metric Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="bg-[#1A1729] border border-white/10 p-4 rounded-2xl text-center">
+          <p className="text-3xl font-black font-mono text-[#F5F3FF]">
+            <StatCountUp value={club.stats.membersCount} />
+          </p>
+          <p className="text-[11px] font-mono font-bold text-[#9C94B8] uppercase mt-1">
+            ACTIVE MEMBERS
           </p>
         </div>
 
-        {/* Current vs Batch Of Toggle */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1.5 bg-[#1A1729] p-1.5 rounded-xl border border-[#7C3AED]/40">
-            <button
-              onClick={() => setViewMode("current")}
-              className={`px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer ${
-                viewMode === "current"
-                  ? "bg-[#7C3AED] text-white shadow"
-                  : "text-[#9C94B8] hover:text-white"
-              }`}
-            >
-              <Users className="w-3 h-3" />
-              <span>CURRENT</span>
-            </button>
+        <div className="bg-[#1A1729] border border-white/10 p-4 rounded-2xl text-center">
+          <p className="text-3xl font-black font-mono text-[#F5F3FF]">
+            <StatCountUp value={club.stats.activeProjects} />
+          </p>
+          <p className="text-[11px] font-mono font-bold text-[#9C94B8] uppercase mt-1">
+            LIVE PROJECTS
+          </p>
+        </div>
 
-            <button
-              onClick={() => setViewMode("past")}
-              className={`px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer ${
-                viewMode === "past"
-                  ? "bg-[#7C3AED] text-white shadow"
-                  : "text-[#9C94B8] hover:text-white"
-              }`}
-            >
-              <span>BATCH OF</span>
-              <span className="bg-[#F59E0B] text-black text-[8px] font-black px-1 rounded">
-                TAG
-              </span>
-            </button>
-          </div>
+        <div className="bg-[#1A1729] border border-white/10 p-4 rounded-2xl text-center">
+          <p className="text-3xl font-black font-mono text-[#F5F3FF]">
+            <StatCountUp value={`${club.stats.workshops}+`} />
+          </p>
+          <p className="text-[11px] font-mono font-bold text-[#9C94B8] uppercase mt-1">
+            WORKSHOPS
+          </p>
+        </div>
 
-          <button
-            onClick={onApply}
-            className="bg-[#1A1729] hover:bg-[#7C3AED] text-[#C4B5FD] hover:text-white px-3 py-2 rounded-xl border border-[#7C3AED]/40 font-mono text-xs font-bold uppercase transition-all flex items-center gap-1.5 cursor-pointer"
+        <div className="bg-[#1A1729] border border-white/10 p-4 rounded-2xl text-center flex flex-col justify-center">
+          <p
+            className="text-base font-black font-mono uppercase truncate"
+            style={{ color: club.accentColor }}
           >
-            <span>JOIN Club</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+            <StatCountUp value={club.stats.rankOrMetric} />
+          </p>
+          <p className="text-[11px] font-mono font-bold text-[#9C94B8] uppercase mt-1">
+            BENCHMARK
+          </p>
         </div>
       </div>
 
-      {/* If Batch Of mode, show Year Filter Pills */}
-      {viewMode === "past" && (
-        <div className="mb-6 flex flex-wrap items-center gap-2 bg-[#1A1729] p-2.5 rounded-xl border border-[#7C3AED]/30">
-          <span className="font-mono text-xs font-bold text-[#A78BFA] uppercase flex items-center gap-1 mr-2">
-            <Calendar className="w-3.5 h-3.5" />
-            <span>SELECT BATCH YEAR:</span>
-          </span>
-          {(["2024", "2025", "2026"] as const).map((yr) => (
-            <button
-              key={yr}
-              onClick={() => setSelectedPastYear(yr)}
-              className={`px-3.5 py-1.5 font-mono text-xs font-bold rounded-lg border transition-all cursor-pointer ${
-                selectedPastYear === yr
-                  ? "bg-[#F59E0B] text-black border-amber-300 font-black shadow-md"
-                  : "bg-[#12111A] text-[#C4B5FD] border-[#7C3AED]/30 hover:border-[#F59E0B] hover:text-white"
-              }`}
+      {/* Chapter Overview & Features List */}
+      <div className="space-y-4">
+        <h4 className="text-sm font-mono font-bold uppercase text-[#F5F3FF] flex items-center gap-2">
+          <FolderTree className="w-4 h-4 text-[#A78BFA]" />
+          <span>CHAPTER CHARTER & DOMAIN FOCUS</span>
+        </h4>
+        <p className="text-sm text-[#9C94B8] font-medium leading-relaxed">
+          {club.detailedDescription}
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          {club.features.map((feat, fIdx) => (
+            <div
+              key={fIdx}
+              className="flex items-center gap-2.5 text-xs font-mono text-[#F5F3FF] bg-[#1A1729] p-3 rounded-xl border border-white/10"
             >
-              <span>BATCH OF {yr}</span>
-              <span className="text-[10px] opacity-80 ml-1">
-                (&apos;{yr.slice(2)})
-              </span>
-            </button>
+              <Check className="w-4 h-4 text-[#27C93F] shrink-0" />
+              <span>{feat}</span>
+            </div>
           ))}
-          <span className="ml-auto font-mono text-[10px] text-[#9C94B8] font-bold uppercase bg-[#12111A] px-2.5 py-1 rounded-md border border-[#7C3AED]/20">
-            BATCH OF {selectedPastYear}: {pastMembersForYear.length} MEMBERS
+        </div>
+      </div>
+
+      {/* Grid: Terminal Output + Active Projects */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Terminal Box */}
+        <div className="lg:col-span-6">
+          <TerminalBox
+            header={club.terminalSnippet.header}
+            lines={club.terminalSnippet.lines}
+          />
+        </div>
+
+        {/* Projects & Tech Stack */}
+        <div className="lg:col-span-6 space-y-6">
+          <div className="bg-[#1A1729] border border-white/10 rounded-2xl p-5 space-y-3">
+            <h4 className="font-mono text-xs font-bold uppercase text-[#F5F3FF] flex items-center gap-2">
+              <Activity className="w-4 h-4 text-[#A78BFA]" />
+              <span>ACTIVE PROJECTS</span>
+            </h4>
+            <div className="space-y-2">
+              {club.activeProjectsList.map((proj, pIdx) => (
+                <div
+                  key={pIdx}
+                  className="bg-[#12111A] border border-white/10 p-3 rounded-xl flex items-center justify-between"
+                >
+                  <div>
+                    <p className="text-xs font-bold text-[#F5F3FF] uppercase">
+                      {proj.title}
+                    </p>
+                    <p className="text-[10px] text-[#9C94B8] font-mono mt-0.5">
+                      {proj.desc}
+                    </p>
+                  </div>
+                  <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-white/10 text-white shrink-0">
+                    {proj.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-[#1A1729] border border-white/10 rounded-2xl p-5 space-y-3">
+            <h4 className="font-mono text-xs font-bold uppercase text-[#F5F3FF] flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#A78BFA]" />
+              <span>TECH STACK & TOOLS</span>
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {club.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="bg-[#12111A] text-[#F5F3FF] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-white/10"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Squad Members */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4 text-[#A78BFA]" />
+            <h4 className="text-sm font-mono font-bold uppercase text-[#F5F3FF]">
+              {club.name} — ACTIVE LEADERSHIP & MEMBERS
+            </h4>
+          </div>
+          <span className="text-xs font-mono text-[#9C94B8]">
+            {club.members.length} Members
           </span>
         </div>
-      )}
 
-      {/* Grid of Members Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {activeMembers.map((mem, mIdx) => (
-          <motion.div
-            key={mIdx}
-            initial={{ opacity: 0, y: 25, scale: 0.9 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: false, amount: 0.1 }}
-            transition={{ duration: 0.4, delay: mIdx * 0.08 }}
-            whileHover={{ y: -4, scale: 1.03 }}
-            className="bg-[#1A1729] border border-[#7C3AED]/40 rounded-xl p-3 flex flex-col justify-between hover:border-[#A78BFA] transition-all group"
-          >
-            <div>
-              {/* Member Image Box */}
-              <div className="w-full aspect-square rounded-lg overflow-hidden mb-3 border border-[#7C3AED]/30 bg-[#0A0A0F] relative">
-                <img
-                  src={mem.image}
-                  alt={mem.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                {mem.badge && (
-                  <span
-                    className={`absolute top-1 right-1 text-white text-[8px] font-mono font-black px-1.5 py-0.5 rounded shadow ${mem.isPast ? "bg-[#B45309]" : "bg-[#7C3AED]"}`}
-                  >
-                    {mem.badge}
-                  </span>
-                )}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          {club.members.map((mem, mIdx) => (
+            <div
+              key={mIdx}
+              className="bg-[#1A1729] border border-white/10 rounded-xl p-2.5 flex flex-col justify-between hover:border-white/30 transition-all group"
+            >
+              <div>
+                <div className="w-full aspect-square rounded-lg overflow-hidden mb-2 border border-white/10 bg-[#0A0A0F] relative">
+                  <img
+                    src={mem.image}
+                    alt={mem.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                  />
+                  {mem.badge && (
+                    <span
+                      className="absolute top-1 right-1 text-white text-[8px] font-mono font-bold px-1.5 py-0.5 rounded shadow"
+                      style={{
+                        backgroundColor: mem.isPast
+                          ? "#B45309"
+                          : club.accentColor,
+                      }}
+                    >
+                      {mem.badge}
+                    </span>
+                  )}
+                </div>
+                <h5 className="text-xs font-bold text-[#F5F3FF] uppercase truncate leading-tight">
+                  {mem.name}
+                </h5>
+                <p className="text-[10px] font-mono text-[#A78BFA] truncate mt-0.5">
+                  {mem.role}
+                </p>
               </div>
 
-              {/* Name & Role */}
-              <h5 className="text-xs font-extrabold text-[#F5F3FF] uppercase leading-tight truncate">
-                {mem.name}
-              </h5>
-              <p className="text-[10px] font-mono text-[#A78BFA] font-bold uppercase truncate mt-0.5">
-                {mem.role}
-              </p>
-              <p className="text-[9px] font-mono text-[#9C94B8] uppercase mt-0.5">
-                {mem.year}
-              </p>
+              <div className="flex items-center gap-1 pt-2 mt-2 border-t border-white/10">
+                <a
+                  href={mem.linkedin || "https://www.linkedin.com/"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0A66C2] p-1 bg-[#12111A] rounded border border-white/10 hover:scale-110 transition-transform"
+                  aria-label="LinkedIn"
+                >
+                  <LinkedinIcon className="w-3 h-3" />
+                </a>
+                <a
+                  href={mem.github || "https://github.com/"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#F5F3FF] p-1 bg-[#12111A] rounded border border-white/10 hover:scale-110 transition-transform"
+                  aria-label="GitHub"
+                >
+                  <GithubIcon className="w-3 h-3" />
+                </a>
+              </div>
             </div>
-
-            {/* LinkedIn, GitHub, Instagram Social Icons for ALL Club Profiles */}
-            <div className="flex items-center gap-1.5 pt-2 mt-2 border-t border-[#7C3AED]/20">
-              <a
-                href={mem.linkedin || "https://www.linkedin.com/"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex text-[#0A66C2] bg-[#12111A] p-1 rounded border border-[#7C3AED]/30 hover:scale-110 transition-transform"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon className="w-3 h-3" />
-              </a>
-
-              <a
-                href={mem.github || "https://github.com/"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex text-[#F5F3FF] bg-[#12111A] p-1 rounded border border-[#7C3AED]/30 hover:scale-110 transition-transform"
-                aria-label="GitHub"
-              >
-                <GithubIcon className="w-3 h-3" />
-              </a>
-
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex text-[#E1306C] bg-[#12111A] p-1 rounded border border-[#7C3AED]/30 hover:scale-110 transition-transform"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-3 h-3" />
-              </a>
-            </div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
     </motion.div>
   );
 }
 
-export function ClubsSection() {
+/**
+ * Parent Clubs Directory Component (Raycast / Vercel Directory Style)
+ */
+export function ClubsDirectory() {
   const TARGET_EMAIL = "akshagr10@gmail.com";
 
+  const [activeClubId, setActiveClubId] = useState<string>("gnosvia");
   const [applyClub, setApplyClub] = useState<DedicatedClub | null>(null);
+
+  // Application Modal state
   const [applicantName, setApplicantName] = useState("");
   const [applicantEmail, setApplicantEmail] = useState("");
   const [applicantYear, setApplicantYear] = useState("1st Year");
@@ -1416,12 +1269,15 @@ export function ClubsSection() {
   const [applicationSubmitted, setApplicationSubmitted] = useState(false);
   const [copiedDetails, setCopiedDetails] = useState(false);
 
+  const activeClub =
+    dedicatedClubsData.find((c) => c.id === activeClubId) || dedicatedClubsData[0];
+
   const getEmailContent = () => {
     if (!applyClub)
       return { subject: "", body: "", mailtoUrl: "", gmailUrl: "" };
 
-    const subject = `[ClubAPPLICATION] ${applyClub.name} (${applyClub.shortCode}) - ${applicantName}`;
-    const body = `ClubAPPLICATION DETAILS
+    const subject = `[CLUB APPLICATION] ${applyClub.name} (${applyClub.shortCode}) - ${applicantName}`;
+    const body = `CLUB APPLICATION DETAILS
 ----------------------------------------
 Target Club: ${applyClub.name} (${applyClub.shortCode})
 Club Lead: ${applyClub.lead.name} (${applyClub.lead.role})
@@ -1450,7 +1306,6 @@ Submitted via ProgPara Technical Society Portal
     e.preventDefault();
     if (applicantName && applicantEmail && applyClub) {
       const { mailtoUrl } = getEmailContent();
-      // Launch default mail client directly
       window.location.href = mailtoUrl;
       setApplicationSubmitted(true);
     }
@@ -1473,322 +1328,161 @@ Submitted via ProgPara Technical Society Portal
   };
 
   return (
-    <div
-      id="clubs"
-      className="w-full flex flex-col items-center overflow-x-clip"
-    >
-      {/* Top Main Section Header */}
+    <div id="clubs" className="w-full flex flex-col items-center overflow-x-clip">
+      {/* Section Header */}
       <motion.section
-        initial={{ opacity: 0, y: 40 }}
+        initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.2 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 pt-16 pb-10 border-t border-[#7C3AED]/20"
+        className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 pt-16 pb-8 border-t-2 border-[#7C3AED]/30 text-left relative"
       >
-        <div className="w-20 h-1 bg-gradient-to-r from-[#A78BFA] to-[#7C6FE0] mb-6 rounded-full shadow-sm" />
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#7C3AED]/15 border border-[#7C3AED]/30 rounded-lg text-[#C4B5FD] font-mono text-xs font-bold uppercase mb-3">
-              <Zap className="w-3.5 h-3.5 text-[#A78BFA]" />
-              <span>SOCIETY CHAPTERS & DEDICATED WINGS</span>
+          <div>
+            <div className="sticker-tag mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
+              <span>FIVE WAYS TO BUILD // PPTS CHAPTERS</span>
             </div>
-            <h2 className="text-4xl sm:text-6xl font-black uppercase tracking-tight leading-[0.9] text-[#F5F3FF]">
-              OFFICIAL <span className="text-[#A78BFA]">SOCIETY CLUBS</span>
+            <h2 className="text-4xl sm:text-7xl font-black uppercase tracking-tight leading-[0.88] text-[#F5F3FF] font-sans">
+              MEET THE <br />
+              <span className="text-purple-gradient">CHAPTERS</span>
             </h2>
           </div>
-          <p className="text-[#9C94B8] text-sm sm:text-base max-w-xl font-medium leading-relaxed text-left">
-            ProgPara Technical Society houses 5 dedicated technical wings. Each
-            club has its own charter, domain leads, specialized tech stack,
-            active member Club, live projects, and hands-on sessions.
+          <p className="text-[#9C94B8] text-sm sm:text-base max-w-xl font-medium leading-relaxed bg-[#12111A] p-5 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[3px_3px_0px_#7C3AED]">
+            ProgPara Technical Society houses 5 specialized technical wings illustrated as distinct characters in our engineering world. Select a chapter to explore projects, tech stacks, and team members.
           </p>
         </div>
-
-        {/* Floating Jump Navigation Strip for the 5 Clubs */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: false, amount: 0.5 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-10 bg-[#12111A] border-2 border-[#7C3AED]/40 p-4 rounded-2xl shadow-2xl flex flex-wrap items-center justify-center gap-3"
-        >
-          <span className="font-mono text-xs text-[#A78BFA] font-bold uppercase tracking-wider mr-2">
-            JUMP TO CLUB SECTION:
-          </span>
-          {dedicatedClubsData.map((club) => (
-            <a
-              key={club.id}
-              href={`#${club.sectionId}`}
-              className="flex items-center gap-2 bg-[#1A1729] hover:bg-[#7C3AED] text-[#F5F3FF] hover:text-white px-4 py-2 rounded-xl border border-[#7C3AED]/40 font-mono text-xs font-black uppercase transition-all shadow-md hover:scale-105"
-            >
-              <img
-                src={club.logo}
-                alt={club.name}
-                className="w-5 h-5 object-contain"
-              />
-              <span>{club.id}</span>
-            </a>
-          ))}
-        </motion.div>
       </motion.section>
 
-      {/* Render Each Club's Dedicated Full-Width Section */}
-      <div className="w-full flex flex-col gap-20 py-8">
-        {dedicatedClubsData.map((club, index) => {
-          const isEven = index % 2 === 0;
-          return (
-            <motion.section
-              key={club.id}
-              id={club.sectionId}
-              initial={{ opacity: 0, y: 70, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false, amount: 0.1 }}
-              transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-              className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-16 scroll-mt-24 border-t-2 border-dashed border-[#7C3AED]/25"
-            >
-              {/* Club Header Banner with macOS Window Chrome */}
-              <motion.div
-                initial={{ opacity: 0, x: isEven ? -60 : 60 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
-                className="bg-[#12111A] border-2 border-[#7C3AED]/50 rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative overflow-hidden text-left mb-12"
-              >
-                {/* Accent Top Border Bar */}
-                <div
-                  className="absolute top-0 left-0 right-0 h-1.5"
-                  style={{ backgroundColor: club.accentColor }}
-                />
+      {/* Main Raycast-Style Directory Showcase Grid */}
+      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Directory Index Dock Sidebar */}
+          <div className="lg:col-span-4 cartoon-box p-4 sm:p-5 text-left sticky top-24 relative">
+            <DoodleTape className="absolute -top-3 left-6" />
 
-                {/* Window Chrome Control Bar */}
-                <div className="flex items-center justify-between gap-4 mb-8 border-b border-[#7C3AED]/20 pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                    <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                    <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                    <span className="ml-3 font-mono text-xs font-black text-[#A78BFA] uppercase tracking-widest">
-                      {club.shortCode} // OFFICIAL CHAPTER SECTION 0{index + 1}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono font-black uppercase px-3 py-1 rounded bg-[#A33B3C] text-white border border-white/20">
-                    {club.badge}
-                  </span>
-                </div>
+            <div className="flex items-center justify-between px-3 py-2 border-b-2 border-[#7C3AED]/30 mb-3">
+              <span className="font-mono text-xs font-black text-[#A78BFA] uppercase tracking-wider">
+                CHAPTER DIRECTORY (05 CLUBS)
+              </span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F] animate-pulse" />
+            </div>
 
-                {/* Main Hero Header inside Section */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  <div className="lg:col-span-8 space-y-4">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#1A1729] rounded-lg border border-[#7C3AED]/40 text-[#C4B5FD] font-mono text-xs font-bold uppercase">
-                      <span>{club.categoryLabel}</span>
-                    </div>
+            <div className="space-y-3">
+              {dedicatedClubsData.map((club) => {
+                const isActive = activeClubId === club.id;
+                const isAce = club.id === "ace";
+                const isMatrix = club.id === "matrix";
 
-                    <div className="flex items-center gap-4">
-                      <div className="w-20 h-20 rounded-2xl bg-[#1A1729] border-2 border-[#7C3AED]/60 p-3 flex items-center justify-center shrink-0 shadow-[0_0_25px_rgba(124,58,237,0.3)]">
-                        <img
-                          src={club.logo}
-                          alt={`${club.name} logo`}
-                          className="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
+                return (
+                  <div key={club.id} className="relative">
+                    {/* Visual Connector Line for Parent ACE -> Child MATRIX */}
+                    {isMatrix && (
+                      <div className="absolute -top-3 left-6 z-10 flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#EC4899]">
+                        <div className="w-0.5 h-3 bg-[#EC4899] animate-pulse" />
+                        <span className="bg-[#1A1729] px-2 py-0.5 rounded border border-[#EC4899]/40">
+                          ↳ CHILD CLUB OF ACE
+                        </span>
+                      </div>
+                    )}
+
+                    <button
+                      onClick={() => setActiveClubId(club.id)}
+                      className={`w-full p-3.5 rounded-2xl border-2 transition-all text-left flex items-center justify-between group cursor-pointer ${
+                        isMatrix ? "mt-3" : ""
+                      }`}
+                      style={{
+                        backgroundColor: isActive ? `${club.accentColor}25` : "#1A1729",
+                        borderColor: isActive ? club.accentColor : "rgba(124, 58, 237, 0.4)",
+                        boxShadow: isActive ? `3px 3px 0px ${club.accentColor}` : "none",
+                      }}
+                    >
+                      <div className="flex items-center gap-3.5">
+                        <div
+                          className="w-12 h-12 rounded-xl bg-[#12111A] border-2 p-2 flex items-center justify-center shrink-0 shadow"
+                          style={{ borderColor: club.accentColor }}
+                        >
+                          <img
+                            src={club.logo}
+                            alt={club.name}
+                            className="w-full h-full object-contain filter drop-shadow group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <h4
+                              className="text-sm font-black uppercase tracking-tight transition-colors"
+                              style={{ color: isActive ? "#FFFFFF" : "#F5F3FF" }}
+                            >
+                              {club.name}
+                            </h4>
+                            {isAce && (
+                              <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 bg-[#F59E0B] text-black rounded">
+                                PARENT
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] font-mono text-[#9C94B8] truncate max-w-[180px]">
+                            {club.categoryLabel}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-mono text-[#C4B5FD] font-bold">
+                          {club.stats.membersCount}m
+                        </span>
+                        <ChevronRight
+                          className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                          style={{ color: isActive ? club.accentColor : "#9C94B8" }}
                         />
                       </div>
-                      <h3 className="text-3xl sm:text-5xl font-black uppercase text-[#F5F3FF] tracking-tight leading-none">
-                        {club.name}
-                      </h3>
-                    </div>
-
-                    <p className="text-base sm:text-xl font-bold text-[#A78BFA] leading-snug">
-                      &quot;{club.tagline}&quot;
-                    </p>
-
-                    <p className="text-sm text-[#9C94B8] font-medium leading-relaxed max-w-3xl">
-                      {club.detailedDescription}
-                    </p>
-
-                    {/* Features Bullet List */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                      {club.features.map((feat, fIdx) => (
-                        <div
-                          key={fIdx}
-                          className="flex items-center gap-2 text-xs font-mono text-[#F5F3FF]"
-                        >
-                          <Check className="w-4 h-4 text-[#27C93F] shrink-0" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
+                    </button>
                   </div>
+                );
+              })}
+            </div>
+          </div>
 
-                  {/* Right Side Stats & Quick Apply Box */}
-                  <div className="lg:col-span-4 bg-[#1A1729] border border-[#7C3AED]/40 p-6 rounded-2xl space-y-6 text-center">
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-[#12111A] p-3 rounded-xl border border-[#7C3AED]/30">
-                        <p className="text-2xl font-black font-mono text-[#F5F3FF]">
-                          {club.stats.membersCount}
-                        </p>
-                        <p className="text-[10px] font-mono text-[#A78BFA] uppercase font-bold">
-                          ACTIVE MEMBERS
-                        </p>
-                      </div>
-                      <div className="bg-[#12111A] p-3 rounded-xl border border-[#7C3AED]/30">
-                        <p className="text-2xl font-black font-mono text-[#F5F3FF]">
-                          {club.stats.activeProjects}
-                        </p>
-                        <p className="text-[10px] font-mono text-[#A78BFA] uppercase font-bold">
-                          LIVE PROJECTS
-                        </p>
-                      </div>
-                      <div className="bg-[#12111A] p-3 rounded-xl border border-[#7C3AED]/30">
-                        <p className="text-2xl font-black font-mono text-[#F5F3FF]">
-                          {club.stats.workshops}+
-                        </p>
-                        <p className="text-[10px] font-mono text-[#A78BFA] uppercase font-bold">
-                          WORKSHOPS
-                        </p>
-                      </div>
-                      <div className="bg-[#12111A] p-3 rounded-xl border border-[#7C3AED]/30">
-                        <p className="text-xs font-black font-mono text-[#27C93F] uppercase mt-1">
-                          {club.stats.rankOrMetric}
-                        </p>
-                        <p className="text-[10px] font-mono text-[#A78BFA] uppercase font-bold mt-1">
-                          BENCHMARK
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 space-y-2">
-                      <button
-                        onClick={() => setApplyClub(club)}
-                        className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-mono text-xs font-black uppercase py-3 rounded-xl border border-[#A78BFA] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-                      >
-                        <Sparkles className="w-4 h-4" />
-                        <span>APPLY TO JOIN {club.id.toUpperCase()}</span>
-                      </button>
-                      <p className="text-[10px] font-mono text-[#9C94B8]">
-                        📅 {club.meetingSchedule}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Grid Section: Terminal Output + Active Projects + Tech Stack */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 text-left"
-              >
-                {/* Left: Terminal Output Box */}
-                <div className="lg:col-span-7 bg-[#0A0A0F] border-2 border-[#7C3AED]/40 rounded-2xl p-6 shadow-xl space-y-3 font-mono">
-                  <div className="flex items-center justify-between border-b border-[#7C3AED]/30 pb-3 mb-2">
-                    <div className="flex items-center gap-2 text-xs text-[#A78BFA] font-bold">
-                      <Terminal className="w-4 h-4 text-[#7C3AED]" />
-                      <span>{club.terminalSnippet.header}</span>
-                    </div>
-                    <span className="w-2 h-2 rounded-full bg-[#27C93F] animate-ping" />
-                  </div>
-                  <div className="space-y-1.5 text-xs">
-                    {club.terminalSnippet.lines.map((line, lIdx) => (
-                      <p
-                        key={lIdx}
-                        className={
-                          lIdx === 0
-                            ? "text-[#C4B5FD] font-bold"
-                            : line.startsWith("[")
-                              ? "text-[#27C93F] font-bold"
-                              : "text-[#9C94B8]"
-                        }
-                      >
-                        {line}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: Live Projects & Tech Stack */}
-                <div className="lg:col-span-5 space-y-6">
-                  {/* Live Projects Box */}
-                  <div className="bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-2xl p-5 shadow-xl">
-                    <h4 className="font-mono text-xs font-black uppercase text-[#A78BFA] mb-4 flex items-center gap-2">
-                      <Activity className="w-4 h-4" />
-                      <span>ACTIVE CHAPTER PROJECTS</span>
-                    </h4>
-                    <div className="space-y-3">
-                      {club.activeProjectsList.map((proj, pIdx) => (
-                        <div
-                          key={pIdx}
-                          className="bg-[#1A1729] border border-[#7C3AED]/30 p-3 rounded-xl flex items-center justify-between"
-                        >
-                          <div>
-                            <p className="text-xs font-bold text-[#F5F3FF] uppercase">
-                              {proj.title}
-                            </p>
-                            <p className="text-[10px] text-[#9C94B8] font-mono">
-                              {proj.desc}
-                            </p>
-                          </div>
-                          <span className="text-[9px] font-mono font-extrabold px-2 py-0.5 rounded bg-[#7C3AED]/20 text-[#C4B5FD] border border-[#7C3AED]/40 shrink-0">
-                            {proj.status}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Tech Stack Pills */}
-                  <div className="bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-2xl p-5 shadow-xl">
-                    <h4 className="font-mono text-xs font-black uppercase text-[#A78BFA] mb-3 flex items-center gap-2">
-                      <Layers className="w-4 h-4" />
-                      <span>TECHNOLOGY STACK & TOOLS</span>
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {club.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="bg-[#1A1729] text-[#F5F3FF] text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-[#7C3AED]/30"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Members ClubSection inside Dedicated Club Block */}
-              <ClubClubSection club={club} onApply={() => setApplyClub(club)} />
-            </motion.section>
-          );
-        })}
+          {/* Right Column: Master Showcase Panel */}
+          <div className="lg:col-span-8">
+            <AnimatePresence mode="wait">
+              <ChapterShowcase
+                key={activeClub.id}
+                club={activeClub}
+                onApply={(c) => setApplyClub(c)}
+              />
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Propose Charter Banner */}
+      {/* Chapter Proposal Footer Banner */}
       <motion.section
-        initial={{ opacity: 0, y: 50, scale: 0.96 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.3 }}
-        transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
+        transition={{ duration: 0.6 }}
         className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-12"
       >
-        <div className="bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 text-left">
+        <div className="bg-[#12111A] border border-white/10 rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 text-left">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#7C3AED]/20 text-[#A78BFA] rounded-md font-mono text-[11px] font-bold uppercase mb-3 border border-[#7C3AED]/40">
               <Flame className="w-3.5 h-3.5 text-[#FF5F56]" />
-              <span>INTER-DISCIPLINARY COLLABORATION</span>
+              <span>DIRECTORY EXTENSION PROPOSAL</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#F5F3FF] tracking-tight mb-3">
               WANT TO PROPOSE A NEW TECHNICAL CHAPTER?
             </h3>
             <p className="text-sm text-[#9C94B8] font-medium leading-relaxed">
-              ProgPara Technical Society supports new student initiatives. If
-              you want to start a specialized chapter for Quantum Computing,
-              Blockchain, Robotics, or Game Dev, submit your proposal to our
-              board.
+              ProgPara Technical Society supports new student initiatives. Submit your proposal to our board for specialized chapters in Quantum Computing, Game Dev, or Embedded Intelligence.
             </p>
           </div>
 
           <a
             href="#contact"
-            className="inline-flex items-center justify-center gap-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-mono text-xs font-black uppercase px-6 py-3.5 rounded-xl border border-[#A78BFA] shadow-[4px_4px_0px_0px_#1A1729] transition-all hover:translate-y-[-2px] shrink-0"
+            className="inline-flex items-center justify-center gap-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-mono text-xs font-black uppercase px-6 py-3.5 rounded-xl border border-[#A78BFA] shadow transition-all hover:translate-y-[-2px] shrink-0"
           >
             <span>SUBMIT CHAPTER PROPOSAL</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -1796,24 +1490,32 @@ Submitted via ProgPara Technical Society Portal
         </div>
       </motion.section>
 
-      {/* APPLICATION MODAL */}
+      {/* JOIN APPLICATION MODAL */}
       {applyClub && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#12111A] border-2 border-[#7C3AED] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-left">
-            <div className="flex items-center justify-between mb-5 border-b border-[#7C3AED]/20 pb-4">
+          <div
+            className="bg-[#12111A] border-2 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-left"
+            style={{ borderColor: applyClub.accentColor }}
+          >
+            <div className="flex items-center justify-between mb-5 border-b pb-4 border-white/10">
               <div className="flex items-center gap-3">
-                <img
-                  src={applyClub.logo}
-                  alt={applyClub.name}
-                  className="w-8 h-8 object-contain rounded-lg bg-[#1A1729] p-1 border border-[#7C3AED]/40"
-                />
+                <div
+                  className="w-12 h-12 rounded-xl bg-[#1A1729] p-1.5 border flex items-center justify-center shrink-0 shadow"
+                  style={{ borderColor: `${applyClub.accentColor}60` }}
+                >
+                  <img
+                    src={applyClub.logo}
+                    alt={applyClub.name}
+                    className="w-full h-full object-contain filter drop-shadow"
+                  />
+                </div>
                 <h3 className="font-mono text-sm font-black text-[#F5F3FF] uppercase tracking-wider">
                   APPLY TO JOIN {applyClub.shortCode}
                 </h3>
               </div>
               <button
                 onClick={handleResetModal}
-                className="text-[#9C94B8] hover:text-white bg-[#1A1729] p-1.5 rounded-lg border border-[#7C3AED]/30 cursor-pointer"
+                className="text-[#9C94B8] hover:text-white bg-[#1A1729] p-1.5 rounded-lg border border-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1828,7 +1530,7 @@ Submitted via ProgPara Technical Society Portal
                   </h4>
                   <p className="text-xs text-[#9C94B8] max-w-sm mx-auto font-mono">
                     Your application to join{" "}
-                    <strong className="text-[#A78BFA]">{applyClub.name}</strong>{" "}
+                    <strong style={{ color: applyClub.accentColor }}>{applyClub.name}</strong>{" "}
                     was formatted for dispatch to{" "}
                     <span className="text-white font-semibold">
                       {TARGET_EMAIL}
@@ -1837,15 +1539,14 @@ Submitted via ProgPara Technical Society Portal
                   </p>
                 </div>
 
-                <div className="bg-[#1A1729] border border-[#7C3AED]/40 rounded-2xl p-4 space-y-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono font-bold text-[#A78BFA]">
+                <div className="bg-[#1A1729] border border-white/10 rounded-2xl p-4 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-mono font-bold" style={{ color: applyClub.accentColor }}>
                     <span>RECIPIENT ADMIN</span>
                     <span className="text-white">{TARGET_EMAIL}</span>
                   </div>
-                  <div className="text-xs text-[#C4B5FD] font-mono border-t border-[#7C3AED]/20 pt-2 space-y-1">
+                  <div className="text-xs text-[#C4B5FD] font-mono border-t border-white/10 pt-2 space-y-1">
                     <p>
-                      <strong>Applicant:</strong> {applicantName} (
-                      {applicantEmail})
+                      <strong>Applicant:</strong> {applicantName} ({applicantEmail})
                     </p>
                     <p>
                       <strong>Batch / Year:</strong> {applicantYear}
@@ -1857,7 +1558,7 @@ Submitted via ProgPara Technical Society Portal
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <label className="block font-mono text-[10px] font-bold text-[#A78BFA] uppercase">
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[#9C94B8]">
                     DIRECT MAIL DISPATCH OPTIONS
                   </label>
 
@@ -1866,7 +1567,8 @@ Submitted via ProgPara Technical Society Portal
                       href={getEmailContent().gmailUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-mono text-xs font-black uppercase border border-[#A78BFA] shadow-md transition-all text-center cursor-pointer"
+                      className="flex items-center justify-center gap-2 p-3 rounded-xl text-white font-mono text-xs font-black uppercase shadow-md transition-all text-center cursor-pointer"
+                      style={{ backgroundColor: applyClub.accentColor }}
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>Send in Gmail</span>
@@ -1874,7 +1576,7 @@ Submitted via ProgPara Technical Society Portal
 
                     <a
                       href={getEmailContent().mailtoUrl}
-                      className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#1A1729] border border-[#7C3AED]/50 hover:bg-[#7C3AED]/20 text-[#C4B5FD] font-mono text-xs font-bold uppercase transition-all text-center cursor-pointer"
+                      className="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#1A1729] border border-white/20 hover:bg-white/10 text-[#C4B5FD] font-mono text-xs font-bold uppercase transition-all text-center cursor-pointer"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Mail Client</span>
@@ -1884,7 +1586,7 @@ Submitted via ProgPara Technical Society Portal
                   <button
                     onClick={handleCopyDetails}
                     type="button"
-                    className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#12111A] border border-[#7C3AED]/30 hover:border-[#A78BFA] text-xs font-mono text-[#9C94B8] hover:text-white transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#12111A] border border-white/10 hover:border-white/30 text-xs font-mono text-[#9C94B8] hover:text-white transition-all cursor-pointer"
                   >
                     {copiedDetails ? (
                       <Check className="w-3.5 h-3.5 text-[#27C93F]" />
@@ -1899,10 +1601,10 @@ Submitted via ProgPara Technical Society Portal
                   </button>
                 </div>
 
-                <div className="pt-2 border-t border-[#7C3AED]/20 flex justify-end">
+                <div className="pt-2 border-t border-white/10 flex justify-end">
                   <button
                     onClick={handleResetModal}
-                    className="px-4 py-2 rounded-xl bg-[#1A1729] hover:bg-[#7C3AED] text-[#C4B5FD] hover:text-white border border-[#7C3AED]/40 font-mono text-xs font-bold uppercase transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#1A1729] hover:bg-white/10 text-white border border-white/20 font-mono text-xs font-bold uppercase transition-all cursor-pointer"
                   >
                     Done / Close
                   </button>
@@ -1913,12 +1615,11 @@ Submitted via ProgPara Technical Society Portal
                 <p className="text-xs text-[#9C94B8]">
                   Fill out this application to join{" "}
                   <strong className="text-[#F5F3FF]">{applyClub.name}</strong>.
-                  Members get access to internal repositories, workshops, and
-                  production projects.
+                  Members get access to internal repositories, workshops, and production projects.
                 </p>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold text-[#A78BFA] uppercase mb-1">
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[#9C94B8] mb-1">
                     FULL NAME *
                   </label>
                   <input
@@ -1927,12 +1628,13 @@ Submitted via ProgPara Technical Society Portal
                     placeholder="e.g. Rahul Sharma"
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
-                    className="w-full bg-[#1A1729] border border-[#7C3AED]/40 rounded-xl px-3.5 py-2.5 text-xs text-[#F5F3FF] focus:outline-none focus:border-[#A78BFA] font-medium"
+                    className="w-full bg-[#1A1729] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-[#F5F3FF] focus:outline-none font-medium"
+                    style={{ borderColor: `${applyClub.accentColor}50` }}
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold text-[#A78BFA] uppercase mb-1">
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[#9C94B8] mb-1">
                     COLLEGE EMAIL / ROLL NO. *
                   </label>
                   <input
@@ -1941,18 +1643,20 @@ Submitted via ProgPara Technical Society Portal
                     placeholder="e.g. rahul.cs23@csvtu.ac.in"
                     value={applicantEmail}
                     onChange={(e) => setApplicantEmail(e.target.value)}
-                    className="w-full bg-[#1A1729] border border-[#7C3AED]/40 rounded-xl px-3.5 py-2.5 text-xs text-[#F5F3FF] focus:outline-none focus:border-[#A78BFA] font-medium"
+                    className="w-full bg-[#1A1729] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-[#F5F3FF] focus:outline-none font-medium"
+                    style={{ borderColor: `${applyClub.accentColor}50` }}
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold text-[#A78BFA] uppercase mb-1">
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[#9C94B8] mb-1">
                     ACADEMIC YEAR *
                   </label>
                   <select
                     value={applicantYear}
                     onChange={(e) => setApplicantYear(e.target.value)}
-                    className="w-full bg-[#1A1729] border border-[#7C3AED]/40 rounded-xl px-3 py-2.5 text-xs text-[#F5F3FF] focus:outline-none focus:border-[#A78BFA] font-medium"
+                    className="w-full bg-[#1A1729] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-[#F5F3FF] focus:outline-none font-medium"
+                    style={{ borderColor: `${applyClub.accentColor}50` }}
                   >
                     <option value="1st Year">1st Year (FE)</option>
                     <option value="2nd Year">2nd Year (SE)</option>
@@ -1962,7 +1666,7 @@ Submitted via ProgPara Technical Society Portal
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold text-[#A78BFA] uppercase mb-1">
+                  <label className="block font-mono text-[10px] font-bold uppercase text-[#9C94B8] mb-1">
                     WHY DO YOU WANT TO JOIN THIS CLUB? (OPTIONAL)
                   </label>
                   <textarea
@@ -1970,14 +1674,16 @@ Submitted via ProgPara Technical Society Portal
                     placeholder="Briefly state your interest or existing tech experience..."
                     value={applicantReason}
                     onChange={(e) => setApplicantReason(e.target.value)}
-                    className="w-full bg-[#1A1729] border border-[#7C3AED]/40 rounded-xl px-3.5 py-2.5 text-xs text-[#F5F3FF] focus:outline-none focus:border-[#A78BFA] font-medium resize-none"
+                    className="w-full bg-[#1A1729] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-[#F5F3FF] focus:outline-none font-medium resize-none"
+                    style={{ borderColor: `${applyClub.accentColor}50` }}
                   />
                 </div>
 
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-mono text-xs font-black uppercase py-3 rounded-xl border border-[#A78BFA] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full text-white font-mono text-xs font-black uppercase py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    style={{ backgroundColor: applyClub.accentColor }}
                   >
                     <Send className="w-4 h-4" />
                     <span>SUBMIT CHAPTER APPLICATION</span>
@@ -1991,3 +1697,6 @@ Submitted via ProgPara Technical Society Portal
     </div>
   );
 }
+
+// Export default alias as ClubsSection for backward compatibility
+export const ClubsSection = ClubsDirectory;
