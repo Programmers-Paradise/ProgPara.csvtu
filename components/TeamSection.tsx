@@ -32,7 +32,12 @@ const facultyMembers: TeamMember[] = facultyData.facultyMembers.map((f) => ({
   github: f.github || "",
 }));
 
-const additionalFaculty = facultyData.additionalFaculty;
+export interface AdditionalFacultyMember {
+  name: string;
+  role: string;
+}
+
+const additionalFaculty: AdditionalFacultyMember[] = facultyData.additionalFaculty;
 
 /* =========================================================================
    2. GENERAL COUNCIL & SECRETARIAT (HARDCODED — EXCLUDES CLUB PRESIDENTS & VPs
