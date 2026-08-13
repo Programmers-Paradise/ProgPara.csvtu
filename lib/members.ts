@@ -223,6 +223,20 @@ export const rawFormMembers = [
     badge: "ACE PRESIDENT"
   },
   {
+    timestamp: "8/12/2026 17:02:26",
+    name: "KAVYA SAHU",
+    email: "kavyasahu.0712@gmail.com",
+    github: sanitizeGithub("https://github.com/Kavyasahu077"),
+    linkedin: sanitizeLinkedin("https://www.linkedin.com/in/kavya-sahu-1873a2327/"),
+    instagram: sanitizeInstagram("https://www.instagram.com/_kav.yeaa/"),
+    photoUrl: "https://drive.google.com/open?id=1FJGsLA4LFdWK_ahPFae5qW7K-veMcpeY",
+    currentPosition: "PR & Outreach Secretary",
+    formerPosition: "",
+    batchYear: "2024" as const,
+    category: "secretaries" as const,
+    badge: "PR & OUTREACH"
+  },
+  {
     timestamp: "8/12/2026 13:00:53",
     name: "SRIJAN DUBEY",
     email: "srijandubey639@gmail.com",
@@ -266,20 +280,6 @@ export const rawFormMembers = [
     category: "secretaries" as const,
     badge: "EVENT SECRETARY",
     imagePosition: "center 20%",
-  },
-  {
-    timestamp: "8/12/2026 17:02:26",
-    name: "KAVYA SAHU",
-    email: "kavyasahu.0712@gmail.com",
-    github: sanitizeGithub("https://github.com/Kavyasahu077"),
-    linkedin: sanitizeLinkedin("https://www.linkedin.com/in/kavya-sahu-1873a2327/"),
-    instagram: sanitizeInstagram("https://www.instagram.com/_kav.yeaa/"),
-    photoUrl: "https://drive.google.com/open?id=1FJGsLA4LFdWK_ahPFae5qW7K-veMcpeY",
-    currentPosition: "PR & Outreach Secretary",
-    formerPosition: "",
-    batchYear: "2024" as const,
-    category: "secretaries" as const,
-    badge: "PR & OUTREACH"
   },
   {
     timestamp: "8/12/2026 17:21:08",

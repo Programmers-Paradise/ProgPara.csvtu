@@ -107,6 +107,17 @@ export const currentTeamMembers: TeamMember[] = [
     imagePosition: "center 20%", // Adjusted to focus on the face
   },
   {
+    name: "KAVYA SAHU",
+    role: "PR & OUTREACH SECRETARY",
+    email: "kavyasahu.0712@gmail.com",
+    image: "/members/kavya_sahu.jpeg",
+    badge: "PR & OUTREACH SECRETARY",
+    linkedin: "https://www.linkedin.com/in/kavya-sahu-1873a2327/",
+    github: "https://github.com/Kavyasahu077",
+    instagram: "https://www.instagram.com/_kav.yeaa/",
+    isPast: false,
+  },
+  {
     name: "SRIJAN DUBEY",
     role: "MEDIA SECRETARY",
     email: "srijandubey639@gmail.com",
@@ -118,17 +129,6 @@ export const currentTeamMembers: TeamMember[] = [
     isPast: false,
     imageScale: 1.4, // Slight zoom to focus on the face
     imagePosition: "top 60%", // Adjusted to focus on the face
-  },
-   {
-    name: "KAVYA SAHU",
-    role: "PR & OUTREACH SECRETARY",
-    email: "kavyasahu.0712@gmail.com",
-    image: "/members/kavya_sahu.jpeg",
-    badge: "PR & OUTREACH SECRETARY",
-    linkedin: "https://www.linkedin.com/in/kavya-sahu-1873a2327/",
-    github: "https://github.com/Kavyasahu077",
-    instagram: "https://www.instagram.com/_kav.yeaa/",
-    isPast: false,
   },
   {
     name: "ARYAN PARICHHA",
