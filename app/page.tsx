@@ -51,7 +51,7 @@ export default function Home() {
       <div className="relative z-10 w-full flex flex-col items-center">
         <Navbar activeSection={activeSection} />
 
-        <div className="w-full flex flex-col items-center gap-12 sm:gap-16 pt-4">
+        <div className="w-full flex flex-col items-center gap-4 sm:gap-16 pt-2 sm:pt-4">
           <HeroSection />
           <TeamSection />
           <ClubsSection />

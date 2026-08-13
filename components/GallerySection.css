@@ -116,7 +116,7 @@
   .collage-card-square,
   .collage-card-tall {
     grid-column: span 1;
-    height: 320px;
+    height: 230px;
     transform: none !important;
   }
 }
@@ -221,8 +221,8 @@
   }
 
   .horizontal-card {
-    height: 360px !important;
-    width: 280px !important;
+    height: 250px !important;
+    width: 200px !important;
     aspect-ratio: auto !important;
     scroll-snap-align: center;
     transform: none !important;

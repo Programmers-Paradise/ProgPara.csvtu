@@ -98,20 +98,20 @@ export function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t-2 border-[#7C3AED]/30 relative">
+    <section id="projects" className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative">
       {/* Section Header */}
-      <header className="mb-16 relative">
-        <div className="sticker-tag mb-4">
+      <header className="mb-6 sm:mb-16 relative">
+        <div className="sticker-tag mb-3 sm:mb-4">
           <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
           <span>PRODUCTION SYSTEMS // PPTS ENGINE</span>
         </div>
 
-        <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[0.88] text-[#F5F3FF] mb-6 font-sans">
+        <h2 className="text-2.5xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[0.88] text-[#F5F3FF] mb-4 sm:mb-6 font-sans">
           TECHNICAL MANIFESTO <br />
           <span className="text-purple-gradient">PROJECTS</span>
         </h2>
 
-        <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-4 rounded-xl border border-[#7C3AED]/40 relative">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-3.5 sm:p-4 rounded-xl border border-[#7C3AED]/40 relative">
           PRODUCTION-GRADE SOFTWARE & SYSTEMS BUILT BY PROGPARA TECHNICAL SOCIETY COMMUNITY AT CSVTU UTD.
           <br />
           <span className="text-[#A78BFA] font-bold block mt-1">System version 2.0 // Illustrated Edition</span>
@@ -124,50 +124,50 @@ export function ProjectsSection() {
       </header>
 
       {/* Editorial Carousel Showcase Card */}
-      <div className="cartoon-box overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[560px] relative shadow-[0_20px_50px_rgba(0,0,0,0.8),6px_6px_0px_#7C3AED]">
+      <div className="cartoon-box overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-0 lg:min-h-[560px] relative shadow-[0_20px_50px_rgba(0,0,0,0.8),6px_6px_0px_#7C3AED]">
         
-        <DoodleTape className="absolute -top-3 left-10 z-30" />
+        <DoodleTape className="absolute -top-3 left-10 z-30 hidden sm:block" />
 
         {/* Left Content Column */}
-        <div className="lg:col-span-5 p-8 sm:p-12 bg-[#12111A] border-b-2 lg:border-b-0 lg:border-r-2 border-[#7C3AED]/40 flex flex-col justify-between relative">
+        <div className="lg:col-span-5 p-4 sm:p-8 lg:p-12 bg-[#12111A] border-b-2 lg:border-b-0 lg:border-r-2 border-[#7C3AED]/40 flex flex-col justify-between relative">
           <div>
             {/* macOS Window Dots */}
-            <div className="flex gap-2 mb-6">
+            <div className="flex gap-2 mb-4 sm:mb-6">
               <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
               <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
               <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
             </div>
 
             {/* Project status row */}
-            <div className="flex items-center justify-between border-b-2 border-dashed border-[#7C3AED]/30 pb-3 mb-6">
-              <span className="font-mono text-xs font-black text-[#A78BFA] tracking-widest flex items-center gap-1.5">
-                <CodeBracketsIcon className="w-4 h-4 text-[#C4B5FD]" />
+            <div className="flex items-center justify-between border-b-2 border-dashed border-[#7C3AED]/30 pb-3 mb-4 sm:mb-6">
+              <span className="font-mono text-[11px] sm:text-xs font-black text-[#A78BFA] tracking-widest flex items-center gap-1.5">
+                <CodeBracketsIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C4B5FD]" />
                 {currentProject.tag}
               </span>
-              <span className="sticker-tag">
+              <span className="sticker-tag text-[10px]">
                 {currentProject.status}
               </span>
             </div>
 
             {/* Title */}
-            <h3 className="text-2xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight mb-3">
+            <h3 className="text-xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight mb-2 sm:mb-3">
               {currentProject.title}
             </h3>
 
             {/* Accent underline */}
-            <div className="w-24 h-1.5 bg-gradient-to-r from-[#A78BFA] to-[#7C6FE0] rounded-full mb-6 shadow-[0_0_10px_rgba(167,139,250,0.5)]" />
+            <div className="w-20 sm:w-24 h-1.5 bg-gradient-to-r from-[#A78BFA] to-[#7C6FE0] rounded-full mb-4 sm:mb-6 shadow-[0_0_10px_rgba(167,139,250,0.5)]" />
 
             {/* Description */}
-            <p className="text-sm sm:text-base text-[#9C94B8] font-medium leading-relaxed mb-6">
+            <p className="text-xs sm:text-base text-[#9C94B8] font-medium leading-relaxed mb-4 sm:mb-6">
               {currentProject.description}
             </p>
 
             {/* Tech badges */}
-            <div className="flex flex-wrap gap-2 mb-8">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6 sm:mb-8">
               {currentProject.tech.map((t) => (
                 <span
                   key={t}
-                  className="bg-[#1A1729] border-2 border-[#7C3AED]/50 px-3 py-1 rounded-xl font-mono text-[10px] font-black text-[#C4B5FD] uppercase shadow-sm"
+                  className="bg-[#1A1729] border-2 border-[#7C3AED]/50 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-xl font-mono text-[9px] sm:text-[10px] font-black text-[#C4B5FD] uppercase shadow-sm"
                 >
                   {t}
                 </span>

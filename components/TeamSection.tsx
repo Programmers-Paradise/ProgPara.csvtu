@@ -290,50 +290,50 @@ export function TeamSection() {
   return (
     <section
       id="team"
-      className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t-2 border-[#7C3AED]/30 relative text-left"
+      className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative text-left"
     >
       {/* Header Banner */}
-      <div className="text-center mb-12">
-        <div className="sticker-tag mb-4 inline-flex">
+      <div className="text-center mb-6 sm:mb-12">
+        <div className="sticker-tag mb-3 sm:mb-4 inline-flex">
           <Users className="w-3.5 h-3.5 text-[#C4B5FD]" />
           <span>ILLUSTRATED TEAM WALL // PPTS COUNCIL</span>
         </div>
-        <h2 className="text-4xl sm:text-6xl font-black uppercase tracking-tight text-[#F5F3FF]">
+        <h2 className="text-2.5xl sm:text-6xl font-black uppercase tracking-tight text-[#F5F3FF]">
           FACULTY & <span className="text-purple-gradient">GENERAL SECRETARIAT</span>
         </h2>
-        <p className="text-sm text-[#9C94B8] max-w-xl mx-auto font-medium mt-2">
+        <p className="text-xs sm:text-sm text-[#9C94B8] max-w-xl mx-auto font-medium mt-2">
           The general secretaries and core council leadership of ProgPara Technical Society.
           Individual club presidents and VPs are featured in their respective club rosters.
         </p>
       </div>
 
       {/* Faculty Section */}
-      <div className="mb-16">
-        <h3 className="font-mono text-xs font-black uppercase text-[#A78BFA] tracking-widest text-center mb-6">
+      <div className="mb-8 sm:mb-16">
+        <h3 className="font-mono text-xs font-black uppercase text-[#A78BFA] tracking-widest text-center mb-4 sm:mb-6">
           — FACULTY INCHARGES & MENTORS —
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto mb-6">
           {facultyMembers.map((member) => (
             <div
               key={member.name}
-              className="cartoon-box p-4 flex items-center gap-4 relative group shadow-[4px_4px_0px_#7C3AED]"
+              className="cartoon-box p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 relative group shadow-[4px_4px_0px_#7C3AED]"
             >
-              <DoodleTape className="absolute -top-3 left-4" />
-              <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-[#7C3AED] shrink-0">
+              <DoodleTape className="absolute -top-3 left-4 hidden sm:block" />
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 border-[#7C3AED] shrink-0">
                 <MemberAvatar src={member.image} name={member.name} />
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="font-black text-sm text-[#F5F3FF] truncate uppercase">
+                <h4 className="font-black text-xs sm:text-sm text-[#F5F3FF] truncate uppercase">
                   {member.name}
                 </h4>
-                <p className="text-[10px] font-mono font-bold text-[#A78BFA]">
+                <p className="text-[9px] sm:text-[10px] font-mono font-bold text-[#A78BFA]">
                   {member.role}
                 </p>
                 {member.email ? (
                   <a
                     href={`mailto:${member.email}`}
-                    className="text-[10px] font-mono text-[#9C94B8] hover:text-white block truncate mt-0.5"
+                    className="text-[9px] sm:text-[10px] font-mono text-[#9C94B8] hover:text-white block truncate mt-0.5"
                     title={member.email}
                   >
                     {member.email}
@@ -344,7 +344,7 @@ export function TeamSection() {
                     href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[10px] font-mono text-[#C4B5FD] hover:text-white mt-1"
+                    className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-mono text-[#C4B5FD] hover:text-white mt-1"
                   >
                     <LinkedinIcon className="w-3 h-3 text-[#A78BFA]" />
                     <span>LINKEDIN</span>
@@ -361,28 +361,28 @@ export function TeamSection() {
             onClick={() => setShowOtherFaculty(!showOtherFaculty)}
             aria-expanded={showOtherFaculty}
             aria-controls="additional-faculty-grid"
-            className="inline-flex items-center gap-2 border-2 border-dashed border-[#7C3AED] text-[#C4B5FD] px-5 py-2 font-mono text-[11px] font-black uppercase rounded-full hover:bg-[#7C3AED]/20 transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-2 border-2 border-dashed border-[#7C3AED] text-[#C4B5FD] px-4 sm:px-5 py-1.5 sm:py-2 font-mono text-[10px] sm:text-[11px] font-black uppercase rounded-full hover:bg-[#7C3AED]/20 transition-all cursor-pointer shadow-sm"
           >
             <span>VIEW OTHER FACULTY</span>
             <ChevronDown
-              className={`w-4 h-4 transition-transform duration-300 ${showOtherFaculty ? "rotate-180" : ""}`}
+              className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 ${showOtherFaculty ? "rotate-180" : ""}`}
             />
           </button>
 
           {showOtherFaculty && (
             <div
               id="additional-faculty-grid"
-              className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl w-full p-4 cartoon-box animate-in fade-in duration-200"
+              className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-2xl w-full p-3 sm:p-4 cartoon-box animate-in fade-in duration-200"
             >
               {additionalFaculty.map((item) => (
                 <div
                   key={item.name}
-                  className="p-3.5 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-left"
+                  className="p-3 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-left"
                 >
-                  <p className="text-xs font-black text-[#F5F3FF] uppercase">
+                  <p className="text-[11px] sm:text-xs font-black text-[#F5F3FF] uppercase">
                     {item.name}
                   </p>
-                  <p className="text-[10px] font-mono text-[#A78BFA] font-bold">
+                  <p className="text-[9px] sm:text-[10px] font-mono text-[#A78BFA] font-bold">
                     {item.role}
                   </p>
                 </div>
@@ -392,42 +392,42 @@ export function TeamSection() {
         </div>
       </div>
 
-      <hr className="border-t-2 border-[#7C3AED]/20 mb-10" />
+      <hr className="border-t-2 border-[#7C3AED]/20 mb-6 sm:mb-10" />
 
       {/* Council Mode Selector */}
-      <div className="flex flex-col items-center mb-10">
-        <div className="flex flex-wrap justify-center gap-3 bg-[#12111A] p-2.5 rounded-2xl border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
+      <div className="flex flex-col items-center mb-6 sm:mb-10">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 bg-[#12111A] p-2 sm:p-2.5 rounded-2xl border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
           <button
             onClick={() => setViewMode("current")}
-            className={`px-6 py-2.5 rounded-xl font-mono text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
               viewMode === "current"
                 ? "bg-[#7C3AED] text-white shadow-md border border-[#A78BFA]"
                 : "text-[#9C94B8] hover:text-white hover:bg-[#1A1729]"
             }`}
           >
-            <Users className="w-4 h-4" />
-            <span>GENERAL COUNCIL MEMBERS</span>
+            <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span>GENERAL COUNCIL</span>
           </button>
 
           <button
             onClick={() => setViewMode("past")}
-            className={`px-6 py-2.5 rounded-xl font-mono text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
               viewMode === "past"
                 ? "bg-[#7C3AED] text-white shadow-md border border-[#A78BFA]"
                 : "text-[#9C94B8] hover:text-white hover:bg-[#1A1729]"
             }`}
           >
             <span>FORMER MEMBERS</span>
-            <span className="bg-[#F59E0B] text-black text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
-              2023 ARCHIVE
+            <span className="bg-[#F59E0B] text-black text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
+              2023
             </span>
           </button>
         </div>
 
         {viewMode === "past" && (
-          <div className="mt-4 flex items-center gap-2 bg-[#1A1729] px-4 py-2 rounded-2xl border-2 border-[#F59E0B] shadow-inner">
-            <Calendar className="w-4 h-4 text-[#F59E0B]" />
-            <span className="font-mono text-xs font-black uppercase text-white tracking-wider">
+          <div className="mt-3 sm:mt-4 flex items-center gap-2 bg-[#1A1729] px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border-2 border-[#F59E0B] shadow-inner">
+            <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F59E0B]" />
+            <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-white tracking-wider">
               FORMER BATCH YEAR: <span className="text-[#F59E0B]">BATCH OF 2023</span>
             </span>
           </div>
@@ -435,12 +435,12 @@ export function TeamSection() {
       </div>
 
       {/* Member Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 max-w-[1100px] mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-6 max-w-[1100px] mx-auto">
         {displayedMembers.map((member, idx) => (
           <div key={`${member.name}-${idx}-${member.role}`} className="relative pt-3">
             {member.badge && (
               <div
-                className={`absolute top-0 left-1/2 -translate-x-1/2 text-white font-mono text-[9px] font-black px-3 py-0.5 rounded-full border border-white/30 z-20 uppercase tracking-widest shadow-md ${
+                className={`absolute top-0 left-1/2 -translate-x-1/2 text-white font-mono text-[8px] sm:text-[9px] font-black px-2 sm:px-3 py-0.5 rounded-full border border-white/30 z-20 uppercase tracking-widest shadow-md truncate max-w-[90%] ${
                   member.isPast ? "bg-[#B45309]" : "bg-[#7C3AED]"
                 }`}
               >
@@ -448,9 +448,9 @@ export function TeamSection() {
               </div>
             )}
 
-            <div className="cartoon-box p-5 flex flex-col items-center text-center group h-full justify-between shadow-[6px_6px_0px_#7C3AED]">
-              <div className="space-y-3 w-full flex flex-col items-center">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-[#7C3AED] group-hover:border-[#C4B5FD] transition-colors relative shadow-inner">
+            <div className="cartoon-box p-3 sm:p-5 flex flex-col items-center text-center group h-full justify-between shadow-[4px_4px_0px_#7C3AED] sm:shadow-[6px_6px_0px_#7C3AED]">
+              <div className="space-y-2 sm:space-y-3 w-full flex flex-col items-center">
+                <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#7C3AED] group-hover:border-[#C4B5FD] transition-colors relative shadow-inner">
                   <MemberAvatar
                     src={member.image}
                     name={member.name}
@@ -459,17 +459,17 @@ export function TeamSection() {
                   />
                 </div>
 
-                <div className="w-full px-2">
-                  <h4 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug truncate">
+                <div className="w-full px-1">
+                  <h4 className="font-black text-xs sm:text-base text-[#F5F3FF] uppercase tracking-tight leading-snug truncate">
                     {member.name}
                   </h4>
-                  <p className="text-xs font-mono font-extrabold text-[#A78BFA] mt-0.5">
+                  <p className="text-[10px] sm:text-xs font-mono font-extrabold text-[#A78BFA] mt-0.5 truncate">
                     {member.role}
                   </p>
                   {member.email ? (
                     <a
                       href={`mailto:${member.email}`}
-                      className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1 block truncate max-w-full transition-colors"
+                      className="text-[9px] sm:text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-0.5 block truncate max-w-full transition-colors"
                       title={member.email}
                     >
                       {member.email}
@@ -479,15 +479,15 @@ export function TeamSection() {
               </div>
 
               {/* Social & Contact Links Bar */}
-              <div className="flex items-center justify-center gap-2 pt-4 w-full border-t border-[#7C3AED]/20 mt-4">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-2.5 sm:pt-4 w-full border-t border-[#7C3AED]/20 mt-3 sm:mt-4">
                 {member.email ? (
                   <a
                     href={`mailto:${member.email}`}
-                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
                     aria-label={`Email ${member.name}`}
                     title={`Email: ${member.email}`}
                   >
-                    <Mail className="w-4 h-4" />
+                    <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                 ) : null}
 
@@ -496,10 +496,10 @@ export function TeamSection() {
                     href={member.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
                     aria-label="GitHub Profile"
                   >
-                    <GithubIcon className="w-4 h-4" />
+                    <GithubIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                 ) : null}
 
@@ -508,10 +508,10 @@ export function TeamSection() {
                     href={member.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
                     aria-label="Instagram Profile"
                   >
-                    <InstagramIcon className="w-4 h-4" />
+                    <InstagramIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                 ) : null}
 
@@ -520,10 +520,10 @@ export function TeamSection() {
                     href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
                     aria-label="LinkedIn Profile"
                   >
-                    <LinkedinIcon className="w-4 h-4" />
+                    <LinkedinIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </a>
                 ) : null}
               </div>

@@ -59,7 +59,7 @@ export interface ClubMember {
   batchYear?: "2024" | "2025" | "2026" | "2027";
   isPast?: boolean;
   imagePosition?: string; // Developer manual image position control e.g. "center top", "center 20%", "50% 30%", "left center"
-  imageScale?: number;    // Developer zoom scale control e.g. 1.0, 1.1, 1.2
+  imageScale?: number; // Developer zoom scale control e.g. 1.0, 1.1, 1.2
 }
 
 export interface ClubOfficerInfo {
@@ -71,7 +71,7 @@ export interface ClubOfficerInfo {
   github?: string;
   instagram?: string;
   imagePosition?: string; // Developer manual image position control e.g. "center top", "center 20%", "50% 30%", "left center"
-  imageScale?: number;    // Developer zoom scale control e.g. 1.0, 1.1, 1.2
+  imageScale?: number; // Developer zoom scale control e.g. 1.0, 1.1, 1.2
 }
 
 export interface DedicatedClub {
@@ -264,7 +264,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
       linkedin: "",
       github: "",
       instagram: "",
-      email: ""
+      email: "",
     },
     coLead: {
       name: "SHIVAM TANDON",
@@ -273,7 +273,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
       linkedin: "https://www.linkedin.com/in/tshivam25",
       github: "https://github.com/tShivam25",
       instagram: "",
-      email: "shivamtandonn@gmail.com"
+      email: "shivamtandonn@gmail.com",
     },
     coLead2: {
       name: "AMAN SONWANI",
@@ -282,9 +282,9 @@ export const dedicatedClubsData: DedicatedClub[] = [
       linkedin: "",
       github: "",
       instagram: "",
-      email: ""
-    },members: [
-    ],
+      email: "",
+    },
+    members: [],
     upcomingEvents: [
       {
         title: "ESP32 IoT Home Automation Sprint",
@@ -372,7 +372,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
       linkedin: "",
       github: "",
       instagram: "",
-      email: ""
+      email: "",
     },
     coLead: {
       name: "ASHLESHA MUKESH RAMTEKE",
@@ -381,11 +381,9 @@ export const dedicatedClubsData: DedicatedClub[] = [
       linkedin: "https://www.linkedin.com/in/ashlesha-ramteke23062007",
       github: "https://github.com/ashlesha2306",
       instagram: "https://www.instagram.com/simply__ashhh",
-      email: "ashlesharamteke02@gmail.com"
+      email: "ashlesharamteke02@gmail.com",
     },
-    members: [
-      
-    ],
+    members: [],
     upcomingEvents: [
       {
         title: "CSVTU AEGIS Intra-College CTF 2026",
@@ -481,11 +479,9 @@ export const dedicatedClubsData: DedicatedClub[] = [
       linkedin: "https://www.linkedin.com/in/harshit-kumar-connect",
       github: "https://github.com/Harshitttech",
       instagram: "",
-      email: "Harshitkumar810271@gmail.com"
+      email: "Harshitkumar810271@gmail.com",
     },
-    members: [
-    
-    ],
+    members: [],
     upcomingEvents: [
       {
         title: "Weekly ProgPara ACE Code Clash #42",
@@ -825,7 +821,7 @@ function OfficerSocialLinks({
  * Animated Visual Universe — Clubs Section Component
  */
 export function ClubsSection() {
-  const TARGET_EMAIL = "akshagr10@gmail.com";
+  const TARGET_EMAIL = "programmers.paradise.utd@csvtu.ac.in";
 
   const [activeClubId, setActiveClubId] = useState<string>("gnosvia");
   const [exploredClub, setExploredClub] = useState<DedicatedClub | null>(null);
@@ -982,7 +978,7 @@ Submitted via ProgPara Technical Society Portal
   return (
     <div
       id="clubs"
-      className="w-full flex flex-col items-center overflow-x-clip relative py-12"
+      className="w-full flex flex-col items-center overflow-x-clip relative py-6 sm:py-12"
     >
       {/* Background Atmosphere Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[90vw] max-w-[1200px] h-[500px] bg-gradient-to-r from-[#7C3AED]/15 via-[#8B5CF6]/10 to-[#06B6D4]/15 blur-[120px] rounded-full pointer-events-none -z-10" />
@@ -993,21 +989,21 @@ Submitted via ProgPara Technical Society Portal
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 text-center space-y-4 mb-10"
+        className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 text-center space-y-3 sm:space-y-4 mb-6 sm:mb-10"
       >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
-          <Sparkles className="w-4 h-4 text-[#A78BFA] animate-pulse" />
-          <span className="font-mono text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
+          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A78BFA] animate-pulse" />
+          <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
             ANIMATED TECHNICAL UNIVERSE // PPTS CHAPTERS
           </span>
         </div>
 
-        <h2 className="text-4xl sm:text-7xl font-black uppercase tracking-tight text-[#F5F3FF] leading-none">
+        <h2 className="text-2.5xl sm:text-7xl font-black uppercase tracking-tight text-[#F5F3FF] leading-none">
           ONE SOCIETY. FIVE DIRECTIONS. <br />
           <span className="text-purple-gradient">INFINITE BUILDS.</span>
         </h2>
 
-        <p className="text-sm sm:text-base text-[#9C94B8] font-medium max-w-2xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-base text-[#9C94B8] font-medium max-w-2xl mx-auto leading-relaxed">
           Step inside the animated ecosystem of Programmers&apos; Paradise
           Technical Society. Explore each chapter as a specialized domain of
           engineering.
@@ -1015,33 +1011,33 @@ Submitted via ProgPara Technical Society Portal
       </motion.section>
 
       {/* 2. CONSTELLATION NODE NETWORK MAP */}
-      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 mb-12">
-        <div className="bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0px_#7C3AED] relative overflow-hidden">
-          <DoodleTape className="absolute -top-3 left-10" />
-          <DoodleSparkle className="absolute top-4 right-8" />
+      <section className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 mb-6 sm:mb-12">
+        <div className="bg-[#12111A] border-2 border-[#7C3AED]/40 rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 shadow-[4px_4px_0px_#7C3AED] sm:shadow-[6px_6px_0px_#7C3AED] relative overflow-hidden">
+          <DoodleTape className="absolute -top-3 left-10 hidden sm:block" />
+          <DoodleSparkle className="absolute top-4 right-8 hidden sm:block" />
 
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
-            <div className="flex items-center gap-3 text-left">
-              <div className="w-3 h-3 rounded-full bg-[#27C93F] animate-ping" />
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 border-b border-white/10 pb-4 sm:pb-6 mb-4 sm:mb-8">
+            <div className="flex items-center gap-2.5 sm:gap-3 text-left">
+              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C93F] animate-ping" />
               <div>
-                <h3 className="font-mono text-xs font-black uppercase text-[#F5F3FF]">
+                <h3 className="font-mono text-[11px] sm:text-xs font-black uppercase text-[#F5F3FF]">
                   INTERACTIVE CHAPTER CONSTELLATION MAP
                 </h3>
-                <p className="text-[11px] font-mono text-[#9C94B8]">
+                <p className="text-[10px] sm:text-[11px] font-mono text-[#9C94B8]">
                   Click a node or use keyboard ← → keys to switch active chapter
                   focus
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-[11px] text-[#A78BFA] font-bold bg-[#1A1729] px-3.5 py-1.5 rounded-xl border border-white/10">
-              <Compass className="w-4 h-4 text-[#A78BFA]" />
+            <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-[#A78BFA] font-bold bg-[#1A1729] px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl border border-white/10">
+              <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A78BFA]" />
               <span>ACTIVE: {activeClub.shortCode}</span>
             </div>
           </div>
 
           {/* Node Map Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 relative">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4 relative">
             {dedicatedClubsData.map((club) => {
               const isActive = activeClubId === club.id;
               const isAce = club.id === "ace";
@@ -1061,7 +1057,7 @@ Submitted via ProgPara Technical Society Portal
 
                   <button
                     onClick={() => setActiveClubId(club.id)}
-                    className={`w-full p-4 rounded-2xl border-2 transition-all flex flex-col items-center gap-3 cursor-pointer text-center relative ${
+                    className={`w-full p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all flex flex-col items-center gap-1.5 sm:gap-3 cursor-pointer text-center relative ${
                       isActive
                         ? "scale-105"
                         : "hover:scale-102 opacity-80 hover:opacity-100"
@@ -1074,13 +1070,13 @@ Submitted via ProgPara Technical Society Portal
                         ? club.accentColor
                         : "rgba(124, 58, 237, 0.4)",
                       boxShadow: isActive
-                        ? `0 0 25px ${club.accentColor}40, 4px 4px 0px ${club.accentColor}`
+                        ? `0 0 25px ${club.accentColor}40, 3px 3px 0px ${club.accentColor}`
                         : "none",
                     }}
                   >
                     {/* Node Logo Container */}
                     <div
-                      className="w-14 h-14 rounded-2xl bg-[#12111A] border-2 p-2 flex items-center justify-center relative"
+                      className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#12111A] border-2 p-1.5 sm:p-2 flex items-center justify-center relative"
                       style={{ borderColor: club.accentColor }}
                     >
                       <img
@@ -1090,7 +1086,7 @@ Submitted via ProgPara Technical Society Portal
                       />
                       {isActive && (
                         <span
-                          className="absolute -top-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center text-[9px] text-black font-black"
+                          className="absolute -top-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center text-[8px] sm:text-[9px] text-black font-black"
                           style={{ backgroundColor: club.accentColor }}
                         >
                           ✓
@@ -1100,16 +1096,16 @@ Submitted via ProgPara Technical Society Portal
 
                     <div>
                       <div className="flex items-center justify-center gap-1">
-                        <span className="text-xs font-black uppercase text-[#F5F3FF]">
+                        <span className="text-[10px] sm:text-xs font-black uppercase text-[#F5F3FF]">
                           {club.name}
                         </span>
                         {isAce && (
-                          <span className="text-[8px] font-mono font-bold bg-[#F59E0B] text-black px-1 rounded">
+                          <span className="text-[7px] sm:text-[8px] font-mono font-bold bg-[#F59E0B] text-black px-1 rounded">
                             PARENT
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] font-mono text-[#9C94B8] block truncate max-w-[120px]">
+                      <span className="text-[9px] sm:text-[10px] font-mono text-[#9C94B8] block truncate max-w-[90px] sm:max-w-[120px]">
                         {club.badge}
                       </span>
                     </div>
@@ -1122,19 +1118,19 @@ Submitted via ProgPara Technical Society Portal
       </section>
 
       {/* 3. MAIN CINEMATIC CHAPTER STAGE */}
-      <section className="w-full max-w-[1400px] mx-auto px-4 sm:px-8">
+      <section className="w-full max-w-[1400px] mx-auto px-3 sm:px-8">
         <div
           ref={stageRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className="cartoon-box p-6 sm:p-12 text-left relative overflow-hidden transition-colors duration-500"
+          className="cartoon-box p-4 sm:p-12 text-left relative overflow-hidden transition-colors duration-500"
           style={{
             borderColor: activeClub.accentColor,
-            boxShadow: `8px 8px 0px ${activeClub.accentColor}`,
+            boxShadow: `6px 6px 0px ${activeClub.accentColor}`,
           }}
         >
           {/* Top Stage Controls */}
-          <div className="flex items-center justify-between border-b-2 border-white/10 pb-6 mb-8 relative z-20">
+          <div className="flex items-center justify-between border-b-2 border-white/10 pb-4 sm:pb-6 mb-6 sm:mb-8 relative z-20">
             <div className="flex items-center gap-3">
               {renderIcon(activeClub.id)}
               <span className="font-mono text-xs font-black uppercase tracking-wider text-[#F5F3FF]">
@@ -1321,205 +1317,219 @@ Submitted via ProgPara Technical Society Portal
         {activeClub.id !== "matrix" && (
           <AnimatePresence mode="wait">
             <motion.div
-            key={`roster-${activeClub.id}`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="cartoon-box p-6 sm:p-10 text-left mt-8 relative overflow-hidden transition-all duration-500 shadow-[8px_8px_0px_#7C3AED]"
-            style={{
-              borderColor: activeClub.accentColor,
-              boxShadow: `8px 8px 0px ${activeClub.accentColor}`,
-            }}
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-white/10 pb-6 mb-6">
-              <div>
-                <div className="sticker-tag mb-2 inline-flex">
-                  <Users className="w-3.5 h-3.5 text-[#C4B5FD]" />
-                  <span>CHAPTER SQUAD ROSTER // {activeClub.shortCode}</span>
+              key={`roster-${activeClub.id}`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="cartoon-box p-6 sm:p-10 text-left mt-8 relative overflow-hidden transition-all duration-500 shadow-[8px_8px_0px_#7C3AED]"
+              style={{
+                borderColor: activeClub.accentColor,
+                boxShadow: `8px 8px 0px ${activeClub.accentColor}`,
+              }}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-white/10 pb-6 mb-6">
+                <div>
+                  <div className="sticker-tag mb-2 inline-flex">
+                    <Users className="w-3.5 h-3.5 text-[#C4B5FD]" />
+                    <span>CHAPTER SQUAD ROSTER // {activeClub.shortCode}</span>
+                  </div>
+                  <h4 className="text-2xl sm:text-3xl font-black uppercase text-[#F5F3FF] tracking-tight">
+                    {activeClub.name}{" "}
+                    <span style={{ color: activeClub.accentColor }}>
+                      LEADERSHIP & SQUAD
+                    </span>
+                  </h4>
                 </div>
-                <h4 className="text-2xl sm:text-3xl font-black uppercase text-[#F5F3FF] tracking-tight">
-                  {activeClub.name}{" "}
-                  <span style={{ color: activeClub.accentColor }}>
-                    LEADERSHIP & SQUAD
+
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-mono font-black text-emerald-400 bg-emerald-400/15 px-3.5 py-1.5 rounded-full border border-emerald-400/40">
+                    {activeClub.members.length +
+                      1 +
+                      (activeClub.coLead ? 1 : 0) +
+                      (activeClub.coLead2 ? 1 : 0)}{" "}
+                    TOTAL MEMBERS
                   </span>
-                </h4>
+                  <button
+                    onClick={() => {
+                      setExploredClub(activeClub);
+                      setModalTab("squad");
+                    }}
+                    className="px-4 py-2 rounded-xl font-mono text-xs font-black uppercase text-white bg-[#1A1729] border border-white/20 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
+                  >
+                    VIEW FULL ROSTER ✦
+                  </button>
+                </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono font-black text-emerald-400 bg-emerald-400/15 px-3.5 py-1.5 rounded-full border border-emerald-400/40">
-                  {activeClub.members.length + 1 + (activeClub.coLead ? 1 : 0) + (activeClub.coLead2 ? 1 : 0)}{" "}
-                  TOTAL MEMBERS
-                </span>
-                <button
-                  onClick={() => {
-                    setExploredClub(activeClub);
-                    setModalTab("squad");
-                  }}
-                  className="px-4 py-2 rounded-xl font-mono text-xs font-black uppercase text-white bg-[#1A1729] border border-white/20 hover:bg-white/10 transition-all cursor-pointer shadow-sm"
-                >
-                  VIEW FULL ROSTER ✦
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {/* Club Lead / President */}
-              <div
-                className="bg-[#1A1729] border-2 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_#7C3AED] transition-all hover:scale-102"
-                style={{ borderColor: activeClub.accentColor }}
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {/* Club Lead / President */}
                 <div
-                  className="w-24 h-24 rounded-2xl overflow-hidden border-2 mb-3.5 shadow-md shrink-0"
+                  className="bg-[#1A1729] border-2 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_#7C3AED] transition-all hover:scale-102"
                   style={{ borderColor: activeClub.accentColor }}
                 >
-                  <img
-                    src={activeClub.lead.image}
-                    alt={activeClub.lead.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                    style={{
-                      objectPosition: activeClub.lead.imagePosition || "center center",
-                      transform: activeClub.lead.imageScale ? `scale(${activeClub.lead.imageScale})` : undefined,
-                    }}
-                  />
-                </div>
-                <div className="w-full">
-                  <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
-                    {activeClub.lead.name}
-                  </h5>
-                  <span
-                    className="inline-block text-xs font-mono font-black uppercase px-3 py-1 rounded-lg mt-2 border"
-                    style={{
-                      color: activeClub.accentColor,
-                      borderColor: activeClub.accentColor,
-                      backgroundColor: `${activeClub.accentColor}20`,
-                    }}
+                  <div
+                    className="w-24 h-24 rounded-2xl overflow-hidden border-2 mb-3.5 shadow-md shrink-0"
+                    style={{ borderColor: activeClub.accentColor }}
                   >
-                    {activeClub.lead.role}
-                  </span>
-                  {activeClub.lead.email ? (
-                    <a
-                      href={`mailto:${activeClub.lead.email}`}
-                      className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
-                      title={activeClub.lead.email}
+                    <img
+                      src={activeClub.lead.image}
+                      alt={activeClub.lead.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                      style={{
+                        objectPosition:
+                          activeClub.lead.imagePosition || "center center",
+                        transform: activeClub.lead.imageScale
+                          ? `scale(${activeClub.lead.imageScale})`
+                          : undefined,
+                      }}
+                    />
+                  </div>
+                  <div className="w-full">
+                    <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
+                      {activeClub.lead.name}
+                    </h5>
+                    <span
+                      className="inline-block text-xs font-mono font-black uppercase px-3 py-1 rounded-lg mt-2 border"
+                      style={{
+                        color: activeClub.accentColor,
+                        borderColor: activeClub.accentColor,
+                        backgroundColor: `${activeClub.accentColor}20`,
+                      }}
                     >
-                      {activeClub.lead.email}
-                    </a>
-                  ) : null}
-                  <OfficerSocialLinks officer={activeClub.lead} />
+                      {activeClub.lead.role}
+                    </span>
+                    {activeClub.lead.email ? (
+                      <a
+                        href={`mailto:${activeClub.lead.email}`}
+                        className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
+                        title={activeClub.lead.email}
+                      >
+                        {activeClub.lead.email}
+                      </a>
+                    ) : null}
+                    <OfficerSocialLinks officer={activeClub.lead} />
+                  </div>
                 </div>
+
+                {/* Club Co-Lead / Vice President */}
+                {activeClub.coLead && (
+                  <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#C4B5FD] mb-3.5 shadow-md shrink-0">
+                      <img
+                        src={activeClub.coLead.image}
+                        alt={activeClub.coLead.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        style={{
+                          objectPosition:
+                            activeClub.coLead.imagePosition || "center center",
+                          transform: activeClub.coLead.imageScale
+                            ? `scale(${activeClub.coLead.imageScale})`
+                            : undefined,
+                        }}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
+                        {activeClub.coLead.name}
+                      </h5>
+                      <span className="inline-block text-xs font-mono font-black uppercase text-[#C4B5FD] bg-[#7C3AED]/30 border border-[#7C3AED] px-3 py-1 rounded-lg mt-2">
+                        {activeClub.coLead.role}
+                      </span>
+                      {activeClub.coLead.email ? (
+                        <a
+                          href={`mailto:${activeClub.coLead.email}`}
+                          className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
+                          title={activeClub.coLead.email}
+                        >
+                          {activeClub.coLead.email}
+                        </a>
+                      ) : null}
+                      <OfficerSocialLinks officer={activeClub.coLead} />
+                    </div>
+                  </div>
+                )}
+
+                {/* Club Co-Lead 2 / Second Vice President */}
+                {activeClub.coLead2 && (
+                  <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#A78BFA] mb-3.5 shadow-md shrink-0">
+                      <img
+                        src={activeClub.coLead2.image}
+                        alt={activeClub.coLead2.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        style={{
+                          objectPosition:
+                            activeClub.coLead2.imagePosition || "center center",
+                          transform: activeClub.coLead2.imageScale
+                            ? `scale(${activeClub.coLead2.imageScale})`
+                            : undefined,
+                        }}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
+                        {activeClub.coLead2.name}
+                      </h5>
+                      <span className="inline-block text-xs font-mono font-black uppercase text-[#A78BFA] bg-[#7C3AED]/30 border border-[#7C3AED] px-3 py-1 rounded-lg mt-2">
+                        {activeClub.coLead2.role}
+                      </span>
+                      {activeClub.coLead2.email ? (
+                        <a
+                          href={`mailto:${activeClub.coLead2.email}`}
+                          className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
+                          title={activeClub.coLead2.email}
+                        >
+                          {activeClub.coLead2.email}
+                        </a>
+                      ) : null}
+                      <OfficerSocialLinks officer={activeClub.coLead2} />
+                    </div>
+                  </div>
+                )}
+
+                {/* Squad Members Preview */}
+                {activeClub.members.map((mem, idx) => (
+                  <div
+                    key={`${mem.name}-${idx}`}
+                    className="bg-[#1A1729]/80 border-2 border-white/10 rounded-2xl p-5 flex flex-col items-center text-center group shadow-sm transition-all hover:scale-102"
+                  >
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden border border-white/20 mb-3.5 shrink-0 shadow">
+                      <img
+                        src={mem.image}
+                        alt={mem.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        style={{
+                          objectPosition: mem.imagePosition || "center center",
+                          transform: mem.imageScale
+                            ? `scale(${mem.imageScale})`
+                            : undefined,
+                        }}
+                      />
+                    </div>
+                    <div className="w-full">
+                      <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
+                        {mem.name}
+                      </h5>
+                      <p className="text-xs font-mono font-extrabold text-[#9C94B8] mt-1.5">
+                        {mem.role}
+                      </p>
+                      {mem.email ? (
+                        <a
+                          href={`mailto:${mem.email}`}
+                          className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
+                          title={mem.email}
+                        >
+                          {mem.email}
+                        </a>
+                      ) : null}
+                      <OfficerSocialLinks officer={mem} />
+                    </div>
+                  </div>
+                ))}
               </div>
-
-              {/* Club Co-Lead / Vice President */}
-              {activeClub.coLead && (
-                <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#C4B5FD] mb-3.5 shadow-md shrink-0">
-                    <img
-                      src={activeClub.coLead.image}
-                      alt={activeClub.coLead.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                      style={{
-                        objectPosition: activeClub.coLead.imagePosition || "center center",
-                        transform: activeClub.coLead.imageScale ? `scale(${activeClub.coLead.imageScale})` : undefined,
-                      }}
-                    />
-                  </div>
-                  <div className="w-full">
-                    <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
-                      {activeClub.coLead.name}
-                    </h5>
-                    <span className="inline-block text-xs font-mono font-black uppercase text-[#C4B5FD] bg-[#7C3AED]/30 border border-[#7C3AED] px-3 py-1 rounded-lg mt-2">
-                      {activeClub.coLead.role}
-                    </span>
-                    {activeClub.coLead.email ? (
-                      <a
-                        href={`mailto:${activeClub.coLead.email}`}
-                        className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
-                        title={activeClub.coLead.email}
-                      >
-                        {activeClub.coLead.email}
-                      </a>
-                    ) : null}
-                    <OfficerSocialLinks officer={activeClub.coLead} />
-                  </div>
-                </div>
-              )}
-
-              {/* Club Co-Lead 2 / Second Vice President */}
-              {activeClub.coLead2 && (
-                <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#A78BFA] mb-3.5 shadow-md shrink-0">
-                    <img
-                      src={activeClub.coLead2.image}
-                      alt={activeClub.coLead2.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                      style={{
-                        objectPosition: activeClub.coLead2.imagePosition || "center center",
-                        transform: activeClub.coLead2.imageScale ? `scale(${activeClub.coLead2.imageScale})` : undefined,
-                      }}
-                    />
-                  </div>
-                  <div className="w-full">
-                    <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
-                      {activeClub.coLead2.name}
-                    </h5>
-                    <span className="inline-block text-xs font-mono font-black uppercase text-[#A78BFA] bg-[#7C3AED]/30 border border-[#7C3AED] px-3 py-1 rounded-lg mt-2">
-                      {activeClub.coLead2.role}
-                    </span>
-                    {activeClub.coLead2.email ? (
-                      <a
-                        href={`mailto:${activeClub.coLead2.email}`}
-                        className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
-                        title={activeClub.coLead2.email}
-                      >
-                        {activeClub.coLead2.email}
-                      </a>
-                    ) : null}
-                    <OfficerSocialLinks officer={activeClub.coLead2} />
-                  </div>
-                </div>
-              )}
-
-              {/* Squad Members Preview */}
-              {activeClub.members.map((mem, idx) => (
-                <div
-                  key={`${mem.name}-${idx}`}
-                  className="bg-[#1A1729]/80 border-2 border-white/10 rounded-2xl p-5 flex flex-col items-center text-center group shadow-sm transition-all hover:scale-102"
-                >
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden border border-white/20 mb-3.5 shrink-0 shadow">
-                    <img
-                      src={mem.image}
-                      alt={mem.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                      style={{
-                        objectPosition: mem.imagePosition || "center center",
-                        transform: mem.imageScale ? `scale(${mem.imageScale})` : undefined,
-                      }}
-                    />
-                  </div>
-                  <div className="w-full">
-                    <h5 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug">
-                      {mem.name}
-                    </h5>
-                    <p className="text-xs font-mono font-extrabold text-[#9C94B8] mt-1.5">
-                      {mem.role}
-                    </p>
-                    {mem.email ? (
-                      <a
-                        href={`mailto:${mem.email}`}
-                        className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1.5 block truncate max-w-full transition-colors"
-                        title={mem.email}
-                      >
-                        {mem.email}
-                      </a>
-                    ) : null}
-                    <OfficerSocialLinks officer={mem} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
+            </motion.div>
+          </AnimatePresence>
         )}
       </section>
 
@@ -1695,16 +1705,22 @@ Submitted via ProgPara Technical Society Portal
               {modalTab === "squad" && (
                 <div className="space-y-4">
                   <h4 className="font-mono text-xs font-bold text-[#A78BFA] uppercase">
-                    MEMBERS & MENTORS SQUAD ({exploredClub.id === "matrix" ? 0 : exploredClub.members.length})
+                    MEMBERS & MENTORS SQUAD (
+                    {exploredClub.id === "matrix"
+                      ? 0
+                      : exploredClub.members.length}
+                    )
                   </h4>
 
                   {exploredClub.id === "matrix" ? (
                     <div className="bg-[#1A1729] border-2 border-dashed border-[#EC4899]/50 p-8 rounded-2xl text-center space-y-2">
                       <p className="font-mono text-sm font-bold text-[#EC4899]">
-                        /* MATRIX SQUAD & MEMBER ROSTER CURRENTLY UNDER UPDATE */
+                        /* MATRIX SQUAD & MEMBER ROSTER CURRENTLY UNDER UPDATE
+                        */
                       </p>
                       <p className="text-xs text-[#9C94B8] font-mono">
-                        Open source contributor roster updates will be published soon.
+                        Open source contributor roster updates will be published
+                        soon.
                       </p>
                     </div>
                   ) : (
@@ -1719,8 +1735,11 @@ Submitted via ProgPara Technical Society Portal
                             alt={mem.name}
                             className="w-full aspect-square rounded-xl object-cover mb-2"
                             style={{
-                              objectPosition: mem.imagePosition || "center center",
-                              transform: mem.imageScale ? `scale(${mem.imageScale})` : undefined,
+                              objectPosition:
+                                mem.imagePosition || "center center",
+                              transform: mem.imageScale
+                                ? `scale(${mem.imageScale})`
+                                : undefined,
                             }}
                           />
                           <h5 className="text-xs font-bold text-[#F5F3FF] truncate">

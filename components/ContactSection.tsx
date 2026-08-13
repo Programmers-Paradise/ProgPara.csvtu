@@ -36,7 +36,7 @@ const PRESET_SUBJECTS = [
 ];
 
 export function ContactSection() {
-  const TARGET_EMAIL = "akshagr10@gmail.com";
+  const TARGET_EMAIL = "programmers.paradise.utd@csvtu.ac.in";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -96,28 +96,29 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-24 relative overflow-hidden text-left"
+      className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-24 relative overflow-hidden text-left"
     >
       {/* Ambient background lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[550px] bg-gradient-to-r from-[#7C3AED]/20 via-[#8B5CF6]/15 to-[#EC4899]/15 rounded-full blur-[160px] pointer-events-none -z-10" />
 
       {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-16 relative z-10 space-y-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
-          <Terminal className="w-4 h-4 text-[#A78BFA] animate-pulse" />
-          <span className="font-mono text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
+      <div className="flex flex-col items-center text-center mb-6 sm:mb-16 relative z-10 space-y-3 sm:space-y-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
+          <Terminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A78BFA] animate-pulse" />
+          <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
             DIRECT TRANSMISSION // CONTACT PPTS
           </span>
         </div>
 
-        <h2 className="text-4xl sm:text-7xl font-black uppercase tracking-tight text-[#F5F3FF] leading-none font-sans">
+        <h2 className="text-2.5xl sm:text-7xl font-black uppercase tracking-tight text-[#F5F3FF] leading-none font-sans">
           GET IN <span className="text-purple-gradient">TOUCH</span>
         </h2>
 
-        <div className="text-sm sm:text-base text-[#9C94B8] max-w-2xl font-medium leading-relaxed bg-[#12111A]/90 p-4 sm:p-5 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED] relative">
-          <DoodleTape className="absolute -top-3 left-8" />
+        <div className="text-xs sm:text-base text-[#9C94B8] max-w-2xl font-medium leading-relaxed bg-[#12111A]/90 p-3.5 sm:p-5 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED] relative">
+          <DoodleTape className="absolute -top-3 left-8 hidden sm:block" />
           Have questions, project inquiries, or want to collaborate with{" "}
-          <span className="text-white font-bold">PROGPARA</span>? Send a direct dispatch to our team at{" "}
+          <span className="text-white font-bold">PROGPARA</span>? Send a direct
+          dispatch to our team at{" "}
           <span className="text-[#C4B5FD] font-mono font-black border-b-2 border-[#7C3AED]">
             {TARGET_EMAIL}
           </span>
@@ -136,7 +137,10 @@ export function ContactSection() {
         >
           <div className="bg-[#12111A] border-2 border-[#7C3AED] rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between shadow-[8px_8px_0px_#7C3AED] overflow-hidden">
             <DoodleTape className="absolute -top-3 left-6 z-20" />
-            <AIRobotMascot size={80} className="absolute -bottom-6 -right-6 pointer-events-none opacity-40 z-0" />
+            <AIRobotMascot
+              size={80}
+              className="absolute -bottom-6 -right-6 pointer-events-none opacity-40 z-0"
+            />
 
             <div className="space-y-6 relative z-10">
               {/* Header Badge */}
@@ -247,8 +251,8 @@ export function ContactSection() {
               <Sparkles className="w-5 h-5 text-[#A78BFA] shrink-0" />
               <p className="text-xs text-[#9C94B8] font-medium leading-normal">
                 Direct submissions route to{" "}
-                <span className="text-white font-bold">{TARGET_EMAIL}</span>
-                . Society mentors will contact you shortly.
+                <span className="text-white font-bold">{TARGET_EMAIL}</span>.
+                Society mentors will contact you shortly.
               </p>
             </div>
           </div>
@@ -267,7 +271,11 @@ export function ContactSection() {
             className="bg-[#12111A] border-2 border-[#7C3AED] rounded-3xl p-6 sm:p-8 flex flex-col gap-6 relative shadow-[8px_8px_0px_#7C3AED]"
           >
             <DoodleTape className="absolute -top-3 right-8 z-20" />
-            <DoodleSparkle className="absolute top-4 right-20" size={24} color="#A78BFA" />
+            <DoodleSparkle
+              className="absolute top-4 right-20"
+              size={24}
+              color="#A78BFA"
+            />
 
             {/* Header & View Tabs */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-[#7C3AED]/30 pb-4 gap-4">
@@ -315,7 +323,8 @@ export function ContactSection() {
                     Launching Email Client...
                   </p>
                   <p className="text-[11px] opacity-90">
-                    If your email app didn&apos;t open automatically, click &quot;Open Web Gmail&quot; on the left!
+                    If your email app didn&apos;t open automatically, click
+                    &quot;Open Web Gmail&quot; on the left!
                   </p>
                 </div>
               </div>
@@ -422,11 +431,13 @@ export function ContactSection() {
               <div className="bg-[#0A0A0F] border-2 border-[#7C3AED]/60 rounded-2xl p-5 font-mono text-xs space-y-4 shadow-inner">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[#A78BFA]">
                   <span>DISPATCH_PAYLOAD.JSON</span>
-                  <span className="text-emerald-400">● READY FOR TRANSMISSION</span>
+                  <span className="text-emerald-400">
+                    ● READY FOR TRANSMISSION
+                  </span>
                 </div>
 
                 <pre className="text-[#C4B5FD] overflow-x-auto whitespace-pre-wrap leading-relaxed">
-{`{
+                  {`{
   "recipient": "${TARGET_EMAIL}",
   "sender_name": "${formData.name || "Anonymous Developer"}",
   "sender_email": "${formData.email || "pending@domain.com"}",
@@ -437,7 +448,8 @@ export function ContactSection() {
                 </pre>
 
                 <p className="text-[11px] text-[#9C94B8]">
-                  Clicking send will launch your email client with this exact formatted payload.
+                  Clicking send will launch your email client with this exact
+                  formatted payload.
                 </p>
               </div>
             )}

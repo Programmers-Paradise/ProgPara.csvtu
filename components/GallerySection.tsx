@@ -391,7 +391,7 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="gallery-section-wrapper w-full py-16 text-left relative overflow-hidden"
+      className="gallery-section-wrapper w-full py-8 sm:py-16 text-left relative overflow-hidden"
     >
       {/* Ambient Backdrop Glow - Exact Same as Main Page */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[90vw] max-w-[1200px] h-[550px] bg-gradient-to-r from-[#7C3AED]/15 via-[#8B5CF6]/10 to-[#EC4899]/15 blur-[130px] rounded-full pointer-events-none -z-10" />
@@ -402,18 +402,18 @@ export function GallerySection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6 }}
-        className="max-w-[1400px] mx-auto px-4 sm:px-8 mb-10 space-y-4 text-center sm:text-left"
+        className="max-w-[1400px] mx-auto px-3 sm:px-8 mb-6 sm:mb-10 space-y-3 sm:space-y-4 text-center sm:text-left"
       >
-        <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6">
+        <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 sm:gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
-              <Camera className="w-4 h-4 text-[#A78BFA] animate-pulse" />
-              <span className="font-mono text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
+              <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A78BFA] animate-pulse" />
+              <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
                 PPTS // VISUAL MEMORY ARCHIVE
               </span>
             </div>
 
-            <h2 className="text-4xl sm:text-7xl font-black uppercase tracking-tight text-[#F5F3FF] leading-none font-sans">
+            <h2 className="text-2.5xl sm:text-7xl font-black uppercase tracking-tight text-[#F5F3FF] leading-none font-sans">
               WE BUILD. WE LEARN. <br />
               <span className="text-purple-gradient">WE REMEMBER.</span>
             </h2>

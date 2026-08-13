@@ -89,11 +89,11 @@ const upcomingProjects = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t-2 border-[#7C3AED]/30 relative overflow-hidden">
+    <section id="about" className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative overflow-hidden">
       
       {/* Illustrated Story Statement Banner */}
-      <header className="mb-16 relative">
-        <div className="flex items-center gap-2 mb-4">
+      <header className="mb-6 sm:mb-16 relative">
+        <div className="flex items-center gap-2 mb-3 sm:mb-4">
           <div className="sticker-tag">
             <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
             <span>ILLUSTRATED STORY // ABOUT PPTS</span>
@@ -101,9 +101,9 @@ export function AboutSection() {
         </div>
 
         <div className="relative inline-block max-w-4xl">
-          <DoodleTape className="absolute -top-4 -left-4 z-10" />
+          <DoodleTape className="absolute -top-4 -left-4 z-10 hidden sm:block" />
 
-          <h2 className="text-3xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight leading-[0.9] text-[#F5F3FF] mb-8 font-sans">
+          <h2 className="text-2.5xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight leading-[0.92] text-[#F5F3FF] mb-4 sm:mb-8 font-sans">
             WE DON&apos;T JUST <br />
             <span className="text-purple-gradient inline-block underline decoration-[#A78BFA]/50 decoration-wavy">
               LEARN TECHNOLOGY.
@@ -120,12 +120,12 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[#9C94B8] text-base sm:text-lg leading-relaxed font-medium mt-6">
-          <p className="bg-[#12111A] p-6 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 text-[#9C94B8] text-sm sm:text-lg leading-relaxed font-medium mt-4 sm:mt-6">
+          <p className="bg-[#12111A] p-4 sm:p-6 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED]">
             ProgPara Technical Society (PPTS) is a student-driven software and engineering community at CSVTU UTD focused on building real-world systems for the university ecosystem. We follow a hands-on project-based approach where students don&apos;t just learn — they{" "}
             <strong className="text-[#F5F3FF] font-extrabold">architect, deploy, and solve actual problems</strong> within the institute.
           </p>
-          <p className="bg-[#12111A] p-6 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED]">
+          <p className="bg-[#12111A] p-4 sm:p-6 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED]">
             From day one, members are exposed to practical development workflows, collaborative peer environments, and production-level system thinking. Every contribution matters and every line of code ships.
           </p>
         </div>

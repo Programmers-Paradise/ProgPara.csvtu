@@ -153,6 +153,20 @@ export const rawFormMembers = [
     badge: "ADVISOR / EX-PRESIDENT"
   },
   {
+    timestamp: "8/12/2026 8:53:28",
+    name: "Abhay Singh Sisoodiya",
+    email: "abhaysingh2005xyz@gmail.com",
+    github: sanitizeGithub("https://github.com/Sisoodiya"),
+    linkedin: sanitizeLinkedin("https://www.linkedin.com/in/abhay-singh-sisoodiya-859a63299/"),
+    instagram: sanitizeInstagram("https://www.instagram.com/abhaysinghsisoodiya/"),
+    photoUrl: "https://drive.google.com/open?id=1rb71ZIJPH76E3HcaOMk_-9ooI_KUFiZr",
+    currentPosition: "Advisor",
+    formerPosition: "Vice-President - Gnosvia",
+    batchYear: "2023" as const,
+    category: "mentors" as const,
+    badge: "ADVISOR / EX-PRESIDENT"
+  },
+  {
     timestamp: "8/12/2026 8:55:19",
     name: "DIKESH PATEL",
     email: "heisdk25@gmail.com",

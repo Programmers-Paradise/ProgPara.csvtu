@@ -19,9 +19,9 @@ export function ZoomBackground() {
 
   return (
     <div className="fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden bg-[#0A0A0F] transform-gpu">
-      {/* GPU Hardware-Accelerated Smooth Topography Image Layer */}
+      {/* Desktop Hardware-Accelerated Smooth Topography Image Layer */}
       <motion.div
-        className="w-full h-full bg-center bg-cover bg-no-repeat transform-gpu"
+        className="w-full h-full bg-center bg-cover bg-no-repeat transform-gpu hidden md:block"
         style={{
           backgroundImage: "url('/topography_neon.jpg')",
           scale,
@@ -33,9 +33,23 @@ export function ZoomBackground() {
         }}
       />
 
+      {/* Mobile Hardware-Accelerated Smooth Topography Image Layer */}
+      <motion.div
+        className="w-full h-full bg-center bg-cover bg-no-repeat transform-gpu md:hidden"
+        style={{
+          backgroundImage: "url('/topography-mobile.png')",
+          scale,
+          opacity,
+          y,
+          willChange: "transform, opacity",
+          backfaceVisibility: "hidden",
+          WebkitBackfaceVisibility: "hidden",
+        }}
+      />
+
       {/* Ambient static lighting glows */}
-      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[550px] h-[550px] bg-[#7C53F6]/15 rounded-full blur-[140px] pointer-events-none transform-gpu" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#A78BFA]/15 rounded-full blur-[130px] pointer-events-none transform-gpu" />
+      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[300px] sm:w-[550px] h-[300px] sm:h-[550px] bg-[#7C53F6]/15 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none transform-gpu" />
+      <div className="absolute bottom-10 right-10 w-[250px] sm:w-[450px] h-[250px] sm:h-[450px] bg-[#A78BFA]/15 rounded-full blur-[90px] sm:blur-[130px] pointer-events-none transform-gpu" />
     </div>
   );
 }
