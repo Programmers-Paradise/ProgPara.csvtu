@@ -1,37 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Calendar, Users, Sparkles } from "lucide-react";
+import { ChevronDown, Calendar, Users, Mail } from "lucide-react";
 import { LinkedinIcon, InstagramIcon, GithubIcon } from "@/components/Icons";
-import { DoodleTape, DoodleSparkle } from "@/components/DoodleIllustrations";
+import { DoodleTape } from "@/components/DoodleIllustrations";
+import { allMembers } from "@/lib/members";
 
-interface TeamMember {
+export interface TeamMember {
   name: string;
   role: string;
+  email?: string;
   badge?: string;
-  category?: "mentors" | "leads" | "secretaries";
   image: string;
   linkedin: string;
   instagram: string;
   github: string;
-  batchYear: "2024" | "2025" | "2026" | "2027";
+  batchYear?: string;
   isPast?: boolean;
+  imagePosition?: string; // Developer controls crop/focus: e.g. "center top", "center 20%", "50% 30%", "left center"
+  imageScale?: number;    // Developer zoom control: e.g. 1.0, 1.1, 1.2
 }
 
-const facultyMembers = [
+/* =========================================================================
+   1. FACULTY & ADVISOR INCHARGES (HARDCODED)
+   ========================================================================= */
+const facultyMembers: TeamMember[] = [
   {
     name: "MR. YUVRAJ GHOLAP",
     role: "FACULTY INCHARGE",
+    email: "yuvraj.gholap@csvtu.ac.in",
     image:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     linkedin: "#",
+    instagram: "",
+    github: "",
   },
   {
     name: "DR. RUPALI BAGATE",
     role: "FACULTY INCHARGE",
+    email: "rupali.bagate@csvtu.ac.in",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
     linkedin: "#",
+    instagram: "",
+    github: "",
   },
 ];
 
@@ -41,348 +53,309 @@ const additionalFaculty = [
   { name: "PROF. J.B. JAWALE", role: "TECHNICAL ADVISOR" },
 ];
 
-const currentTeamMembers: TeamMember[] = [
-  {
-    name: "ABHAY SINGH",
-    role: "AI/ML LEAD",
-    badge: "SECRETARY",
-    category: "leads",
-    batchYear: "2027",
-    image:
-      "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-    linkedin: "https://www.linkedin.com/in/abhaysingh22/",
-    instagram: "https://www.instagram.com/abhaysingh22_/",
-    github: "https://github.com/abhaysingh22",
-  },
-  {
-    name: "SIMRAN SINGH",
-    role: "WEB DEV LEAD",
-    badge: "SECRETARY",
-    category: "leads",
-    batchYear: "2027",
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-    linkedin: "https://www.linkedin.com/in/simran-singh-921a83295/",
-    instagram: "https://www.instagram.com/heysimmi_19/",
-    github: "https://github.com/simransingh",
-  },
-  {
-    name: "PRADEEP KUMAR",
-    role: "APP DEV LEAD",
-    category: "leads",
-    batchYear: "2027",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-    linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
+/* =========================================================================
+   2. GENERAL COUNCIL & SECRETARIAT (HARDCODED — EXCLUDES CLUB PRESIDENTS & VPs
+      WHO ARE FEATURED IN THEIR RESPECTIVE CLUB SECTIONS)
+   ========================================================================= */
+export const currentTeamMembers: TeamMember[] = [
+
+   {
+    name: "ARNAV JHA",
+    role: "ADVISOR",
+    email: "arnavjha77@gmail.com",
+    badge: "Advisor",
+    batchYear: "2023",
+    
+    image: "/members/arnav_jha.jpg",
+    linkedin: "https://www.linkedin.com/in/",
+    instagram: "",
     github: "https://github.com/",
   },
   {
-    name: "OMENDRA NAHARWAL",
-    role: "DEVOPS & SECURITY",
-    category: "secretaries",
-    batchYear: "2027",
-    image:
-      "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
-    linkedin: "https://www.linkedin.com/in/omendra-naharwal/",
-    instagram: "https://www.instagram.com/omendranaharwal/",
-    github: "https://github.com/omendranaharwal",
+    name: "DIKESH PATEL",
+    role: "HEAD OF TECHNICAL COUNCIL",
+    email: "heisdk25@gmail.com",
+    image: "/members/dikesh_patel.jpeg",
+    badge: "TECH COUNCIL HEAD",
+    linkedin: "https://www.linkedin.com/in/heisdk25",
+    github: "https://github.com/heisdk25",
+    instagram: "https://www.instagram.com/heisdk25",
+    isPast: false,
   },
   {
-    name: "RITIKA",
-    role: "WEB DEV LEAD",
-    category: "mentors",
-    batchYear: "2027",
-    image:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-    linkedin: "https://www.linkedin.com/in/ritika-gautam-361867325/",
-    instagram: "https://www.instagram.com/ritikagautam375/",
-    github: "https://github.com/ritikagautam",
+    name: "DOORVI SAHU",
+    role: "GENERAL SECRETARY",
+    email: "gs_ppts@csvtu.ac.in",
+    image: "/members/doorvi_sahu.jpg",
+    badge: "GEN SECRETARY",
+    linkedin: "https://www.linkedin.com/in/doorvi-s-780143327/",
+    github: "https://github.com/DOORVI02",
+    instagram: "",
+    isPast: false,
+    imagePosition: "center 20%", // Adjusted to focus on the face
   },
   {
-    name: "RISHAB BHAMBOO",
-    role: "CODING SPECIALIST",
-    category: "mentors",
-    batchYear: "2027",
-    image:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    linkedin: "https://www.linkedin.com/in/rishabh-singh-bhambhoo-99b389321/",
-    instagram: "https://www.instagram.com/",
-    github: "https://github.com/rishabhbhamboo",
+    name: "Aksh Agrawal",
+    role: "Technical SECRETARY",
+    email: "ts_ppts@csvtu.ac.in",
+    image: "/members/aksh_agrawal.jpg",
+    badge: "TECH SECRETARY",
+    linkedin: "https://www.linkedin.com/in/akshagr10/",
+    github: "https://github.com/aksh-agrawal",
+    instagram: "",
+    isPast: false,
+    imagePosition: "center 20%", // Adjusted to focus on the face
+  },
+  {
+    name: "SRIJAN DUBEY",
+    role: "MEDIA SECRETARY",
+    email: "srijandubey639@gmail.com",
+    image: "/members/srijan_dubey.jpg",
+    badge: "MEDIA SECRETARY",
+    linkedin: "https://www.linkedin.com/in/srijandubey639",
+    github: "https://github.com/Needtostudyfr",
+    instagram: "https://www.instagram.com/ig_srijannnnnnnn",
+    isPast: false,
+    imageScale: 1.4, // Slight zoom to focus on the face
+    imagePosition: "top 60%", // Adjusted to focus on the face
+  },
+   {
+    name: "KAVYA SAHU",
+    role: "PR & OUTREACH SECRETARY",
+    email: "kavyasahu.0712@gmail.com",
+    image: "/members/kavya_sahu.jpeg",
+    badge: "PR & OUTREACH SECRETARY",
+    linkedin: "https://www.linkedin.com/in/kavya-sahu-1873a2327/",
+    github: "https://github.com/Kavyasahu077",
+    instagram: "https://www.instagram.com/_kav.yeaa/",
+    isPast: false,
+  },
+  {
+    name: "ARYAN PARICHHA",
+    role: "EVENT SECRETARY",
+    email: "aryanonesix@gmail.com",
+    image: "/members/aryan_parichha.png",
+    badge: "EVENT SECRETARY",
+    linkedin: "https://www.linkedin.com/in/aryan-parichha-15b3b5265",
+    github: "https://github.com/AryanParichha10705",
+    instagram: "https://www.instagram.com/aryan_parichha",
+    isPast: false,
+  },
+  {
+    name: "ARYAN CHANDRAKAR",
+    role: "EVENT SECRETARY",
+    email: "aryanchandrakar2403@gmail.com",
+    image: "/members/aryan_chandrakar.png",
+    badge: "EVENT SECRETARY",
+    linkedin: "https://www.linkedin.com/in/aryan-chandrakar-834670327",
+    github: "https://github.com/Aryan2436",
+    instagram: "https://www.instagram.com/aryan.2403",
+    isPast: false,
+    imagePosition: "center 20%", // Adjusted to focus on the face
+  },
+ 
+];
+
+/* =========================================================================
+   3. FORMER 2023 BATCH MEMBERS (HARDCODED)
+   ========================================================================= */
+export const former2023Members: TeamMember[] = [
+  {
+    name: "ARNAV JHA",
+    role: "FORMER PRESIDENT , AEGIS",
+    email: "arnavjha77@gmail.com",
+    image: "/members/arnav_jha.jpg",
+    badge: "BATCH OF '23",
+    linkedin: "https://www.linkedin.com/in/",
+    github: "https://github.com/",
+    instagram: "",
+    isPast: true,
+  },
+  {
+    name: "ABHINAV SHUKLA",
+    role: "FORMER HEAD OF TECHNICAL COUNCIL",
+    email: "abhinavcsvtu@gmail.com",
+    image: "/members/abhinav_shukla.jpg",
+    badge: "BATCH OF '23",
+    linkedin: "https://www.linkedin.com/in/Maxprogrammer007",
+    github: "https://github.com/Maxprogrammer007",
+    instagram: "https://www.instagram.com/maxprogrammer007",
+    isPast: true,
+    imagePosition: "center 20%", // Adjusted to focus on the face
+  },
+  {
+    name: "ROHIT RANA",
+    role: "FORMER DESIGN HEAD",
+    email: "contactranarohit@gmail.com",
+    image: "/members/Rohit_Rana.png",
+    badge: "BATCH OF '23",
+    linkedin: "https://www.linkedin.com/in/rohitrana22",
+    github: "https://github.com/rana-rohit",
+    instagram: "https://www.instagram.com/rohit.rana.in",
+    isPast: true,
+  },
+  {
+    name: "JAI KESHAV SHARMA",
+    role: "FORMER PRESIDENT, MATRIX",
+    email: "ksharma9719@gmail.com",
+    image: "/members/jai_keshav_sharma.jpg",
+    badge: "BATCH OF '23",
+    linkedin: "https://www.linkedin.com/in/jai-keshav-sharma",
+    github: "https://github.com/Jai-Keshav-Sharma",
+    instagram: "",
+    isPast: true,
   },
 ];
 
-const pastBatchesMembers: Record<"2024" | "2025" | "2026", TeamMember[]> = {
-  "2026": [
-    {
-      name: "AKASH VERMA",
-      role: "PRESIDENT ('26)",
-      badge: "BATCH OF '26",
-      batchYear: "2026",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "PRIYA SHARMA",
-      role: "TECH HEAD ('26)",
-      badge: "BATCH OF '26",
-      batchYear: "2026",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "ROHIT KUMAR",
-      role: "AI LEAD ('26)",
-      badge: "BATCH OF '26",
-      batchYear: "2026",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "SNEHA PATEL",
-      role: "JOINT SECRETARY ('26)",
-      badge: "BATCH OF '26",
-      batchYear: "2026",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "VIKRAM JOSHI",
-      role: "COMPETITIVE HEAD ('26)",
-      badge: "BATCH OF '26",
-      batchYear: "2026",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-  ],
-  "2025": [
-    {
-      name: "DEEPAK SAHU",
-      role: "COUNCIL PRESIDENT ('25)",
-      badge: "BATCH OF '25",
-      batchYear: "2025",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "ANANYA MISHRA",
-      role: "VICE PRESIDENT ('25)",
-      badge: "BATCH OF '25",
-      batchYear: "2025",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "KARTIK AGRAWAL",
-      role: "GENERAL SECRETARY ('25)",
-      badge: "BATCH OF '25",
-      batchYear: "2025",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "NEHA TIWARI",
-      role: "RESEARCH LEAD ('25)",
-      badge: "BATCH OF '25",
-      batchYear: "2025",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "SAURABH PANDEY",
-      role: "ROBOTICS HEAD ('25)",
-      badge: "BATCH OF '25",
-      batchYear: "2025",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "POOJA CHOUDHARY",
-      role: "EVENTS SECRETARY ('25)",
-      badge: "BATCH OF '25",
-      batchYear: "2025",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-  ],
-  "2024": [
-    {
-      name: "ADITYA RAO",
-      role: "FOUNDING PRESIDENT ('24)",
-      badge: "BATCH OF '24",
-      batchYear: "2024",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "SHWETA DUBEY",
-      role: "FOUNDING SECRETARY ('24)",
-      badge: "BATCH OF '24",
-      batchYear: "2024",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "MANISH TRIPATHI",
-      role: "TECHNICAL DIRECTOR ('24)",
-      badge: "BATCH OF '24",
-      batchYear: "2024",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "KAVITA SORYA",
-      role: "OPEN SOURCE HEAD ('24)",
-      badge: "BATCH OF '24",
-      batchYear: "2024",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-    {
-      name: "HARSHIT SEN",
-      role: "CYBERSEC LEAD ('24)",
-      badge: "BATCH OF '24",
-      batchYear: "2024",
-      isPast: true,
-      image:
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-      linkedin: "https://www.linkedin.com/",
-      instagram: "https://www.instagram.com/",
-      github: "https://github.com/",
-    },
-  ],
-};
+function MemberAvatar({
+  src,
+  name,
+  imagePosition,
+  imageScale,
+}: {
+  src: string;
+  name: string;
+  imagePosition?: string;
+  imageScale?: number;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed || !src) {
+    const initials = name
+      .trim()
+      .split(/\s+/)
+      .map((n) => n[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    return (
+      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1A1729] via-[#241F3B] to-[#12111A] text-[#A78BFA] font-black text-2xl tracking-wider select-none border border-[#7C3AED]/30">
+        <span>{initials}</span>
+        <span className="text-[9px] font-mono text-purple-300/70 mt-1 uppercase tracking-widest font-bold">
+          PPTS MEMBER
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={name}
+      onError={() => setFailed(true)}
+      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      style={{
+        objectPosition: imagePosition || "center center",
+        transform: imageScale ? `scale(${imageScale})` : undefined,
+      }}
+    />
+  );
+}
 
 export function TeamSection() {
   const [viewMode, setViewMode] = useState<"current" | "past">("current");
-  const [selectedPastYear, setSelectedPastYear] = useState<
-    "2024" | "2025" | "2026"
-  >("2024");
-  const [activeTab, setActiveTab] = useState<
-    "mentors" | "leads" | "secretaries"
-  >("leads");
   const [showOtherFaculty, setShowOtherFaculty] = useState(false);
 
-  const displayedMembers =
-    viewMode === "current"
-      ? currentTeamMembers.filter((m) => m.category === activeTab)
-      : pastBatchesMembers[selectedPastYear] || [];
+  // Convert lib/members entries for General Council
+  const councilFromLib: TeamMember[] = allMembers
+    .filter((m) => m.isCurrentCouncil)
+    .map((m) => ({
+      name: m.name,
+      role: m.currentPosition || "COUNCIL MEMBER",
+      email: m.email,
+      image: m.directPhotoUrl,
+      badge: m.badge || "GEN SECRETARY",
+      linkedin: m.linkedin,
+      github: m.github,
+      instagram: m.instagram,
+      batchYear: m.batchYear,
+      isPast: false,
+      imagePosition: m.imagePosition,
+      imageScale: m.imageScale,
+    }));
+
+  // Merge currentTeamMembers with lib/members (preventing duplicates)
+  const mergedCurrentTeam = [
+    ...currentTeamMembers,
+    ...councilFromLib.filter(
+      (libMem) =>
+        !currentTeamMembers.some(
+          (t) => t.name.trim().toLowerCase() === libMem.name.trim().toLowerCase()
+        )
+    ),
+  ];
+
+  const displayedMembers = viewMode === "current" ? mergedCurrentTeam : former2023Members;
 
   return (
     <section
       id="team"
-      className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t-2 border-[#7C3AED]/30 relative"
+      className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 border-t-2 border-[#7C3AED]/30 relative text-left"
     >
       {/* Header Banner */}
       <div className="text-center mb-12">
         <div className="sticker-tag mb-4 inline-flex">
-          <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+          <Users className="w-3.5 h-3.5 text-[#C4B5FD]" />
           <span>ILLUSTRATED TEAM WALL // PPTS COUNCIL</span>
         </div>
-        <h2 className="text-4xl sm:text-6xl font-black uppercase text-[#F5F3FF] tracking-tight font-sans">
-          MEET OUR <span className="text-purple-gradient">CREW & LEADERSHIP</span>
+        <h2 className="text-4xl sm:text-6xl font-black uppercase tracking-tight text-[#F5F3FF]">
+          FACULTY & <span className="text-purple-gradient">GENERAL SECRETARIAT</span>
         </h2>
+        <p className="text-sm text-[#9C94B8] max-w-xl mx-auto font-medium mt-2">
+          The general secretaries and core council leadership of ProgPara Technical Society.
+          Individual club presidents and VPs are featured in their respective club rosters.
+        </p>
       </div>
 
-      {/* Faculty Core Board Cards */}
-      <div className="mb-14 text-center">
-        <div className="flex flex-wrap justify-center gap-8 mb-6">
-          {facultyMembers.map((fac) => (
-            <div key={fac.name} className="relative">
-              <div className="cartoon-box p-6 w-68 flex flex-col items-center gap-2 relative shadow-[4px_4px_0px_#7C3AED]">
-                <DoodleTape className="absolute -top-3 left-4" />
+      {/* Faculty Section */}
+      <div className="mb-16">
+        <h3 className="font-mono text-xs font-black uppercase text-[#A78BFA] tracking-widest text-center mb-6">
+          — FACULTY INCHARGES & MENTORS —
+        </h3>
 
-                <h3 className="text-base font-black text-[#F5F3FF] tracking-tight uppercase">
-                  {fac.name}
-                </h3>
-                <p className="text-[#A78BFA] font-mono text-[11px] font-extrabold uppercase tracking-wider">
-                  {fac.role}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-6">
+          {facultyMembers.map((member) => (
+            <div
+              key={member.name}
+              className="cartoon-box p-4 flex items-center gap-4 relative group shadow-[4px_4px_0px_#7C3AED]"
+            >
+              <DoodleTape className="absolute -top-3 left-4" />
+              <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-[#7C3AED] shrink-0">
+                <MemberAvatar src={member.image} name={member.name} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-black text-sm text-[#F5F3FF] truncate uppercase">
+                  {member.name}
+                </h4>
+                <p className="text-[10px] font-mono font-bold text-[#A78BFA]">
+                  {member.role}
                 </p>
-                {fac.linkedin && fac.linkedin !== "#" ? (
+                {member.email ? (
                   <a
-                    href={fac.linkedin}
+                    href={`mailto:${member.email}`}
+                    className="text-[10px] font-mono text-[#9C94B8] hover:text-white block truncate mt-0.5"
+                    title={member.email}
+                  >
+                    {member.email}
+                  </a>
+                ) : null}
+                {member.linkedin && member.linkedin !== "#" ? (
+                  <a
+                    href={member.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 text-[#0A66C2] bg-[#1A1729] p-2 rounded-xl border border-[#7C3AED]/40 hover:scale-110 transition-transform"
-                    aria-label={`${fac.name} LinkedIn Profile`}
+                    className="inline-flex items-center gap-1 text-[10px] font-mono text-[#C4B5FD] hover:text-white mt-1"
                   >
-                    <LinkedinIcon className="w-4 h-4" />
+                    <LinkedinIcon className="w-3 h-3 text-[#A78BFA]" />
+                    <span>LINKEDIN</span>
                   </a>
-                ) : (
-                  <span
-                    className="mt-2 text-gray-500 bg-[#1A1729]/50 p-1.5 rounded-lg border border-[#7C3AED]/20 cursor-not-allowed opacity-50 flex items-center gap-1 font-mono text-[9px]"
-                    title="Profile Coming Soon"
-                    aria-disabled="true"
-                  >
-                    <LinkedinIcon className="w-4 h-4" />
-                  </span>
-                )}
+                ) : null}
               </div>
             </div>
           ))}
         </div>
 
-        {/* View Other Faculty Button */}
+        {/* View Other Faculty Toggle */}
         <div className="flex flex-col items-center">
           <button
             onClick={() => setShowOtherFaculty(!showOtherFaculty)}
@@ -421,9 +394,9 @@ export function TeamSection() {
 
       <hr className="border-t-2 border-[#7C3AED]/20 mb-10" />
 
-      {/* Council Controls */}
+      {/* Council Mode Selector */}
       <div className="flex flex-col items-center mb-10">
-        <div className="flex items-center justify-center gap-3 mb-6 bg-[#12111A] p-2.5 rounded-2xl border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
+        <div className="flex flex-wrap justify-center gap-3 bg-[#12111A] p-2.5 rounded-2xl border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
           <button
             onClick={() => setViewMode("current")}
             className={`px-6 py-2.5 rounded-xl font-mono text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer ${
@@ -433,7 +406,7 @@ export function TeamSection() {
             }`}
           >
             <Users className="w-4 h-4" />
-            <span>CURRENT COUNCIL MEMBERS</span>
+            <span>GENERAL COUNCIL MEMBERS</span>
           </button>
 
           <button
@@ -446,80 +419,25 @@ export function TeamSection() {
           >
             <span>FORMER MEMBERS</span>
             <span className="bg-[#F59E0B] text-black text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
-              ARCHIVE
+              2023 ARCHIVE
             </span>
           </button>
         </div>
 
-        {/* Current / Former Mode Controls */}
-        {viewMode === "current" ? (
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-            <button
-              onClick={() => setActiveTab("mentors")}
-              className={`px-5 py-2.5 font-mono text-xs font-extrabold uppercase tracking-wider rounded-xl border-2 transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === "mentors"
-                  ? "bg-[#7C3AED] text-white border-[#A78BFA] shadow-[3px_3px_0px_#1A1729]"
-                  : "bg-[#12111A] text-[#F5F3FF] border-[#7C3AED]/50 hover:border-[#C4B5FD]"
-              }`}
-            >
-              <span>► B.E. MENTORS</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab("leads")}
-              className={`px-5 py-2.5 font-mono text-xs font-extrabold uppercase tracking-wider rounded-xl border-2 transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === "leads"
-                  ? "bg-[#7C3AED] text-white border-[#A78BFA] shadow-[3px_3px_0px_#1A1729]"
-                  : "bg-[#12111A] text-[#F5F3FF] border-[#7C3AED]/50 hover:border-[#C4B5FD]"
-              }`}
-            >
-              <span>► LEADS & DOMAIN HEADS</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab("secretaries")}
-              className={`px-5 py-2.5 font-mono text-xs font-extrabold uppercase tracking-wider rounded-xl border-2 transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === "secretaries"
-                  ? "bg-[#7C3AED] text-white border-[#A78BFA] shadow-[3px_3px_0px_#1A1729]"
-                  : "bg-[#12111A] text-[#F5F3FF] border-[#7C3AED]/50 hover:border-[#C4B5FD]"
-              }`}
-            >
-              <span>► JOINT SECRETARIES</span>
-            </button>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-3">
-            <div className="flex flex-wrap justify-center items-center gap-3 bg-[#1A1729] p-3 rounded-2xl border-2 border-[#7C3AED] shadow-inner">
-              <span className="font-mono text-xs font-black uppercase text-[#A78BFA] flex items-center gap-1.5 pr-2 border-r border-[#7C3AED]/30">
-                <Calendar className="w-3.5 h-3.5" />
-                <span>FORMER BATCH YEAR:</span>
-              </span>
-
-              {(["2024", "2025", "2026"] as const).map((year) => {
-                const isSelected = selectedPastYear === year;
-                return (
-                  <button
-                    key={year}
-                    onClick={() => setSelectedPastYear(year)}
-                    className={`px-4 py-2 font-mono text-xs font-black rounded-xl border-2 transition-all cursor-pointer flex items-center gap-1.5 ${
-                      isSelected
-                        ? "bg-[#F59E0B] text-black border-amber-300 shadow-[2px_2px_0px_#000] scale-105"
-                        : "bg-[#12111A] text-[#C4B5FD] border-[#7C3AED]/40 hover:border-[#F59E0B] hover:text-white"
-                    }`}
-                  >
-                    <span>BATCH OF {year}</span>
-                  </button>
-                );
-              })}
-            </div>
+        {viewMode === "past" && (
+          <div className="mt-4 flex items-center gap-2 bg-[#1A1729] px-4 py-2 rounded-2xl border-2 border-[#F59E0B] shadow-inner">
+            <Calendar className="w-4 h-4 text-[#F59E0B]" />
+            <span className="font-mono text-xs font-black uppercase text-white tracking-wider">
+              FORMER BATCH YEAR: <span className="text-[#F59E0B]">BATCH OF 2023</span>
+            </span>
           </div>
         )}
       </div>
 
       {/* Member Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-[1350px] mx-auto">
-        {displayedMembers.map((member) => (
-          <div key={member.name} className="relative pt-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 max-w-[1100px] mx-auto">
+        {displayedMembers.map((member, idx) => (
+          <div key={`${member.name}-${idx}-${member.role}`} className="relative pt-3">
             {member.badge && (
               <div
                 className={`absolute top-0 left-1/2 -translate-x-1/2 text-white font-mono text-[9px] font-black px-3 py-0.5 rounded-full border border-white/30 z-20 uppercase tracking-widest shadow-md ${
@@ -530,66 +448,84 @@ export function TeamSection() {
               </div>
             )}
 
-            {/* Cartoon Member Card */}
-            <div className="cartoon-box p-4 flex flex-col justify-between shadow-[4px_4px_0px_#7C3AED] hover:scale-102 transition-all group relative">
-              <DoodleTape className="absolute -top-2 right-2" />
-
-              {/* macOS Window Dots */}
-              <div className="flex gap-1.5 mb-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-              </div>
-
-              {/* Rounded Image Frame */}
-              <div className="w-full aspect-square rounded-xl overflow-hidden mb-4 border-2 border-[#7C3AED]/50 bg-[#1A1729]">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-
-              {/* Info & Socials */}
-              <div className="flex flex-col text-left">
-                <h4 className="text-sm font-black text-[#F5F3FF] tracking-tight uppercase mb-0.5 font-sans">
-                  {member.name}
-                </h4>
-                <p className="text-[#A78BFA] font-mono text-[10px] font-black uppercase tracking-wider mb-3">
-                  {member.role}
-                </p>
-
-                <div className="flex items-center gap-2 pt-2 border-t-2 border-[#7C3AED]/30">
-                  <a
-                    href={member.linkedin || "https://www.linkedin.com/"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#0A66C2] bg-[#1A1729] p-1.5 rounded-lg border border-[#7C3AED]/40 hover:scale-110 transition-transform"
-                    aria-label="LinkedIn"
-                  >
-                    <LinkedinIcon className="w-3.5 h-3.5" />
-                  </a>
-
-                  <a
-                    href={member.github || "https://github.com/"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#F5F3FF] bg-[#1A1729] p-1.5 rounded-lg border border-[#7C3AED]/40 hover:scale-110 transition-transform"
-                    aria-label="GitHub"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                  </a>
-
-                  <a
-                    href={member.instagram || "https://www.instagram.com/"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#E1306C] bg-[#1A1729] p-1.5 rounded-lg border border-[#7C3AED]/40 hover:scale-110 transition-transform"
-                    aria-label="Instagram"
-                  >
-                    <InstagramIcon className="w-3.5 h-3.5" />
-                  </a>
+            <div className="cartoon-box p-5 flex flex-col items-center text-center group h-full justify-between shadow-[6px_6px_0px_#7C3AED]">
+              <div className="space-y-3 w-full flex flex-col items-center">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-[#7C3AED] group-hover:border-[#C4B5FD] transition-colors relative shadow-inner">
+                  <MemberAvatar
+                    src={member.image}
+                    name={member.name}
+                    imagePosition={member.imagePosition}
+                    imageScale={member.imageScale}
+                  />
                 </div>
+
+                <div className="w-full px-2">
+                  <h4 className="font-black text-base text-[#F5F3FF] uppercase tracking-tight leading-snug truncate">
+                    {member.name}
+                  </h4>
+                  <p className="text-xs font-mono font-extrabold text-[#A78BFA] mt-0.5">
+                    {member.role}
+                  </p>
+                  {member.email ? (
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-1 block truncate max-w-full transition-colors"
+                      title={member.email}
+                    >
+                      {member.email}
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* Social & Contact Links Bar */}
+              <div className="flex items-center justify-center gap-2 pt-4 w-full border-t border-[#7C3AED]/20 mt-4">
+                {member.email ? (
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    aria-label={`Email ${member.name}`}
+                    title={`Email: ${member.email}`}
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                ) : null}
+
+                {member.github ? (
+                  <a
+                    href={member.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    aria-label="GitHub Profile"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                  </a>
+                ) : null}
+
+                {member.instagram ? (
+                  <a
+                    href={member.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    aria-label="Instagram Profile"
+                  >
+                    <InstagramIcon className="w-4 h-4" />
+                  </a>
+                ) : null}
+
+                {member.linkedin ? (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-[#1A1729] rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                    aria-label="LinkedIn Profile"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -598,3 +534,5 @@ export function TeamSection() {
     </section>
   );
 }
+
+export default TeamSection;

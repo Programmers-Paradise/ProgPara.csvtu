@@ -8,198 +8,248 @@ interface DoodleProps {
   color?: string;
 }
 
-// 1. Cartoon AI Robot Mascot (GNOSVIA)
-export function AIRobotMascot({ className = "", size = 120 }: DoodleProps) {
+// 1. Cartoon AI Neural Robot Mascot (GNOSVIA)
+export function AIRobotMascot({ className = "", size = 160 }: DoodleProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="0 0 220 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`drop-shadow-[0_8px_20px_rgba(124,58,237,0.4)] ${className}`}
+      className={`drop-shadow-[0_12px_30px_rgba(6,182,212,0.4)] ${className}`}
     >
-      {/* Antenna */}
-      <line x1="100" y1="40" x2="100" y2="15" stroke="#7C3AED" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="100" cy="12" r="8" fill="#A78BFA" stroke="#F5F3FF" strokeWidth="3" className="animate-pulse" />
+      {/* Background Neural Ring */}
+      <circle cx="110" cy="110" r="95" stroke="#06B6D4" strokeWidth="2" strokeDasharray="6 6" className="animate-spin-slow opacity-40" />
+      <circle cx="110" cy="110" r="80" stroke="#8B5CF6" strokeWidth="1.5" strokeDasharray="12 4" className="opacity-30" />
+
+      {/* Pulsing Neural Nodes */}
+      <g className="animate-pulse">
+        <line x1="110" y1="20" x2="60" y2="55" stroke="#06B6D4" strokeWidth="2" opacity="0.6" />
+        <line x1="110" y1="20" x2="160" y2="55" stroke="#06B6D4" strokeWidth="2" opacity="0.6" />
+        <circle cx="110" cy="20" r="7" fill="#06B6D4" />
+        <circle cx="60" cy="55" r="5" fill="#A78BFA" />
+        <circle cx="160" cy="55" r="5" fill="#A78BFA" />
+      </g>
+
+      {/* Robot Head */}
+      <rect x="55" y="55" width="110" height="85" rx="24" fill="#12111A" stroke="#06B6D4" strokeWidth="5" />
       
-      {/* Head */}
-      <rect x="50" y="40" width="100" height="75" rx="20" fill="#12111A" stroke="#8B5CF6" strokeWidth="5" />
-      {/* Screen Frame */}
-      <rect x="62" y="52" width="76" height="50" rx="12" fill="#1A1729" stroke="#7C6FE0" strokeWidth="3" />
+      {/* Screen Display */}
+      <rect x="68" y="68" width="84" height="58" rx="14" fill="#09121D" stroke="#0891B2" strokeWidth="3" />
       
-      {/* Cartoon Eyes */}
-      <ellipse cx="82" cy="74" rx="10" ry="12" fill="#A78BFA" />
-      <circle cx="85" cy="70" r="4" fill="#F5F3FF" />
-      <ellipse cx="118" cy="74" rx="10" ry="12" fill="#A78BFA" />
-      <circle cx="121" cy="70" r="4" fill="#F5F3FF" />
+      {/* Glowing AI Eyes */}
+      <g>
+        <circle cx="90" cy="94" r="14" fill="#06B6D4" className="animate-pulse" />
+        <circle cx="90" cy="94" r="6" fill="#F5F3FF" />
+        <circle cx="130" cy="94" r="14" fill="#06B6D4" className="animate-pulse" />
+        <circle cx="130" cy="94" r="6" fill="#F5F3FF" />
+      </g>
       
-      {/* Cute Wavy Mouth */}
-      <path d="M90 90 Q100 98 110 90" stroke="#C4B5FD" strokeWidth="4" strokeLinecap="round" fill="none" />
+      {/* Expression Mouth / Neural Pulse Wave */}
+      <path d="M85 113 Q97 122 110 113 T135 113" stroke="#A78BFA" strokeWidth="4" strokeLinecap="round" fill="none" />
+      
+      {/* Subtle Hidden Watermark */}
+      <text x="138" y="122" fill="#06B6D4" opacity="0.25" fontSize="8" fontFamily="monospace" fontWeight="bold">AK</text>
       
       {/* Neck */}
-      <rect x="88" y="115" width="24" height="12" fill="#7C3AED" rx="4" />
+      <rect x="96" y="140" width="28" height="14" rx="5" fill="#0891B2" />
       
-      {/* Body */}
-      <rect x="42" y="127" width="116" height="60" rx="18" fill="#161424" stroke="#8B5CF6" strokeWidth="5" />
+      {/* Body Chassis */}
+      <rect x="45" y="154" width="130" height="60" rx="20" fill="#161424" stroke="#8B5CF6" strokeWidth="5" />
       
-      {/* Chestplate Buttons / Gauges */}
-      <circle cx="70" cy="155" r="8" fill="#A78BFA" stroke="#12111A" strokeWidth="2" />
-      <circle cx="100" cy="155" r="8" fill="#7C6FE0" stroke="#12111A" strokeWidth="2" />
-      <circle cx="130" cy="155" r="8" fill="#C4B5FD" stroke="#12111A" strokeWidth="2" />
+      {/* Core Reactor Indicator */}
+      <circle cx="110" cy="184" r="14" fill="#06B6D4" stroke="#F5F3FF" strokeWidth="3" className="animate-ping opacity-75" />
+      <circle cx="110" cy="184" r="12" fill="#0891B2" stroke="#F5F3FF" strokeWidth="2" />
       
-      {/* Heart / AI Core Indicator */}
-      <path d="M100 172 L95 167 A4 4 0 0 1 100 162 A4 4 0 0 1 105 167 Z" fill="#8B5CF6" />
+      {/* Floating Binary Sparks */}
+      <text x="30" y="80" fill="#06B6D4" fontSize="11" fontFamily="monospace" className="animate-bounce">01</text>
+      <text x="175" y="90" fill="#A78BFA" fontSize="11" fontFamily="monospace" className="animate-bounce">10</text>
     </svg>
   );
 }
 
 // 2. Cartoon Robotic Arm & Microchip (NEXTRONIX)
-export function RoboticArmIllustration({ className = "", size = 120 }: DoodleProps) {
+export function RoboticArmIllustration({ className = "", size = 160 }: DoodleProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="0 0 220 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`drop-shadow-[0_8px_20px_rgba(16,185,129,0.3)] ${className}`}
+      className={`drop-shadow-[0_12px_30px_rgba(16,185,129,0.4)] ${className}`}
     >
+      {/* Rotating Background Gear */}
+      <g className="origin-center animate-[spin_18s_linear_infinite] opacity-30">
+        <circle cx="110" cy="110" r="85" stroke="#10B981" strokeWidth="3" strokeDasharray="14 14" />
+      </g>
+
       {/* Base Mount */}
-      <rect x="40" y="160" width="120" height="24" rx="8" fill="#12111A" stroke="#10B981" strokeWidth="4" />
-      <circle cx="100" cy="160" r="14" fill="#1A1729" stroke="#059669" strokeWidth="4" />
+      <rect x="45" y="175" width="130" height="28" rx="10" fill="#12111A" stroke="#10B981" strokeWidth="5" />
+      <circle cx="110" cy="175" r="16" fill="#1A1729" stroke="#059669" strokeWidth="4" />
       
-      {/* Joint 1 Arm Segment */}
-      <path d="M100 160 L140 100" stroke="#10B981" strokeWidth="12" strokeLinecap="round" />
-      <circle cx="140" cy="100" r="12" fill="#10B981" stroke="#F5F3FF" strokeWidth="3" />
+      {/* Joint 1 Main Arm Stem */}
+      <path d="M110 175 L155 105" stroke="#10B981" strokeWidth="14" strokeLinecap="round" />
+      <circle cx="155" cy="105" r="14" fill="#34D399" stroke="#12111A" strokeWidth="4" />
       
-      {/* Joint 2 Arm Segment */}
-      <path d="M140 100 L90 50" stroke="#34D399" strokeWidth="10" strokeLinecap="round" />
-      <circle cx="90" cy="50" r="9" fill="#059669" />
+      {/* Joint 2 Forearm */}
+      <path d="M155 105 L95 48" stroke="#059669" strokeWidth="11" strokeLinecap="round" />
+      <circle cx="95" cy="48" r="11" fill="#10B981" stroke="#F5F3FF" strokeWidth="3" />
       
-      {/* Robotic Claw */}
-      <path d="M80 35 L90 50 L75 60" stroke="#F5F3FF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <path d="M100 35 L90 50 L105 60" stroke="#F5F3FF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      {/* Robotic Claw Grippers */}
+      <path d="M82 32 L95 48 L76 60" stroke="#F5F3FF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M108 32 L95 48 L114 60" stroke="#F5F3FF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       
-      {/* Microchip being held */}
-      <rect x="74" y="16" width="32" height="32" rx="6" fill="#161424" stroke="#10B981" strokeWidth="3" />
-      <rect x="82" y="24" width="16" height="16" rx="3" fill="#34D399" />
-      
-      {/* Sparkles */}
-      <path d="M60 25 L65 30 L60 35 L55 30 Z" fill="#F5F3FF" />
+      {/* Microchip being assembled */}
+      <rect x="76" y="12" width="38" height="38" rx="8" fill="#161424" stroke="#10B981" strokeWidth="4" />
+      <rect x="86" y="22" width="18" height="18" rx="4" fill="#34D399" />
+
+      {/* Pins on Microchip */}
+      <line x1="70" y1="22" x2="76" y2="22" stroke="#10B981" strokeWidth="3" />
+      <line x1="70" y1="30" x2="76" y2="30" stroke="#10B981" strokeWidth="3" />
+      <line x1="70" y1="38" x2="76" y2="38" stroke="#10B981" strokeWidth="3" />
+      <line x1="114" y1="22" x2="120" y2="22" stroke="#10B981" strokeWidth="3" />
+      <line x1="114" y1="30" x2="120" y2="30" stroke="#10B981" strokeWidth="3" />
+      <line x1="114" y1="38" x2="120" y2="38" stroke="#10B981" strokeWidth="3" />
+
+      {/* Sparkles / Telemetry Pulse */}
+      <circle cx="160" cy="40" r="4" fill="#F5F3FF" className="animate-ping" />
+      <path d="M40 120 L55 125 L45 135 Z" fill="#34D399" />
     </svg>
   );
 }
 
 // 3. Cartoon Cyber Shield & Lock (AEGIS)
-export function CyberShieldLock({ className = "", size = 120 }: DoodleProps) {
+export function CyberShieldLock({ className = "", size = 160 }: DoodleProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="0 0 220 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`drop-shadow-[0_8px_20px_rgba(139,92,246,0.4)] ${className}`}
+      className={`drop-shadow-[0_12px_30px_rgba(139,92,246,0.5)] ${className}`}
     >
-      {/* Main Shield Outline */}
+      {/* Outer Hex Shield Border */}
       <path
-        d="M100 20 L160 50 C160 120 125 165 100 180 C75 165 40 120 40 50 Z"
+        d="M110 15 L180 50 C180 135 140 185 110 205 C80 185 40 135 40 50 Z"
         fill="#12111A"
         stroke="#8B5CF6"
         strokeWidth="6"
         strokeLinejoin="round"
       />
-      {/* Inner Shield Aura */}
+      
+      {/* Pulsing Shield Inner Core */}
       <path
-        d="M100 34 L146 59 C146 112 118 149 100 162 C82 149 54 112 54 59 Z"
+        d="M110 32 L162 60 C162 126 132 166 110 182 C88 166 58 126 58 60 Z"
         fill="#1A1729"
         stroke="#7C6FE0"
-        strokeWidth="3"
+        strokeWidth="3.5"
       />
       
-      {/* Lock Shackle */}
-      <path d="M85 90 V75 A15 15 0 0 1 115 75 V90" stroke="#C4B5FD" strokeWidth="6" strokeLinecap="round" fill="none" />
+      {/* Encrypted Node Grid */}
+      <line x1="70" y1="80" x2="150" y2="80" stroke="#7C6FE0" strokeWidth="1.5" strokeDasharray="4 4" />
+      <line x1="80" y1="120" x2="140" y2="120" stroke="#7C6FE0" strokeWidth="1.5" strokeDasharray="4 4" />
+
+      {/* Heavy Security Lock Shackle */}
+      <path d="M92 98 V78 A18 18 0 0 1 128 78 V98" stroke="#C4B5FD" strokeWidth="7" strokeLinecap="round" fill="none" />
       
-      {/* Lock Body */}
-      <rect x="76" y="88" width="48" height="40" rx="10" fill="#7C3AED" stroke="#F5F3FF" strokeWidth="3" />
-      <circle cx="100" cy="104" r="5" fill="#F5F3FF" />
-      <path d="M100 109 V117" stroke="#F5F3FF" strokeWidth="3" strokeLinecap="round" />
+      {/* Lock Main Vault Body */}
+      <rect x="80" y="96" width="60" height="52" rx="12" fill="#7C3AED" stroke="#F5F3FF" strokeWidth="4" />
+      <circle cx="110" cy="118" r="6" fill="#F5F3FF" />
+      <path d="M110 124 V134" stroke="#F5F3FF" strokeWidth="4" strokeLinecap="round" />
+      <text x="122" y="142" fill="#F5F3FF" opacity="0.25" fontSize="6" fontFamily="monospace" fontWeight="bold">AK</text>
       
-      {/* Orbiting Binary Nodes */}
-      <circle cx="45" cy="45" r="5" fill="#A78BFA" />
-      <line x1="45" y1="45" x2="60" y2="60" stroke="#7C6FE0" strokeWidth="2" strokeDasharray="3 3" />
-      <circle cx="155" cy="45" r="5" fill="#A78BFA" />
-      <line x1="155" y1="45" x2="140" y2="60" stroke="#7C6FE0" strokeWidth="2" strokeDasharray="3 3" />
+      {/* Orbiting Security Nodes */}
+      <g className="animate-spin-slow">
+        <circle cx="35" cy="40" r="7" fill="#A78BFA" />
+        <circle cx="185" cy="40" r="7" fill="#A78BFA" />
+      </g>
     </svg>
   );
 }
 
-// 4. Cartoon Algo Graph & Code Knight (ACE)
-export function AlgoGraphChess({ className = "", size = 120 }: DoodleProps) {
+// 4. Cartoon Algo Graph & Chess Knight (ACE)
+export function AlgoGraphChess({ className = "", size = 160 }: DoodleProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="0 0 220 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`drop-shadow-[0_8px_20px_rgba(245,158,11,0.35)] ${className}`}
+      className={`drop-shadow-[0_12px_30px_rgba(245,158,11,0.4)] ${className}`}
     >
-      {/* Graph Connections */}
-      <line x1="50" y1="60" x2="100" y2="120" stroke="#F59E0B" strokeWidth="4" />
-      <line x1="150" y1="60" x2="100" y2="120" stroke="#F59E0B" strokeWidth="4" />
-      <line x1="100" y1="120" x2="100" y2="170" stroke="#D97706" strokeWidth="4" />
+      {/* Graph Tree Connections */}
+      <line x1="55" y1="65" x2="110" y2="130" stroke="#F59E0B" strokeWidth="5" />
+      <line x1="165" y1="65" x2="110" y2="130" stroke="#F59E0B" strokeWidth="5" />
+      <line x1="110" y1="130" x2="110" y2="185" stroke="#D97706" strokeWidth="5" strokeDasharray="6 4" />
       
-      {/* Graph Nodes */}
-      <circle cx="50" cy="60" r="16" fill="#12111A" stroke="#F59E0B" strokeWidth="4" />
-      <text x="50" y="65" textAnchor="middle" fill="#F5F3FF" fontSize="14" fontWeight="bold" fontFamily="monospace">&lt;&gt;</text>
+      {/* Top Left Node */}
+      <circle cx="55" cy="65" r="20" fill="#12111A" stroke="#F59E0B" strokeWidth="4" />
+      <text x="55" y="70" textAnchor="middle" fill="#F5F3FF" fontSize="13" fontWeight="bold" fontFamily="monospace">&lt;/&gt;</text>
 
-      <circle cx="150" cy="60" r="16" fill="#12111A" stroke="#F59E0B" strokeWidth="4" />
-      <text x="150" y="65" textAnchor="middle" fill="#F5F3FF" fontSize="14" fontWeight="bold" fontFamily="monospace">O(1)</text>
+      {/* Top Right Node */}
+      <circle cx="165" cy="65" r="20" fill="#12111A" stroke="#F59E0B" strokeWidth="4" />
+      <text x="165" y="70" textAnchor="middle" fill="#F5F3FF" fontSize="13" fontWeight="bold" fontFamily="monospace">O(1)</text>
 
-      <circle cx="100" cy="120" r="22" fill="#1A1729" stroke="#F59E0B" strokeWidth="5" />
+      {/* Central Command Node */}
+      <circle cx="110" cy="130" r="28" fill="#1A1729" stroke="#F59E0B" strokeWidth="6" />
+      
       {/* Chess Knight Motif inside central node */}
       <path
-        d="M93 130 C93 118 97 110 107 110 C104 114 105 118 107 122 C109 122 109 124 107 126 L97 126"
+        d="M102 142 C102 126 107 116 118 116 C114 121 115 126 118 131 C121 131 121 134 118 137 L106 137"
         stroke="#F5F3FF"
-        strokeWidth="3"
+        strokeWidth="3.5"
         strokeLinecap="round"
         fill="none"
       />
 
-      <circle cx="100" cy="170" r="14" fill="#D97706" stroke="#F5F3FF" strokeWidth="3" />
+      {/* Bottom Leaf Node */}
+      <circle cx="110" cy="185" r="16" fill="#D97706" stroke="#F5F3FF" strokeWidth="4" />
+      
+      {/* Animated Code Particles traveling down graph */}
+      <circle cx="82" cy="97" r="4" fill="#F5F3FF" className="animate-ping" />
+      <circle cx="138" cy="97" r="4" fill="#F5F3FF" className="animate-ping" />
     </svg>
   );
 }
 
 // 5. Cartoon Git Tree & Open Source Octocat Motif (MATRIX)
-export function GitTreeOpenSource({ className = "", size = 120 }: DoodleProps) {
+export function GitTreeOpenSource({ className = "", size = 160 }: DoodleProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 200 200"
+      viewBox="0 0 220 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`drop-shadow-[0_8px_20px_rgba(236,72,153,0.35)] ${className}`}
+      className={`drop-shadow-[0_12px_30px_rgba(236,72,153,0.4)] ${className}`}
     >
-      {/* Main Git Branch Line */}
-      <path d="M60 40 V160" stroke="#EC4899" strokeWidth="6" strokeLinecap="round" />
-      {/* Forked Branch Line */}
-      <path d="M60 90 C60 120 140 100 140 130 V160" stroke="#DB2777" strokeWidth="5" strokeLinecap="round" fill="none" />
+      {/* ACE Parent Tether Line */}
+      <path d="M110 10 V35" stroke="#F59E0B" strokeWidth="4" strokeDasharray="4 4" />
+      <text x="110" y="24" textAnchor="middle" fill="#F59E0B" fontSize="9" fontWeight="bold" fontFamily="monospace">FROM ACE</text>
+
+      {/* Main Git Trunk Line */}
+      <path d="M70 40 V180" stroke="#EC4899" strokeWidth="7" strokeLinecap="round" />
+      
+      {/* Forked Open Source Branch Line */}
+      <path d="M70 100 C70 135 155 115 155 148 V180" stroke="#DB2777" strokeWidth="6" strokeLinecap="round" fill="none" />
 
       {/* Main Branch Commits */}
-      <circle cx="60" cy="50" r="10" fill="#12111A" stroke="#EC4899" strokeWidth="4" />
-      <circle cx="60" cy="100" r="10" fill="#12111A" stroke="#EC4899" strokeWidth="4" />
-      <circle cx="60" cy="150" r="12" fill="#EC4899" stroke="#F5F3FF" strokeWidth="3" />
+      <circle cx="70" cy="50" r="12" fill="#12111A" stroke="#EC4899" strokeWidth="4" />
+      <circle cx="70" cy="100" r="12" fill="#12111A" stroke="#EC4899" strokeWidth="4" />
+      <circle cx="70" cy="165" r="15" fill="#EC4899" stroke="#F5F3FF" strokeWidth="4" />
 
       {/* Forked Branch Commit */}
-      <circle cx="140" cy="145" r="10" fill="#12111A" stroke="#F472B6" strokeWidth="4" />
+      <circle cx="155" cy="165" r="12" fill="#12111A" stroke="#F472B6" strokeWidth="4" />
 
-      {/* PR Arrow Badge */}
-      <rect x="90" y="40" width="70" height="34" rx="8" fill="#1A1729" stroke="#EC4899" strokeWidth="3" />
-      <text x="125" y="62" textAnchor="middle" fill="#F5F3FF" fontSize="12" fontWeight="bold" fontFamily="monospace">PR #42</text>
+      {/* Pull Request Badge */}
+      <g transform="translate(100, 48)">
+        <rect x="0" y="0" width="85" height="38" rx="10" fill="#1A1729" stroke="#EC4899" strokeWidth="3" />
+        <text x="42" y="23" textAnchor="middle" fill="#F5F3FF" fontSize="12" fontWeight="bold" fontFamily="monospace">PR #42 MERGED</text>
+      </g>
     </svg>
   );
 }
@@ -232,6 +282,7 @@ export function CartoonLaptopCode({ className = "", size = 140 }: DoodleProps) {
       <rect x="48" y="74" width="40" height="5" rx="2" fill="#8B5CF6" />
       <rect x="93" y="74" width="45" height="5" rx="2" fill="#A78BFA" />
       <rect x="48" y="86" width="35" height="5" rx="2" fill="#34D399" />
+      <text x="142" y="92" fill="#A78BFA" opacity="0.25" fontSize="7" fontFamily="monospace" fontWeight="bold">AK</text>
 
       {/* Laptop Base */}
       <path d="M15 125 L185 125 C185 133 175 142 165 142 H35 C25 142 15 133 15 125 Z" fill="#161424" stroke="#8B5CF6" strokeWidth="4" />
@@ -297,3 +348,4 @@ export function DoodleTape({ className = "" }: { className?: string }) {
     />
   );
 }
+

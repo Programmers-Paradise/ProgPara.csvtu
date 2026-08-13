@@ -111,10 +111,11 @@ export function ProjectsSection() {
           <span className="text-purple-gradient">PROJECTS</span>
         </h2>
 
-        <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-4 rounded-xl border border-[#7C3AED]/40">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-4 rounded-xl border border-[#7C3AED]/40 relative">
           PRODUCTION-GRADE SOFTWARE & SYSTEMS BUILT BY PROGPARA TECHNICAL SOCIETY COMMUNITY AT CSVTU UTD.
           <br />
           <span className="text-[#A78BFA] font-bold block mt-1">System version 2.0 // Illustrated Edition</span>
+          <span className="absolute bottom-2 right-3 font-mono text-[9px] font-bold text-[#7C3AED]/[0.22] tracking-widest select-none">BUILD // AK-2026</span>
         </p>
 
         <div className="absolute top-2 right-4 hidden md:block">

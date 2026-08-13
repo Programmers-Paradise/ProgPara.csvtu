@@ -69,9 +69,9 @@ export function HeroSection() {
             <DoodleTape className="absolute -top-4 -left-4 z-10" />
 
             <h1 className="text-4xl sm:text-6xl lg:text-8xl font-black text-[#F5F3FF] leading-[0.9] tracking-tight uppercase font-sans select-none">
-              WE BUILD <br />
+              Programmers&apos; <br />
               <span className="text-purple-gradient relative inline-block">
-                THE FUTURE.
+                Paradise.
                 <span className="absolute bottom-1 left-0 right-0 h-3 bg-[#7C3AED]/30 rounded-full -z-10" />
               </span>
             </h1>
