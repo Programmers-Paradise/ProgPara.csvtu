@@ -1715,8 +1715,7 @@ Submitted via ProgPara Technical Society Portal
                   {exploredClub.id === "matrix" ? (
                     <div className="bg-[#1A1729] border-2 border-dashed border-[#EC4899]/50 p-8 rounded-2xl text-center space-y-2">
                       <p className="font-mono text-sm font-bold text-[#EC4899]">
-                        /* MATRIX SQUAD & MEMBER ROSTER CURRENTLY UNDER UPDATE
-                        */
+                        {/* MATRIX SQUAD & MEMBER ROSTER CURRENTLY UNDER UPDATE */}
                       </p>
                       <p className="text-xs text-[#9C94B8] font-mono">
                         Open source contributor roster updates will be published
