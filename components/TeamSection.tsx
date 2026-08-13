@@ -5,6 +5,7 @@ import { ChevronDown, Calendar, Users, Mail } from "lucide-react";
 import { LinkedinIcon, InstagramIcon, GithubIcon } from "@/components/Icons";
 import { DoodleTape } from "@/components/DoodleIllustrations";
 import { allMembers } from "@/lib/members";
+import facultyData from "@/data/faculty.json";
 
 export interface TeamMember {
   name: string;
@@ -22,36 +23,16 @@ export interface TeamMember {
 }
 
 /* =========================================================================
-   1. FACULTY & ADVISOR INCHARGES (HARDCODED)
+   1. FACULTY & ADVISOR INCHARGES (LOADED FROM DATA/FACULTY.JSON)
    ========================================================================= */
-const facultyMembers: TeamMember[] = [
-  {
-    name: "MR. YUVRAJ GHOLAP",
-    role: "FACULTY INCHARGE",
-    email: "yuvraj.gholap@csvtu.ac.in",
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    linkedin: "#",
-    instagram: "",
-    github: "",
-  },
-  {
-    name: "DR. RUPALI BAGATE",
-    role: "FACULTY INCHARGE",
-    email: "rupali.bagate@csvtu.ac.in",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    linkedin: "#",
-    instagram: "",
-    github: "",
-  },
-];
+const facultyMembers: TeamMember[] = facultyData.facultyMembers.map((f) => ({
+  ...f,
+  linkedin: f.linkedin || "#",
+  instagram: f.instagram || "",
+  github: f.github || "",
+}));
 
-const additionalFaculty = [
-  { name: "DR. S.R. DHORE", role: "HOD (COMPUTER SCIENCE)" },
-  { name: "DR. B.P. PATIL", role: "PATRON & DIRECTOR" },
-  { name: "PROF. J.B. JAWALE", role: "TECHNICAL ADVISOR" },
-];
+const additionalFaculty = facultyData.additionalFaculty;
 
 /* =========================================================================
    2. GENERAL COUNCIL & SECRETARIAT (HARDCODED — EXCLUDES CLUB PRESIDENTS & VPs

@@ -260,7 +260,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
     lead: {
       name: "MANOJ KUMAR SINHA",
       role: "PRESIDENT - NEXTRONIX",
-      image: "/members/monkey.jpg",
+      image: "",
       linkedin: "",
       github: "",
       instagram: "",
@@ -278,7 +278,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
     coLead2: {
       name: "AMAN SONWANI",
       role: "VICE PRESIDENT (TECHNICAL) - NEXTRONIX",
-      image: "/members/monkey.jpg",
+      image: "",
       linkedin: "",
       github: "",
       instagram: "",
@@ -368,7 +368,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
     lead: {
       name: "SHUBHANKIT RANJAN",
       role: "PRESIDENT - AEGIS",
-      image: "/members/monkey.jpg",
+      image: "",
       linkedin: "",
       github: "",
       instagram: "",

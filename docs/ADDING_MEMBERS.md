@@ -1,20 +1,21 @@
-# How to Add / Edit / Remove Members using JSON (`data/members.json`)
+# How to Add / Edit / Remove Members & Faculty using JSON
 
-All member information for ProgPara Technical Society (PPTS) is stored in a clean, human-readable JSON file located at [`data/members.json`](file:///c:/folder/ppts-website/data/members.json).
+All member and faculty data for ProgPara Technical Society (PPTS) is stored in clean JSON files inside the `data/` directory.
 
-You do **NOT** need to edit any TypeScript (`.ts` / `.tsx`) files to manage members! Simply edit `data/members.json`, save the file, and the website frontend updates automatically.
-
----
-
-## Member File Location
-
-📁 **[`data/members.json`](file:///c:/folder/ppts-website/data/members.json)**
+You do **NOT** need to edit any TypeScript (`.ts` / `.tsx`) files to manage team members or faculty! Simply edit the JSON files, save them, and the website frontend will update automatically.
 
 ---
 
-## 1. Adding a New Member
+## Data File Locations
 
-Open [`data/members.json`](file:///c:/folder/ppts-website/data/members.json) and add a new JSON object to the array:
+1. 📁 **[`data/members.json`](file:///c:/folder/ppts-website/data/members.json)** — General Secretariat, Technical Council, Advisors, Past Council & Alumni
+2. 📁 **[`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json)** — Faculty Incharges, Mentors, and HOD / Director Advisors
+
+---
+
+## 1. Managing Council & Team Members (`data/members.json`)
+
+Open [`data/members.json`](file:///c:/folder/ppts-website/data/members.json) and edit or add objects in the array:
 
 ```json
 {
@@ -34,38 +35,54 @@ Open [`data/members.json`](file:///c:/folder/ppts-website/data/members.json) and
 
 ---
 
-## 2. Field Explanations
+## 2. Managing Faculty & Mentors (`data/faculty.json`)
 
-| Field | Example Value | Description |
-| :--- | :--- | :--- |
-| `name` | `"Doorvi Sahu"` | Full Name of the member |
-| `email` | `"gs_ppts@csvtu.ac.in"` | Contact Email |
-| `github` | `"https://github.com/..."` | GitHub profile URL (or username) |
-| `linkedin` | `"https://www.linkedin.com/in/..."` | LinkedIn profile URL |
-| `instagram` | `"https://www.instagram.com/..."` | Instagram profile URL (optional) |
-| `photoUrl` | `"/members/photo_name.jpg"` | Photo path in `public/members/` or Google Drive URL |
-| `currentPosition` | `"Event Secretary"`, `"Advisor"` | Current active role in PPTS |
-| `formerPosition` | `"Vice-President - Gnosvia"` | Past position held (if applicable) |
-| `batchYear` | `"2024"` | Graduation/Batch year (`"2023"`, `"2024"`, `"2025"`, `"2026"`, `"2027"`) |
-| `category` | `"secretaries"` | `"secretaries"`, `"leads"`, or `"mentors"` |
-| `badge` | `"EVENT SECRETARY"` | Badge label displayed on the member card |
-| `imagePosition` | `"center 20%"` | *(Optional)* Image crop focus e.g. `"center top"`, `"center 20%"` |
-| `imageScale` | `1.1` | *(Optional)* Zoom multiplier e.g. `1.1`, `1.2` |
+Open [`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json) to edit faculty incharges or additional faculty advisors:
+
+```json
+{
+  "facultyMembers": [
+    {
+      "name": "MR. YUVRAJ GHOLAP",
+      "role": "FACULTY INCHARGE",
+      "email": "yuvraj.gholap@csvtu.ac.in",
+      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      "linkedin": "#",
+      "instagram": "",
+      "github": ""
+    },
+    {
+      "name": "DR. RUPALI BAGATE",
+      "role": "FACULTY INCHARGE",
+      "email": "rupali.bagate@csvtu.ac.in",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      "linkedin": "#",
+      "instagram": "",
+      "github": ""
+    }
+  ],
+  "additionalFaculty": [
+    {
+      "name": "DR. S.R. DHORE",
+      "role": "HOD (COMPUTER SCIENCE)"
+    },
+    {
+      "name": "DR. B.P. PATIL",
+      "role": "PATRON & DIRECTOR"
+    },
+    {
+      "name": "PROF. J.B. JAWALE",
+      "role": "TECHNICAL ADVISOR"
+    }
+  ]
+}
+```
 
 ---
 
-## 3. How Automatic Tab Placement Works
+## 3. Quick Summary Checklist
 
-- **Current Council Tab (`#team`)**:
-  Members with an active `currentPosition` (like `"General Secretary"`, `"Technical SECRETARY"`, `"Advisor"`, `"Event Secretary"`) automatically appear in the **Current Council** tab.
-- **Past Council Tab (`#team`)**:
-  Members with a `formerPosition` (like `"Former Head of Technical Council"`, `"Former President"`) automatically appear in the **Past Council & Alumni** tab.
-- **Club Leaders (`#clubs`)**:
-  Members with positions containing `"president"` or `"vice president"` appear under their respective Club cards.
-
----
-
-## 4. Editing or Removing a Member
-
-- **To edit info**: Change any field value inside [`data/members.json`](file:///c:/folder/ppts-website/data/members.json) (e.g. update `linkedin` or `currentPosition`).
-- **To remove a member**: Delete their JSON object `{ ... }` from [`data/members.json`](file:///c:/folder/ppts-website/data/members.json).
+- **To edit a member or faculty**: Modify their details in `data/members.json` or `data/faculty.json`.
+- **To add a member or faculty**: Append a new JSON block to the array in `data/members.json` or `data/faculty.json`.
+- **To remove a member or faculty**: Delete their `{ ... }` object from `data/members.json` or `data/faculty.json`.
+- Save the file, and your website frontend will update live!

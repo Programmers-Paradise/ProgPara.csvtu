@@ -1,0 +1,25 @@
+{
+  "facultyMembers": [
+    {
+      "name": "Dr. Nachiket Tapas",
+      "role": "FACULTY INCHARGE",
+      "email": "nachiket.tapas@csvtu.ac.in",
+      "image": "",
+      "linkedin": "#",
+      "instagram": "",
+      "github": ""
+    },
+    {
+      "name": "DR. R.G. Brijesh",
+      "role": "FACULTY INCHARGE",
+      "email": "r.g.brijesh@csvtu.ac.in",
+      "image": "",
+      "linkedin": "#",
+      "instagram": "",
+      "github": ""
+    }
+  ],
+  "additionalFaculty": [
+    
+  ]
+}
