@@ -148,6 +148,20 @@ export function PPTSLogoAnimation({
       >
         PPTS
       </text>
+
+      {/* Subtle Hidden Watermark */}
+      <text
+        x="980"
+        y="312"
+        fill="#a78bfa"
+        opacity="0.18"
+        fontSize="12"
+        fontFamily="monospace"
+        fontWeight="bold"
+        textAnchor="end"
+      >
+        AK
+      </text>
     </motion.svg>
   );
 }

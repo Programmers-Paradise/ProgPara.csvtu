@@ -104,6 +104,7 @@ export function RoboticArmIllustration({ className = "", size = 160 }: DoodlePro
       {/* Microchip being assembled */}
       <rect x="76" y="12" width="38" height="38" rx="8" fill="#161424" stroke="#10B981" strokeWidth="4" />
       <rect x="86" y="22" width="18" height="18" rx="4" fill="#34D399" />
+      <text x="95" y="34" fill="#10B981" opacity="0.25" fontSize="6" fontFamily="monospace" fontWeight="bold" textAnchor="middle">AK</text>
 
       {/* Pins on Microchip */}
       <line x1="70" y1="22" x2="76" y2="22" stroke="#10B981" strokeWidth="3" />
@@ -196,6 +197,7 @@ export function AlgoGraphChess({ className = "", size = 160 }: DoodleProps) {
 
       {/* Central Command Node */}
       <circle cx="110" cy="130" r="28" fill="#1A1729" stroke="#F59E0B" strokeWidth="6" />
+      <text x="110" y="148" fill="#F59E0B" opacity="0.25" fontSize="6" fontFamily="monospace" fontWeight="bold" textAnchor="middle">AK</text>
       
       {/* Chess Knight Motif inside central node */}
       <path
@@ -229,7 +231,7 @@ export function GitTreeOpenSource({ className = "", size = 160 }: DoodleProps) {
     >
       {/* ACE Parent Tether Line */}
       <path d="M110 10 V35" stroke="#F59E0B" strokeWidth="4" strokeDasharray="4 4" />
-      <text x="110" y="24" textAnchor="middle" fill="#F59E0B" fontSize="9" fontWeight="bold" fontFamily="monospace">FROM ACE</text>
+      <text x="110" y="24" textAnchor="middle" fill="#F5F3FF" fontSize="9" fontWeight="bold" fontFamily="monospace">FROM ACE</text>
 
       {/* Main Git Trunk Line */}
       <path d="M70 40 V180" stroke="#EC4899" strokeWidth="7" strokeLinecap="round" />
@@ -249,6 +251,7 @@ export function GitTreeOpenSource({ className = "", size = 160 }: DoodleProps) {
       <g transform="translate(100, 48)">
         <rect x="0" y="0" width="85" height="38" rx="10" fill="#1A1729" stroke="#EC4899" strokeWidth="3" />
         <text x="42" y="23" textAnchor="middle" fill="#F5F3FF" fontSize="12" fontWeight="bold" fontFamily="monospace">PR #42 MERGED</text>
+        <text x="76" y="32" fill="#EC4899" opacity="0.25" fontSize="6" fontFamily="monospace" fontWeight="bold">AK</text>
       </g>
     </svg>
   );

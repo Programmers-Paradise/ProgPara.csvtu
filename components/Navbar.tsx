@@ -128,6 +128,14 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
           >
             {mobileOpen ? <X className="w-5 h-5 text-[#C4B5FD]" /> : <Menu className="w-5 h-5 text-[#C4B5FD]" />}
           </button>
+
+          {/* Subtle Hidden Watermark */}
+          <span
+            className="absolute top-1 right-4 font-mono font-black text-[#A78BFA]/[0.12] text-[8px] pointer-events-none select-none tracking-widest hidden sm:inline-block"
+            aria-hidden="true"
+          >
+            AK
+          </span>
         </nav>
 
         {/* Mobile Nav Dropdown */}

@@ -128,6 +128,14 @@ export function LoadingScreen({ visible }: { visible: boolean }) {
 
             <UniversityText />
           </div>
+
+          {/* Subtle Hidden Watermark */}
+          <span
+            className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.18] text-[10px] pointer-events-none select-none tracking-widest z-10"
+            aria-hidden="true"
+          >
+            AK
+          </span>
         </motion.div>
       )}
     </AnimatePresence>

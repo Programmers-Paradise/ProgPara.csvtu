@@ -419,6 +419,14 @@ export function YouTubeSection() {
           </div>
         </div>
       )}
+
+      {/* Subtle Hidden Watermark */}
+      <span
+        className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
+        aria-hidden="true"
+      >
+        AK
+      </span>
     </section>
   );
 }
