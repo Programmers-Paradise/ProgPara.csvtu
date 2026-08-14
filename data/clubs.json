@@ -4,6 +4,14 @@
     "sectionId": "club-gnosvia",
     "name": "GNOSVIA",
     "shortCode": "GNOSVIA // AI-ML",
+    "shortCategory": "AI / ML",
+    "shortTagline": "Build intelligent systems.",
+    "domainTags": [
+      "AI Research",
+      "Computer Vision",
+      "LLMs",
+      "MLOps"
+    ],
     "tagline": "Pioneering Machine Intelligence, Deep Learning & LLM Systems",
     "categoryLabel": "Artificial Intelligence & Machine Learning",
     "logo": "/club-logo/gnosvia.png",
@@ -87,7 +95,7 @@
       }
     ],
     "terminalSnippet": {
-      "header": "GNOSVIA NEURAL PIPELINE EXECUTION",
+      "header": "GNOSVIA MODEL EVALUATION",
       "lines": [
         "$ python -m gnosvia.neural_judge --eval-submission #8941",
         ">> LOADED MODEL: LLaMA-3.1-8B-Instruct (Quantized 4-bit)",
@@ -102,6 +110,14 @@
     "sectionId": "club-nextronix",
     "name": "NEXTRONIX",
     "shortCode": "NEXTRONIX // ROBOTICS-IOT",
+    "shortCategory": "ROBOTICS / IOT",
+    "shortTagline": "Innovate embedded systems & robotics.",
+    "domainTags": [
+      "Autonomous Robotics",
+      "Microcontroller Firmware",
+      "IoT Sensor Networks",
+      "PCB Schematics"
+    ],
     "tagline": "Innovating Embedded Systems, Autonomous Robotics & Smart IoT Networks",
     "categoryLabel": "Robotics & Internet of Things (IoT)",
     "logo": "/club-logo/nextronix.png",
@@ -194,12 +210,12 @@
       }
     ],
     "terminalSnippet": {
-      "header": "NEXTRONIX FIRMWARE TELEMETRY",
+      "header": "NEXTRONIX FIRMWARE CONSOLE",
       "lines": [
         "$ esptool.py --chip esp32 --port /dev/ttyUSB0 write_flash 0x10000 firmware.bin",
         ">> WRITING AT 0x00010000... (100%)",
         ">> HASH OF DATA VERIFIED. MICROCONTROLLER BOOTING...",
-        ">> WI-FI CONNECTED. MQTT TELEMETRY STREAMING AT 115200 BAUD.",
+        ">> WI-FI CONNECTED. MQTT DATA STREAMING AT 115200 BAUD.",
         "[STATUS] ALL ROBOTIC SENSORS OPERATING AT 99.9% HEALTH INDEX"
       ]
     }
@@ -209,6 +225,14 @@
     "sectionId": "club-aegis",
     "name": "AEGIS",
     "shortCode": "AEGIS // CHAIN-SEC",
+    "shortCategory": "BLOCKCHAIN / CYBERSEC",
+    "shortTagline": "Secure digital infrastructure.",
+    "domainTags": [
+      "Smart Contract Auditing",
+      "Penetration Testing",
+      "Cryptography",
+      "CTF Competitions"
+    ],
     "tagline": "Securing Digital Infrastructure, Smart Contracts & Ethical Hacking",
     "categoryLabel": "Blockchain & Cybersecurity",
     "logo": "/club-logo/aegis.png",
@@ -305,6 +329,14 @@
     "sectionId": "club-ace",
     "name": "ACE",
     "shortCode": "ACE // CODE-CP",
+    "shortCategory": "ALGORITHMS / CP",
+    "shortTagline": "Master algorithmic thinking.",
+    "domainTags": [
+      "Dynamic Programming",
+      "Graph Algorithms",
+      "ICPC Preparation",
+      "Code Contests"
+    ],
     "tagline": "Mastering Algorithmic Thinking, Data Structures & ICPC Contest Strategy",
     "categoryLabel": "Competitive Programming & Algorithms",
     "logo": "/club-logo/Ace.png",
@@ -400,6 +432,14 @@
     "sectionId": "club-matrix",
     "name": "MATRIX",
     "shortCode": "MATRIX // OPEN-SOURCE",
+    "shortCategory": "OPEN SOURCE",
+    "shortTagline": "Drive open-source collaboration.",
+    "domainTags": [
+      "Git & GitHub Workflows",
+      "GSoC Mentorship",
+      "Community Packages",
+      "CI/CD Automation"
+    ],
     "tagline": "Driving Open Source Contributions, Developer Tooling & Git Workflows",
     "categoryLabel": "Open Source & Collaborative Software",
     "logo": "/club-logo/Matrix.png",
@@ -432,49 +472,11 @@
       "rankOrMetric": "500+ Open Source PRs"
     },
     "lead": {
-      "name": "JAI KESHAV SHARMA",
-      "role": "PRESIDENT, MATRIX",
-      "image": "https://lh3.googleusercontent.com/d/1k3dAWkbW9YBPKkke9Ts8GUSDa-E6R4w9",
-      "linkedin": "https://www.linkedin.com/in/jai-keshav-sharma",
-      "github": "https://github.com/Jai-Keshav-Sharma"
+      "name": "",
+      "role": "",
+      "image": ""
     },
-    "coLead": {
-      "name": "ROHIT RANA",
-      "role": "EX-DESIGN HEAD",
-      "image": "https://lh3.googleusercontent.com/d/1OzJk8psV8qMzo8vPm304c3GmeESdp8PC",
-      "linkedin": "https://www.linkedin.com/in/rohitrana22"
-    },
-    "members": [
-      {
-        "name": "Simran Singh",
-        "role": "Open Source & Web Head",
-        "year": "4th Year / BE",
-        "batchYear": "2027",
-        "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-        "badge": "OPEN SOURCE HEAD"
-      },
-      {
-        "name": "Ritika Gautam",
-        "role": "Community Mentor",
-        "year": "4th Year / BE",
-        "batchYear": "2027",
-        "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80"
-      },
-      {
-        "name": "Riya Soni",
-        "role": "Repository Maintainer",
-        "year": "3rd Year / TE",
-        "batchYear": "2027",
-        "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
-      },
-      {
-        "name": "Varun Kaushik",
-        "role": "CLI Tool Developer",
-        "year": "2nd Year / SE",
-        "batchYear": "2027",
-        "image": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80"
-      }
-    ],
+    "members": [],
     "upcomingEvents": [
       {
         "title": "Git & GitHub Open Source Bootcamp",

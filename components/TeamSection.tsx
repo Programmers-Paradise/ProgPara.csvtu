@@ -326,7 +326,7 @@ export function TeamSection() {
       <div className="text-center mb-6 sm:mb-12">
         <div className="sticker-tag mb-3 sm:mb-4 inline-flex">
           <Users className="w-3.5 h-3.5 text-[#C4B5FD]" />
-          <span>ILLUSTRATED TEAM WALL // PPTS COUNCIL</span>
+          <span>OUR TEAM & COUNCIL LEADERSHIP</span>
         </div>
         <h2 className="text-2.5xl sm:text-6xl font-black uppercase tracking-tight text-[#F5F3FF]">
           FACULTY & <span className="text-purple-gradient">GENERAL SECRETARIAT</span>

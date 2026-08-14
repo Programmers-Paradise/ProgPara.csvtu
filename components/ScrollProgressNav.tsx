@@ -9,6 +9,7 @@ export const NAV_SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "events", label: "Events" },
+  { id: "videos", label: "Videos" },
   { id: "gallery", label: "Gallery" },
   { id: "contact", label: "Contact" },
 ];

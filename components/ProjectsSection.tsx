@@ -20,8 +20,8 @@ interface ProjectItem {
 const projects: ProjectItem[] = [
   {
     id: "ppts-code-hub",
-    tag: "// PROJECT_01",
-    status: "STATUS: ACTIVE_DEPL",
+    tag: "// PROJECT 01",
+    status: "ACTIVE DEVELOPMENT",
     title: "PPTS Resource Vault & Code Hub",
     description:
       "The official academic and code repository portal of ProgPara Technical Society at CSVTU UTD. Built to streamline course materials, lab assignments, and project starter templates for over 2,000+ engineering students.",
@@ -36,8 +36,8 @@ const projects: ProjectItem[] = [
   },
   {
     id: "csvtu-placement",
-    tag: "// PROJECT_02",
-    status: "STATUS: IN_PRODUCTION",
+    tag: "// PROJECT 02",
+    status: "DEPLOYED ON CAMPUS",
     title: "CSVTU Placement & Internship Hub",
     description:
       "Comprehensive placement portal automating student resume screening, company interview drives, slot allocation, and real-time offer tracking for CSVTU graduating batches.",
@@ -52,8 +52,8 @@ const projects: ProjectItem[] = [
   },
   {
     id: "outpass-qr",
-    tag: "// PROJECT_03",
-    status: "STATUS: DEPLOYED",
+    tag: "// PROJECT 03",
+    status: "LIVE PRODUCTION",
     title: "Digital Outpass & Gate Pass System",
     description:
       "Instant QR-coded leave approval and gatepass verification for hostel residents. Eliminates paper registers while enabling real-time security log tracking and warden approval queues.",
@@ -68,8 +68,8 @@ const projects: ProjectItem[] = [
   },
   {
     id: "hack-csvtu",
-    tag: "// PROJECT_04",
-    status: "STATUS: ACTIVE_DEPL",
+    tag: "// PROJECT 04",
+    status: "ACTIVE PLATFORM",
     title: "HackCSVTU Event Engine",
     description:
       "Centralized event ticketing, registration, and submission platform powering annual hackathons, coding contests, and technical symposiums across CSVTU university departments.",
@@ -103,19 +103,18 @@ export function ProjectsSection() {
       <header className="mb-6 sm:mb-16 relative">
         <div className="sticker-tag mb-3 sm:mb-4">
           <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
-          <span>PRODUCTION SYSTEMS // PPTS ENGINE</span>
+          <span>OUR PROJECTS & PLATFORMS</span>
         </div>
 
         <h2 className="text-2.5xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[0.88] text-[#F5F3FF] mb-4 sm:mb-6 font-sans">
-          TECHNICAL MANIFESTO <br />
-          <span className="text-purple-gradient">PROJECTS</span>
+          BUILDING FOR <br />
+          <span className="text-purple-gradient">CAMPUS</span>
         </h2>
 
         <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-3.5 sm:p-4 rounded-xl border border-[#7C3AED]/40 relative">
           PRODUCTION-GRADE SOFTWARE & SYSTEMS BUILT BY PROGPARA TECHNICAL SOCIETY COMMUNITY AT CSVTU UTD.
           <br />
-          <span className="text-[#A78BFA] font-bold block mt-1">System version 2.0 // Illustrated Edition</span>
-          <span className="absolute bottom-2 right-3 font-mono text-[9px] font-bold text-[#7C3AED]/[0.22] tracking-widest select-none">BUILD // AK-2026</span>
+          <span className="text-[#A78BFA] font-bold block mt-1">Maintained by PPTS Development Team</span>
         </p>
 
         <div className="absolute top-2 right-4 hidden md:block">
@@ -229,7 +228,7 @@ export function ProjectsSection() {
 
             <div className="flex items-center gap-2">
               <span className="sticker-tag text-[10px]">
-                <ShieldCheck className="w-3.5 h-3.5" /> SECURE NODE
+                <ShieldCheck className="w-3.5 h-3.5" /> VERIFIED SITE
               </span>
             </div>
           </div>
@@ -239,7 +238,7 @@ export function ProjectsSection() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="font-mono text-xs text-[#A78BFA] font-bold uppercase mb-1 flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-[#C4B5FD]" /> PPTS LIVE TELEMETRY
+                  <Zap className="w-4 h-4 text-[#C4B5FD]" /> PERFORMANCE & METRICS
                 </p>
                 <h4 className="text-xl sm:text-2xl font-black uppercase text-[#F5F3FF] tracking-tight">
                   {currentProject.title}
@@ -280,7 +279,7 @@ export function ProjectsSection() {
             {/* Simulated UI chart bars */}
             <div className="space-y-2">
               <div className="flex justify-between font-mono text-[10px] text-[#9C94B8] font-bold">
-                <span>SYSTEM DISPATCH LATENCY</span>
+                <span>SYSTEM RESPONSE TIME</span>
                 <span className="text-[#A78BFA]">99.8% OPTIMAL</span>
               </div>
               <div className="w-full h-3 bg-[#1A1729] rounded-full overflow-hidden border-2 border-[#7C3AED]/50 p-0.5">

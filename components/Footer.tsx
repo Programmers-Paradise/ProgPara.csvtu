@@ -15,7 +15,7 @@ import {
   Radio,
   ExternalLink,
 } from "lucide-react";
-import { InstagramIcon, LinkedinIcon, GithubIcon } from "@/components/Icons";
+import { InstagramIcon, LinkedinIcon, GithubIcon, YoutubeIcon } from "@/components/Icons";
 import Image from "next/image";
 import {
   DoodleTape,
@@ -49,6 +49,7 @@ export function Footer() {
     { label: "Projects", href: "#projects" },
     { label: "About Us", href: "#about" },
     { label: "Events", href: "#events" },
+    { label: "Videos", href: "#videos" },
     { label: "Gallery", href: "#gallery" },
     { label: "Contact Us", href: "#contact" },
   ];
@@ -70,7 +71,7 @@ export function Footer() {
           <div className="flex items-center gap-2 sm:gap-3 font-bold">
             <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-ping" />
             <span className="text-white uppercase tracking-wider text-[10px] sm:text-xs">
-              PPTS SYSTEM STATUS: ONLINE & ACTIVE
+              SOCIETY HUB: ACTIVE & ENGAGED
             </span>
           </div>
 
@@ -79,7 +80,7 @@ export function Footer() {
             <span>✦</span>
             <span>⚡ 1500+ COMMUNITY MEMBERS</span>
             <span>✦</span>
-            <span>🚀 24H CONTINUOUS INTEGRATION</span>
+            <span>🚀 ACTIVE STUDENT PROJECTS</span>
           </div>
 
           <button
@@ -216,6 +217,15 @@ export function Footer() {
 
             {/* Social Buttons */}
             <div className="flex items-center gap-2 pt-2">
+              <a
+                href="https://www.youtube.com/channel/UCXMxHf-C-SUBRj3pLYnMLlg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 bg-[#12111A] border-2 border-red-500/60 rounded-xl text-red-400 hover:bg-red-600 hover:text-white transition-all shadow-[3px_3px_0px_#EF4444]"
+                aria-label="YouTube Channel"
+              >
+                <YoutubeIcon className="w-4 h-4" />
+              </a>
               <a
                 href="https://www.instagram.com/programmers.paradise.csvtu/"
                 target="_blank"

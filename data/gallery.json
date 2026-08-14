@@ -1,0 +1,101 @@
+[
+  {
+    "id": "photo-1",
+    "image": "/gallery/img0.jpeg",
+    "category": "HACKATHON",
+    "title": "TechFest 2025 March",
+    "cardSize": "hero",
+    "rotation": "rotate-2",
+    "dummy": "ACE",
+    "dummyPos": "top-left"
+  },
+  {
+    "id": "photo-2",
+    "image": "/gallery/img1.jpg",
+    "category": "Robo-Hurdele",
+    "title": "Robo-Hurdele Competition",
+    "cardSize": "small",
+    "dummy": "Nextronix",
+    "dummyPos": "top-right"
+  },
+  {
+    "id": "photo-3",
+    "image": "/gallery/img10.jpeg",
+    "category": "Tech36",
+    "title": "Post Techfest meet",
+    "cardSize": "hero",
+    "dummy": "Matrix",
+    "dummyPos": "btm-right"
+  },
+  {
+    "id": "photo-4",
+    "image": "/gallery/img2.JPG",
+    "category": "WORKSHOP",
+    "title": "Tech Workshop (The OG)",
+    "cardSize": "medium",
+    "rotation": "rotate-3",
+    "dummy": "gnosvia",
+    "dummyPos": "btm-right"
+  },
+  {
+    "id": "photo-5",
+    "image": "/gallery/img3.JPG",
+    "category": "TECH36",
+    "title": "The Glimpse",
+    "cardSize": "tall",
+    "rotation": "-rotate-1",
+    "dummy": "Matrix",
+    "dummyPos": "btm-right"
+  },
+  {
+    "id": "photo-6",
+    "image": "/gallery/img4.JPG",
+    "category": "TECH36",
+    "title": "Hackathon",
+    "cardSize": "wide",
+    "rotation": "rotate-2",
+    "dummy": "ACE",
+    "dummyPos": "top-left"
+  },
+  {
+    "id": "photo-7",
+    "image": "/gallery/img5.png",
+    "category": "MST",
+    "title": "Member Selection Test",
+    "cardSize": "square",
+    "rotation": "-rotate-2",
+    "dummy": "gnosvia",
+    "dummyPos": "btm-right"
+  },
+  
+  {
+    "id": "photo-9",
+    "image": "/gallery/img7.jpg",
+    "category": "Nextronix",
+    "title": "NX Orientation",
+    "cardSize": "tall",
+    "rotation": "-rotate-1",
+    "dummy": "Nextronix",
+    "dummyPos": "top-right"
+  },
+  {
+    "id": "photo-10",
+    "image": "/gallery/img8.jpg",
+    "category": "Nextronix",
+    "title": "IoT Workshop",
+    "cardSize": "hero",
+    "rotation": "rotate-1",
+    "dummy": "Nextronix",
+    "dummyPos": "top-right"
+  },
+  {
+    "id": "photo-11",
+    "image": "/gallery/img9.jpg",
+    "category": "Podcast",
+    "title": "Innovation Showcase",
+    "cardSize": "square",
+    "rotation": "-rotate-2",
+    "dummy": "Matrix",
+    "dummyPos": "btm-right"
+  }
+]

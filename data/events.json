@@ -1,0 +1,44 @@
+{
+  "liveCountdown": {
+    "enabled": true,
+    "title": "HACK-CSVTU 2026 REGISTRATION",
+    "targetDate": "2026-10-15T00:00:00Z",
+    "buttonText": "REGISTER FOR HACKATHON",
+    "googleFormUrl": "https://forms.google.com/",
+    "registrationUrl": "https://forms.google.com/",
+    "buttonHref": "#contact"
+  },
+  
+  "timelineEvents": [
+    {
+      "id": "event-01",
+      "refLog": "EVENT #01",
+      "tag": "Upcoming Poster",
+      "title": "HACK-CSVTU 2026",
+      "date": "Dates: Oct 2026",
+      "description": "State-level hackathon & system design challenge. Bring your software builds, pitch ideas, get mentor reviews, and build real solutions for CSVTU UTD.",
+      "buttonText": "Join Hackathon",
+      "buttonHref": "#contact"
+    },
+    {
+      "id": "event-02",
+      "refLog": "EVENT #02",
+      "tag": "Upcoming Poster",
+      "title": "SYSTEM ARCHITECTURE SHOWDOWN",
+      "date": "Dates: March 2027",
+      "description": "A deep-dive into scalable system architecture concepts. Teams will be given real-world backend distributed system design challenges.",
+      "buttonText": "Join Competition",
+      "buttonHref": "#contact"
+    },
+    {
+      "id": "event-03",
+      "refLog": "EVENT #03",
+      "tag": "Upcoming Poster",
+      "title": "SYSTEM ARCHITECTURE SHOWDOWN",
+      "date": "Dates: March 2027",
+      "description": "A deep-dive into scalable system architecture concepts. Teams will be given real-world backend distributed system design challenges.",
+      "buttonText": "Join Competition",
+      "buttonHref": "#contact"
+    }
+  ]
+}

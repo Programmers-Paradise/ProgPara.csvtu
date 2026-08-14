@@ -55,7 +55,7 @@ export function HeroSection() {
             <div className="sticker-tag">
               <span className="w-2.5 h-2.5 rounded-full bg-[#A78BFA] animate-ping" />
               <Image src="/ppts.png" alt="PPTS" width={18} height={18} className="object-contain" />
-              <span>PPTS_WORLD // ONLINE</span>
+              <span>OFFICIAL STUDENT CHAPTER</span>
             </div>
 
             <div className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-bold text-[#C4B5FD] bg-[#1A1729] px-3 py-1 rounded-full border border-[#7C3AED]/40">
@@ -104,7 +104,7 @@ export function HeroSection() {
           {/* Decorative Arrow Doodle guiding user */}
           <div className="hidden sm:flex items-center gap-2 mt-8 text-[#A78BFA] font-mono text-xs font-bold uppercase tracking-wider opacity-80">
             <DoodleArrow size={45} color="#A78BFA" className="transform -rotate-12" />
-            <span>SCROLL TO ENTER THE UNIVERSE</span>
+            <span>SCROLL TO EXPLORE</span>
           </div>
         </div>
 

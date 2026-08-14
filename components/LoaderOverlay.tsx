@@ -99,10 +99,10 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
           <div className="sticker-tag">
             <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
             <span>
-              {assemblyStage === 0 && "CALIBRATING MASCOT..."}
-              {assemblyStage === 1 && "ASSEMBLING PPTS NODE..."}
-              {assemblyStage === 2 && "CONNECTING CIRCUITS..."}
-              {assemblyStage === 3 && "WORLD READY!"}
+              {assemblyStage === 0 && "LOADING ASSETS..."}
+              {assemblyStage === 1 && "INITIALIZING SOCIETY HUB..."}
+              {assemblyStage === 2 && "PREPARING EXPERIENCE..."}
+              {assemblyStage === 3 && "WELCOME TO PPTS!"}
             </span>
           </div>
 

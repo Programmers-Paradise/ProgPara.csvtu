@@ -106,7 +106,7 @@ export function ContactSection() {
         <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
           <Terminal className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A78BFA] animate-pulse" />
           <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
-            DIRECT TRANSMISSION // CONTACT PPTS
+            GET IN TOUCH // CONTACT PPTS
           </span>
         </div>
 
@@ -151,7 +151,7 @@ export function ContactSection() {
                   </div>
                   <div>
                     <span className="font-mono text-[10px] text-[#A78BFA] tracking-widest uppercase font-black block">
-                      PPTS DIRECT DISPATCH
+                      PPTS CONTACT DESK
                     </span>
                     <h3 className="text-lg sm:text-xl font-black text-[#F5F3FF]">
                       Reach Us Directly
@@ -161,7 +161,7 @@ export function ContactSection() {
 
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                   <Radio className="w-3 h-3 animate-pulse text-emerald-400" />
-                  <span>ONLINE // 24H</span>
+                  <span>EMAIL SUPPORT</span>
                 </div>
               </div>
 
@@ -210,7 +210,7 @@ export function ContactSection() {
               <div className="space-y-3 pt-2">
                 <h4 className="text-xs font-mono font-black text-[#A78BFA] uppercase tracking-wider flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-[#7C3AED]" />
-                  <span>QUICK DISPATCH LAUNCHERS</span>
+                  <span>QUICK CONTACT OPTIONS</span>
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
@@ -310,7 +310,7 @@ export function ContactSection() {
                       : "text-[#9C94B8] hover:text-white"
                   }`}
                 >
-                  PACKET PREVIEW
+                  MESSAGE PREVIEW
                 </button>
               </div>
             </div>
@@ -430,9 +430,9 @@ export function ContactSection() {
               /* TAB 2: LIVE TRANSMISSION PACKET PREVIEW */
               <div className="bg-[#0A0A0F] border-2 border-[#7C3AED]/60 rounded-2xl p-5 font-mono text-xs space-y-4 shadow-inner">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[#A78BFA]">
-                  <span>DISPATCH_PAYLOAD.JSON</span>
+                  <span>MESSAGE_DETAILS.JSON</span>
                   <span className="text-emerald-400">
-                    ● READY FOR TRANSMISSION
+                    ● READY TO SEND
                   </span>
                 </div>
 
@@ -461,7 +461,7 @@ export function ContactSection() {
                 className="w-full sm:w-auto flex-1 btn-glow font-mono text-xs font-black uppercase tracking-wider py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-white cursor-pointer shadow-lg"
               >
                 <Send className="w-4 h-4" />
-                <span>DISPATCH MAIL TO {TARGET_EMAIL}</span>
+                <span>SEND MAIL TO OUR TEAM</span>
               </button>
 
               <button

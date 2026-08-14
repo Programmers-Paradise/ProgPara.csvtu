@@ -9,6 +9,8 @@ import {
   MoveHorizontal,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   LayoutGrid,
   Film,
   Camera,
@@ -16,6 +18,7 @@ import {
   ArrowRight,
   Pause,
   Play,
+  ExternalLink,
 } from "lucide-react";
 import {
   AIRobotMascot,
@@ -29,309 +32,41 @@ import "./GallerySection.css";
 
 export interface GalleryPhoto {
   id: string;
-  studyNumber: string;
-  title: string;
-  subtitle: string;
-  category:
-    | "HACKATHON"
-    | "BLUEPRINT"
-    | "WORKSHOP"
-    | "EXPO"
-    | "SPRINT"
-    | "SUMMIT"
-    | "AI"
-    | "CYBER";
-  date: string;
-  location: string;
-  metric: string;
   image: string;
-  desc: string;
-  specs: string;
-  aspectRatio: string;
+  category?: string;
+  title?: string;
+  subtitle?: string;
+  aspectRatio?: string;
   rotation?: string;
   cardSize?: "hero" | "medium" | "wide" | "square" | "tall";
+  dummy?: string;
+  dummyPos?: "top-left" | "top-right" | "btm-left" | "btm-right";
 }
 
-const galleryPhotos: GalleryPhoto[] = [
-  {
-    id: "photo-01",
-    studyNumber: "STUDY // 01",
-    title: "HACKCSVTU 2025 GRAND FINALE",
-    subtitle: "48-Hour Continuous Hackathon",
-    category: "HACKATHON",
-    date: "NOV 14-16, 2025",
-    location: "CSVTU UTD Main Auditorium",
-    metric: "350+ Hackers // 45 Shipped Projects",
-    image:
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85",
-    desc: "48-hour continuous hackathon bringing together top student developers from CSVTU UTD to build AI, IoT, and Cloud solutions for real campus challenges.",
-    specs: "Next.js 16 // PyTorch // Docker K8s",
-    aspectRatio: "aspect-[4/5]",
-    rotation: "-rotate-2",
-    cardSize: "hero",
-  },
-  {
-    id: "photo-02",
-    studyNumber: "STUDY // 02",
-    title: "DISTRIBUTED SYSTEMS INFRASTRUCTURE",
-    subtitle: "High-Availability Server Architecture",
-    category: "BLUEPRINT",
-    date: "DEC 04, 2025",
-    location: "Server Control Lab - CSVTU UTD",
-    metric: "99.99% Uptime // 4.8K req/sec",
-    image:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85",
-    desc: "System blueprint detailing PPTS server infrastructure, Nginx load balancing, PostgreSQL indexing, and zero-downtime CI/CD container pipelines.",
-    specs: "Kubernetes // Nginx // Redis // Postgres",
-    aspectRatio: "aspect-[16/10]",
-    rotation: "rotate-2",
-    cardSize: "medium",
-  },
-  {
-    id: "photo-03",
-    studyNumber: "STUDY // 03",
-    title: "CLOUD NATIVE & DEVOPS BOOTCAMP",
-    subtitle: "Container Orchestration & CI/CD",
-    category: "WORKSHOP",
-    date: "JAN 22, 2026",
-    location: "Advanced Software Engineering Lab",
-    metric: "150+ Student Engineers",
-    image:
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85",
-    desc: "Hands-on engineering workshop covering Docker containerization, Kubernetes pod management, and automated GitHub Actions deployments.",
-    specs: "Docker // K8s // Linux // GitHub Actions",
-    aspectRatio: "aspect-[3/4]",
-    rotation: "-rotate-1",
-    cardSize: "tall",
-  },
-  {
-    id: "photo-04",
-    studyNumber: "STUDY // 04",
-    title: "HARDWARE & EDGE AI EXPO",
-    subtitle: "IoT Sensors & Facial Recognition",
-    category: "EXPO",
-    date: "FEB 10, 2026",
-    location: "Central Exhibition Hall - CSVTU",
-    metric: "500+ Visitors // 30 Demos",
-    image:
-      "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85",
-    desc: "Exhibition showcase presenting student IoT hardware microcontrollers, edge computer vision invigilation nodes, and AI code judge demos.",
-    specs: "Arduino // Raspberry Pi // OpenCV // FastAPI",
-    aspectRatio: "aspect-[1/1]",
-    rotation: "rotate-3",
-    cardSize: "square",
-  },
-  {
-    id: "photo-05",
-    studyNumber: "STUDY // 05",
-    title: "OPEN SOURCE CODE SPRINT",
-    subtitle: "24-Hour Code Quality & Refactoring",
-    category: "SPRINT",
-    date: "MAR 02, 2026",
-    location: "PPTS Open Source Lounge",
-    metric: "200+ Contributors // 140 PRs",
-    image:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85",
-    desc: "24-hour sprint focused on peer code reviews, refactoring legacy campus tools, resolving GitHub issues, and writing API documentation.",
-    specs: "TypeScript // React 19 // Next.js // Git",
-    aspectRatio: "aspect-[16/9]",
-    rotation: "-rotate-2",
-    cardSize: "wide",
-  },
-  {
-    id: "photo-06",
-    studyNumber: "STUDY // 06",
-    title: "SOCIETY CORE DEVELOPER SUMMIT",
-    subtitle: "Leadership Alignment & Strategy",
-    category: "SUMMIT",
-    date: "APR 18, 2026",
-    location: "PPTS Boardroom & Design Studio",
-    metric: "80+ Society Leads & Mentors",
-    image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85",
-    desc: "Annual strategic alignment meeting of domain leads, BE mentors, faculty in-charges, and student secretaries setting engineering goals.",
-    specs: "Figma // GitHub Projects // Notion",
-    aspectRatio: "aspect-[4/5]",
-    rotation: "rotate-1",
-    cardSize: "tall",
-  },
-  {
-    id: "photo-07",
-    studyNumber: "STUDY // 07",
-    title: "NEURAL NETWORK MODEL TRAINING",
-    subtitle: "LLM Fine-Tuning & Quantization",
-    category: "AI",
-    date: "MAY 05, 2026",
-    location: "AI High-Performance Computing Cluster",
-    metric: "7B Models // 120 FPS Inference",
-    image:
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1200&q=85",
-    desc: "Deep learning lab session training domain-adapted LLMs for code synthesis, automated lab test evaluations, and automated tutoring.",
-    specs: "PyTorch // CUDA // vLLM // Transformers",
-    aspectRatio: "aspect-[3/4]",
-    rotation: "-rotate-3",
-    cardSize: "medium",
-  },
-  {
-    id: "photo-08",
-    studyNumber: "STUDY // 08",
-    title: "CYBERSECURITY & DEFCON WARGAMES",
-    subtitle: "Ethical Hacking & CTF Challenge",
-    category: "CYBER",
-    date: "JUN 12, 2026",
-    location: "Cyber Defense Command Center",
-    metric: "36 Teams // 50 Flag Captures",
-    image:
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=85",
-    desc: "Intensive red-team blue-team cyber wargame testing penetration skills, network defenses, cryptography puzzles, and memory injection payloads.",
-    specs: "Kali Linux // Wireshark // Ghidra // BurpSuite",
-    aspectRatio: "aspect-[16/9]",
-    rotation: "rotate-2",
-    cardSize: "wide",
-  },
-  {
-    id: "photo-09",
-    studyNumber: "STUDY // 09",
-    title: "QUANTUM ALGORITHM RESEARCH",
-    subtitle: "Qubit Simulation & Cryptography",
-    category: "BLUEPRINT",
-    date: "JUL 20, 2026",
-    location: "Quantum Computing Lab",
-    metric: "64 Qubit Circuits // 99.2% Fidelity",
-    image:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
-    desc: "Research paper study simulating Shor's algorithm, quantum error correction protocols, and post-quantum lattice encryption.",
-    specs: "Qiskit // Python // Cirq // LaTeX",
-    aspectRatio: "aspect-[1/1]",
-    rotation: "-rotate-1",
-    cardSize: "square",
-  },
-  {
-    id: "photo-10",
-    studyNumber: "STUDY // 10",
-    title: "AUTONOMOUS ROBOTICS & DRONE LAB",
-    subtitle: "LiDAR Mapping & Swarm Navigation",
-    category: "EXPO",
-    date: "AUG 15, 2026",
-    location: "Robotics Arena - CSVTU UTD",
-    metric: "12 Drones // Real-time SLAM",
-    image:
-      "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=85",
-    desc: "Field testing autonomous drone swarm mapping and indoor LiDAR SLAM trajectory generation for emergency disaster response simulation.",
-    specs: "ROS 2 // Gazebo // C++ // PX4 Flight Stack",
-    aspectRatio: "aspect-[16/10]",
-    rotation: "rotate-2",
-    cardSize: "medium",
-  },
-  {
-    id: "photo-11",
-    studyNumber: "STUDY // 11",
-    title: "BLOCKCHAIN & DECENTRALIZED IDENTITY",
-    subtitle: "Zero-Knowledge Proof Credentials",
-    category: "BLUEPRINT",
-    date: "SEP 08, 2026",
-    location: "FinTech & Web3 Innovation Studio",
-    metric: "10K Verified Identity Badges",
-    image:
-      "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=85",
-    desc: "Implementation of zero-knowledge rollup smart contracts for decentralized student degree verification and cryptographically secure transcripts.",
-    specs: "Solidity // Hardhat // Circom // Ethers.js",
-    aspectRatio: "aspect-[4/5]",
-    rotation: "-rotate-2",
-    cardSize: "tall",
-  },
-  {
-    id: "photo-12",
-    studyNumber: "STUDY // 12",
-    title: "HIGH FREQUENCY TRADING ENGINE",
-    subtitle: "Sub-Microsecond Matching Core",
-    category: "SPRINT",
-    date: "OCT 02, 2026",
-    location: "Algorithmic Engineering Lab",
-    metric: "1.2M Orders/sec // < 800ns Latency",
-    image:
-      "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=85",
-    desc: "Lock-free low latency order matching engine written in C++23 featuring SIMD vectorization, DPDK network bypassing, and memory-mapped order books.",
-    specs: "C++23 // Linux Kernel DPDK // gRPC",
-    aspectRatio: "aspect-[3/4]",
-    rotation: "rotate-1",
-    cardSize: "square",
-  },
-  {
-    id: "photo-13",
-    studyNumber: "STUDY // 13",
-    title: "AUGMENTED REALITY SPATIAL STUDIO",
-    subtitle: "Real-time 3D CAD Visualization",
-    category: "WORKSHOP",
-    date: "NOV 10, 2026",
-    location: "AR/VR Simulation Hub",
-    metric: "4K Render Resolution // 90 Hz",
-    image:
-      "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1200&q=85",
-    desc: "Interactive spatial computing workshop building WebXR CAD engineering inspectors for architectural blueprints and circuit assembly.",
-    specs: "Three.js // WebXR // WebGPU // GLSL",
-    aspectRatio: "aspect-[16/9]",
-    rotation: "-rotate-1",
-    cardSize: "wide",
-  },
-  {
-    id: "photo-14",
-    studyNumber: "STUDY // 14",
-    title: "GENERATIVE AI & AGENTIC WORKFLOWS",
-    subtitle: "Multi-Agent System Orchestration",
-    category: "AI",
-    date: "DEC 01, 2026",
-    location: "AI Systems Engineering Studio",
-    metric: "50+ Autonomous Agents",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1200&q=85",
-    desc: "Autonomous software development agent swarm collaborating on code generation, unit test creation, automated bug fixing, and documentation.",
-    specs: "Python // LangGraph // FastAPI // Ollama",
-    aspectRatio: "aspect-[1/1]",
-    rotation: "rotate-2",
-    cardSize: "square",
-  },
-  {
-    id: "photo-15",
-    studyNumber: "STUDY // 15",
-    title: "GLOBAL CSVTU DEVELOPER HACKFEST",
-    subtitle: "International Open Source Summit",
-    category: "HACKATHON",
-    date: "DEC 20, 2026",
-    location: "CSVTU UTD Convention Arena",
-    metric: "1000+ Engineers // 100+ Demos",
-    image:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85",
-    desc: "Grand finale open-source convention hosting keynote presentations, live code showdowns, student product launches, and industry hiring fairs.",
-    specs: "React 19 // Rust // WASM // Tailwind v4",
-    aspectRatio: "aspect-[16/10]",
-    rotation: "-rotate-2",
-    cardSize: "hero",
-  },
-];
+import galleryJson from "@/data/gallery.json";
 
-const categories = [
-  "ALL",
-  "HACKATHON",
-  "BLUEPRINT",
-  "WORKSHOP",
-  "EXPO",
-  "SPRINT",
-  "SUMMIT",
-  "AI",
-  "CYBER",
-] as const;
+export const galleryPhotos: GalleryPhoto[] = galleryJson as GalleryPhoto[];
+
+const categories = ["ALL", ...Array.from(new Set(galleryPhotos.map((p) => p.category || "PPTS CLUB")))];
 
 export function GallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
   const [viewMode, setViewMode] = useState<"collage" | "horizontal">("collage");
   const [isAutoLooping, setIsAutoLooping] = useState<boolean>(true);
+  const [visibleCount, setVisibleCount] = useState<number>(6);
 
   const filteredPhotos =
     selectedCategory === "ALL"
       ? galleryPhotos
-      : galleryPhotos.filter((photo) => photo.category === selectedCategory);
+      : galleryPhotos.filter((photo) => (photo.category || "PPTS CLUB") === selectedCategory);
+
+  useEffect(() => {
+    setVisibleCount(6);
+  }, [selectedCategory]);
+
+  const displayedCollagePhotos = filteredPhotos.slice(0, visibleCount);
+  const hasMorePhotos = filteredPhotos.length > visibleCount;
 
   const currentPhotoIndex = selectedPhoto
     ? filteredPhotos.findIndex((p) => p.id === selectedPhoto.id)
@@ -370,22 +105,72 @@ export function GallerySection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedPhoto, currentPhotoIndex, filteredPhotos]);
 
-  const renderDomainDoodle = (category: GalleryPhoto["category"]) => {
-    switch (category) {
-      case "AI":
-        return <AIRobotMascot size={70} className="absolute -bottom-4 -right-4 z-20 pointer-events-none" />;
-      case "EXPO":
-        return <RoboticArmIllustration size={70} className="absolute -top-4 -right-4 z-20 pointer-events-none" />;
-      case "CYBER":
-        return <CyberShieldLock size={70} className="absolute -bottom-4 -left-4 z-20 pointer-events-none" />;
-      case "HACKATHON":
-      case "BLUEPRINT":
-        return <AlgoGraphChess size={70} className="absolute -top-4 -left-4 z-20 pointer-events-none" />;
-      case "SPRINT":
-        return <GitTreeOpenSource size={70} className="absolute -bottom-4 -right-4 z-20 pointer-events-none" />;
+  const getDummyPosClass = (pos?: string, defaultPos: string = "-bottom-4 -right-4") => {
+    switch (pos?.toLowerCase()) {
+      case "top-left":
+      case "tl":
+        return "-top-4 -left-4";
+      case "top-right":
+      case "tr":
+        return "-top-4 -right-4";
+      case "btm-left":
+      case "bottom-left":
+      case "bl":
+        return "-bottom-4 -left-4";
+      case "btm-right":
+      case "bottom-right":
+      case "br":
+        return "-bottom-4 -right-4";
       default:
-        return null;
+        return defaultPos;
     }
+  };
+
+  const renderDomainDoodle = (category?: string, photo?: GalleryPhoto) => {
+    const key = (photo?.dummy || category || "").toUpperCase();
+    if (key === "NONE" || photo?.dummy?.toLowerCase() === "none") {
+      return null;
+    }
+    if (key.includes("GNOSVIA") || key.includes("AI") || key.includes("AI LAB")) {
+      const posClass = getDummyPosClass(photo?.dummyPos, "-bottom-4 -right-4");
+      return <AIRobotMascot size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+    }
+    if (key.includes("NEXTRONIX") || key.includes("ROBOT") || key.includes("ROBO")) {
+      const posClass = getDummyPosClass(photo?.dummyPos, "-top-4 -right-4");
+      return <RoboticArmIllustration size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+    }
+    if (key.includes("MATRIX") || key.includes("OPEN SOURCE") || key.includes("SPRINT")) {
+      const posClass = getDummyPosClass(photo?.dummyPos, "-bottom-4 -right-4");
+      return <GitTreeOpenSource size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+    }
+    if (key.includes("ACE") || key.includes("HACKATHON") || key.includes("BLUEPRINT")) {
+      const posClass = getDummyPosClass(photo?.dummyPos, "-top-4 -left-4");
+      return <AlgoGraphChess size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+    }
+    if (key.includes("CYBER") || key.includes("WAR")) {
+      const posClass = getDummyPosClass(photo?.dummyPos, "-bottom-4 -left-4");
+      return <CyberShieldLock size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+    }
+    return null;
+  };
+
+  const getCardSizeClass = (photo: GalleryPhoto, idx: number) => {
+    if (photo.cardSize) {
+      switch (photo.cardSize) {
+        case "hero":
+          return "collage-card-hero";
+        case "wide":
+          return "collage-card-wide";
+        case "square":
+          return "collage-card-square";
+        case "tall":
+          return "collage-card-tall";
+        default:
+          return "collage-card-medium";
+      }
+    }
+    const pattern = ["collage-card-hero", "collage-card-medium", "collage-card-tall", "collage-card-wide", "collage-card-square"];
+    return pattern[idx % pattern.length];
   };
 
   return (
@@ -393,7 +178,7 @@ export function GallerySection() {
       id="gallery"
       className="gallery-section-wrapper w-full py-8 sm:py-16 text-left relative overflow-hidden"
     >
-      {/* Ambient Backdrop Glow - Exact Same as Main Page */}
+      {/* Ambient Backdrop Glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[90vw] max-w-[1200px] h-[550px] bg-gradient-to-r from-[#7C3AED]/15 via-[#8B5CF6]/10 to-[#EC4899]/15 blur-[130px] rounded-full pointer-events-none -z-10" />
 
       {/* 1. ANIMATED SECTION INTRO & TYPOGRAPHY */}
@@ -409,7 +194,7 @@ export function GallerySection() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[4px_4px_0px_#7C3AED]">
               <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A78BFA] animate-pulse" />
               <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-[#C4B5FD] tracking-wider">
-                PPTS // VISUAL MEMORY ARCHIVE
+                SOCIETY GALLERY ARCHIVE
               </span>
             </div>
 
@@ -448,28 +233,30 @@ export function GallerySection() {
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 pt-4 no-scrollbar overflow-x-auto">
-          <span className="font-mono text-xs font-bold text-[#A78BFA] uppercase mr-2 flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5" />
-            <span>CATEGORIES:</span>
-          </span>
-          {categories.map((cat) => {
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-[#7C3AED] text-white shadow-[0_0_15px_rgba(124,58,237,0.5)] scale-105"
-                    : "bg-[#1A1729] text-[#9C94B8] hover:text-white border border-white/10"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
+        {categories.length > 2 && (
+          <div className="flex flex-wrap items-center gap-2 pt-4 no-scrollbar overflow-x-auto">
+            <span className="font-mono text-xs font-bold text-[#A78BFA] uppercase mr-2 flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5" />
+              <span>CATEGORIES:</span>
+            </span>
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#7C3AED] text-white shadow-[0_0_15px_rgba(124,58,237,0.5)] scale-105"
+                      : "bg-[#1A1729] text-[#9C94B8] hover:text-white border border-white/10"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </motion.div>
 
       {/* 2. CONTINUOUS MARQUEE MEMORY RIBBON */}
@@ -485,17 +272,9 @@ export function GallerySection() {
       {viewMode === "collage" && (
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
           <div className="editorial-collage-grid">
-            {filteredPhotos.map((photo, idx) => {
-              const sizeClass =
-                photo.cardSize === "hero"
-                  ? "collage-card-hero"
-                  : photo.cardSize === "wide"
-                  ? "collage-card-wide"
-                  : photo.cardSize === "square"
-                  ? "collage-card-square"
-                  : photo.cardSize === "tall"
-                  ? "collage-card-tall"
-                  : "collage-card-medium";
+            {displayedCollagePhotos.map((photo, idx) => {
+              const sizeClass = getCardSizeClass(photo, idx);
+              const badgeText = photo.category || "PPTS CLUB";
 
               return (
                 <motion.div
@@ -510,48 +289,67 @@ export function GallerySection() {
                   <DoodleTape className="absolute -top-3 left-6 z-20" />
 
                   {/* Mascot Overlay */}
-                  {renderDomainDoodle(photo.category)}
+                    {renderDomainDoodle(badgeText, photo)}
 
                   <img
                     src={photo.image}
-                    alt={photo.title}
+                    alt={photo.title || badgeText}
                     loading="lazy"
                     className="collage-card-img"
                   />
 
                   {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/95 via-[#0A0A0F]/40 to-transparent opacity-85 hover:opacity-95 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/90 via-transparent to-transparent opacity-80 hover:opacity-95 transition-opacity" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                    <span className="bg-[#12111A]/90 border border-white/20 backdrop-blur-md px-3 py-1 rounded-full font-mono text-[10px] font-black uppercase text-[#F5F3FF]">
-                      {photo.studyNumber}
-                    </span>
-                    <span className="bg-[#7C3AED] border border-[#A78BFA] px-2.5 py-0.5 rounded-full font-mono text-[10px] font-black uppercase text-white shadow">
-                      {photo.category}
+                  {/* Top Club Badge */}
+                  <div className="absolute top-4 left-4 z-10">
+                    <span className="bg-[#7C3AED] border-2 border-[#A78BFA] px-3 py-1 rounded-full font-mono text-[11px] font-black uppercase text-white shadow-[2px_2px_0px_#12111A]">
+                      🏷️ {badgeText}
                     </span>
                   </div>
 
-                  {/* Bottom Text Content */}
-                  <div className="absolute bottom-4 left-4 right-4 z-10 text-left space-y-1">
-                    <span className="font-mono text-[11px] font-bold text-[#A78BFA] uppercase block">
-                      {photo.subtitle}
-                    </span>
-                    <h3 className="text-lg sm:text-2xl font-black uppercase text-[#F5F3FF] tracking-tight leading-tight">
-                      {photo.title}
-                    </h3>
-
-                    <div className="flex items-center justify-between pt-2 border-t border-white/20 font-mono text-xs text-[#9C94B8]">
-                      <span className="truncate">📍 {photo.location}</span>
-                      <span className="font-bold text-white flex items-center gap-1 group-hover:text-[#A78BFA]">
-                        INSPECT <ArrowUpRight className="w-4 h-4" />
+                  {/* Bottom Text Title (Optional) */}
+                  <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between">
+                    {photo.title ? (
+                      <h3 className="text-base sm:text-xl font-black uppercase text-[#F5F3FF] tracking-tight leading-tight">
+                        {photo.title}
+                      </h3>
+                    ) : (
+                      <span className="font-mono text-xs font-bold text-[#C4B5FD] uppercase">
+                        {badgeText}
                       </span>
-                    </div>
+                    )}
+                    <span className="font-bold text-white flex items-center gap-1 group-hover:text-[#A78BFA] shrink-0">
+                      <ArrowUpRight className="w-5 h-5 text-[#A78BFA]" />
+                    </span>
                   </div>
                 </motion.div>
               );
             })}
           </div>
+
+          {/* View More Photos Control Button */}
+          {filteredPhotos.length > 6 && (
+            <div className="flex items-center justify-center pt-8 sm:pt-10">
+              {hasMorePhotos ? (
+                <button
+                  onClick={() => setVisibleCount((prev) => prev + 6)}
+                  className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#1A1729] hover:bg-[#7C3AED] text-white border-2 border-[#7C3AED] rounded-2xl font-mono text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer shadow-[4px_4px_0px_#7C3AED] hover:scale-105"
+                >
+                  <span>VIEW MORE PHOTOS ({filteredPhotos.length - visibleCount} REMAINING)</span>
+                  <ChevronDown className="w-4 h-4 text-[#A78BFA]" />
+                </button>
+              ) : (
+                <button
+                  onClick={() => setVisibleCount(6)}
+                  className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#1A1729] hover:bg-[#25203A] text-white border-2 border-[#7C3AED]/60 rounded-2xl font-mono text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer shadow-[3px_3px_0px_#7C3AED]"
+                >
+                  <span>SHOW LESS</span>
+                  <ChevronUp className="w-4 h-4 text-[#A78BFA]" />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       )}
 
@@ -593,49 +391,47 @@ export function GallerySection() {
           {/* Continuous Auto-Looping Film Reel Track */}
           <div className="w-full overflow-hidden py-4">
             <div className={`timeline-loop-container ${!isAutoLooping ? "paused" : ""}`}>
-              {[...filteredPhotos, ...filteredPhotos].map((photo, index) => (
-                <div
-                  key={`${photo.id}-loop-${index}`}
-                  onClick={() => setSelectedPhoto(photo)}
-                  className="flex-none w-[290px] sm:w-[340px] aspect-[4/5] collage-card group cursor-pointer relative"
-                >
-                  <DoodleTape className="absolute -top-3 right-6 z-20" />
-                  {renderDomainDoodle(photo.category)}
+              {[...filteredPhotos, ...filteredPhotos].map((photo, index) => {
+                const badgeText = photo.category || "PPTS CLUB";
+                return (
+                  <div
+                    key={`${photo.id}-loop-${index}`}
+                    onClick={() => setSelectedPhoto(photo)}
+                    className="flex-none w-[290px] sm:w-[340px] aspect-[4/5] collage-card group cursor-pointer relative"
+                  >
+                    <DoodleTape className="absolute -top-3 right-6 z-20" />
+                      {renderDomainDoodle(badgeText, photo)}
 
-                  <img
-                    src={photo.image}
-                    alt={photo.title}
-                    loading="lazy"
-                    className="collage-card-img"
-                  />
+                    <img
+                      src={photo.image}
+                      alt={photo.title || badgeText}
+                      loading="lazy"
+                      className="collage-card-img"
+                    />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-85" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-80" />
 
-                  <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
-                    <span className="bg-black/80 font-mono text-[9px] font-black px-2.5 py-1 rounded border border-white/20 text-white uppercase">
-                      {photo.studyNumber}
-                    </span>
-                    <span className="bg-[#7C3AED] text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded uppercase">
-                      {photo.category}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-4 left-4 right-4 z-10 text-left space-y-1">
-                    <span className="font-mono text-[10px] text-[#A78BFA] font-bold uppercase block">
-                      {photo.subtitle}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-black text-white uppercase leading-tight">
-                      {photo.title}
-                    </h3>
-                    <div className="flex items-center justify-between pt-2 border-t border-white/15 font-mono text-[9px] text-[#9C94B8]">
-                      <span>📍 {photo.location}</span>
-                      <span className="font-bold text-white flex items-center gap-1 group-hover:text-[#A78BFA]">
-                        INSPECT <ArrowUpRight className="w-3 h-3" />
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="bg-[#7C3AED] text-white font-mono text-[10px] font-black px-2.5 py-1 rounded-full uppercase shadow">
+                        🏷️ {badgeText}
                       </span>
                     </div>
+
+                    <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between">
+                      {photo.title ? (
+                        <h3 className="text-base font-black text-white uppercase leading-tight">
+                          {photo.title}
+                        </h3>
+                      ) : (
+                        <span className="font-mono text-xs text-[#C4B5FD] font-bold uppercase">
+                          {badgeText}
+                        </span>
+                      )}
+                      <ArrowUpRight className="w-5 h-5 text-[#A78BFA]" />
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -679,95 +475,83 @@ export function GallerySection() {
       {/* 5. FULL-SCREEN LIGHTBOX INSPECTOR MODAL */}
       <AnimatePresence>
         {selectedPhoto && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/92 backdrop-blur-2xl animate-in fade-in duration-200">
+          <div
+            onClick={() => setSelectedPhoto(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto"
+          >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              initial={{ scale: 0.96, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              exit={{ scale: 0.96, opacity: 0, y: 15 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#12111A] border-2 border-[#7C3AED] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-left my-auto"
+              className="bg-[#12111A] border-2 border-[#7C3AED] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-[6px_6px_0px_#7C3AED] relative text-left my-auto no-scrollbar space-y-5"
             >
-              {/* Lightbox Top Header */}
-              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                <div className="flex items-center gap-3">
-                  <span className="bg-[#7C3AED] text-white font-mono text-xs font-black px-3 py-1 rounded-full uppercase">
-                    {selectedPhoto.studyNumber}
+              {/* Doodle Tape Accent */}
+              <DoodleTape className="absolute -top-3 left-8 z-20 pointer-events-none" />
+
+              {/* Header Bar */}
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2.5 font-mono text-xs">
+                  <span className="bg-[#7C3AED] text-white font-bold px-3 py-1 rounded-full uppercase">
+                    🏷️ {selectedPhoto.category || "PPTS CLUB"}
                   </span>
-                  <span className="font-mono text-xs text-[#A78BFA] font-bold">
-                    {currentPhotoIndex + 1} / {filteredPhotos.length}
+                  <span className="text-[#9C94B8]">
+                    ({currentPhotoIndex + 1}/{filteredPhotos.length})
                   </span>
                 </div>
 
-                {/* Navigation Controls */}
-                <div className="flex items-center gap-2">
+                {/* Navigation & Close Controls */}
+                <div className="flex items-center gap-1.5">
                   <button
                     onClick={handlePrevPhoto}
-                    className="p-2 rounded-xl bg-[#1A1729] text-[#F5F3FF] hover:border-white/30 border border-white/10 cursor-pointer"
+                    className="p-2 rounded-xl bg-[#1A1729] text-[#F5F3FF] hover:bg-[#7C3AED] border border-white/10 transition-colors cursor-pointer"
                     aria-label="Previous Photo"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
                     onClick={handleNextPhoto}
-                    className="p-2 rounded-xl bg-[#1A1729] text-[#F5F3FF] hover:border-white/30 border border-white/10 cursor-pointer"
+                    className="p-2 rounded-xl bg-[#1A1729] text-[#F5F3FF] hover:bg-[#7C3AED] border border-white/10 transition-colors cursor-pointer"
                     aria-label="Next Photo"
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => setSelectedPhoto(null)}
-                    className="p-2 rounded-xl bg-[#1A1729] text-[#9C94B8] hover:text-white border border-white/10 cursor-pointer"
-                    aria-label="Close Lightbox"
+                    className="p-2 rounded-xl bg-[#1A1729] text-[#9C94B8] hover:text-white hover:bg-red-500/20 border border-white/10 transition-colors cursor-pointer ml-1"
+                    aria-label="Close Modal"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Lightbox Content Layout */}
-              <div className="space-y-6">
-                {/* Photo Display Frame */}
-                <div className="relative rounded-2xl overflow-hidden border-2 border-white/10 bg-[#0A0A0F] max-h-[420px] flex items-center justify-center">
-                  <img
-                    src={selectedPhoto.image}
-                    alt={selectedPhoto.title}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              {/* Photo Display */}
+              <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0A0A0F] max-h-[460px] flex items-center justify-center group">
+                <img
+                  src={selectedPhoto.image}
+                  alt={selectedPhoto.title || selectedPhoto.category || "Gallery Photo"}
+                  className="w-full h-full max-h-[440px] object-contain"
+                />
+                <a
+                  href={selectedPhoto.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute top-3 right-3 bg-black/70 hover:bg-[#7C3AED] text-white backdrop-blur-md p-2 rounded-xl border border-white/20 transition-colors opacity-80 group-hover:opacity-100"
+                  title="View Full Resolution Image"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
 
-                {/* Story Context & Details */}
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#A78BFA] font-bold">
-                    <span>📅 {selectedPhoto.date}</span>
-                    <span>•</span>
-                    <span>📍 {selectedPhoto.location}</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight">
+              {/* Optional Title Bar */}
+              {selectedPhoto.title && (
+                <div className="pt-2">
+                  <h3 className="text-xl sm:text-2xl font-black uppercase text-[#F5F3FF] tracking-tight">
                     {selectedPhoto.title}
                   </h3>
-
-                  <p className="text-sm text-[#9C94B8] font-medium leading-relaxed">
-                    {selectedPhoto.desc}
-                  </p>
                 </div>
-
-                {/* Metrics & Specs Panel */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs bg-[#1A1729] p-4 rounded-2xl border border-white/10">
-                  <div>
-                    <span className="text-[#A78BFA] font-bold uppercase block mb-1">
-                      IMPACT METRIC:
-                    </span>
-                    <span className="text-[#F5F3FF] font-bold">{selectedPhoto.metric}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#A78BFA] font-bold uppercase block mb-1">
-                      TECH SPECS & STACK:
-                    </span>
-                    <span className="text-[#F5F3FF] font-bold">{selectedPhoto.specs}</span>
-                  </div>
-                </div>
-              </div>
+              )}
             </motion.div>
           </div>
         )}

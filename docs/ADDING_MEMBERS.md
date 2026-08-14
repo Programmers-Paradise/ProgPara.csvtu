@@ -10,7 +10,9 @@ You do **NOT** need to edit any TypeScript (`.ts` / `.tsx`) files to manage team
 
 1. 📁 **[`data/members.json`](file:///c:/folder/ppts-website/data/members.json)** — General Secretariat, Technical Council, Advisors, Past Council & Alumni
 2. 📁 **[`data/clubs.json`](file:///c:/folder/ppts-website/data/clubs.json)** — Individual Club Leads (Presidents), Co-Leads (Vice Presidents), & Club Roster Members
-3. 📁 **[`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json)** — Faculty Incharges, Mentors, and HOD / Director Advisors
+3. 📁 **[`data/events.json`](file:///c:/folder/ppts-website/data/events.json)** — Events Organized Timeline & Live Countdown Timer Configuration
+4. 📁 **[`data/gallery.json`](file:///c:/folder/ppts-website/data/gallery.json)** — Event Photos, Hackathons, Blueprints, Workshops, and Expo Case Studies
+5. 📁 **[`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json)** — Faculty Incharges, Mentors, and HOD / Director Advisors
 
 ---
 
@@ -50,58 +52,58 @@ Open [`data/clubs.json`](file:///c:/folder/ppts-website/data/clubs.json) to edit
     "name": "VANSH GUPTA",
     "role": "GNOSVIA CLUB PRESIDENT",
     "image": "/members/vansh_gupta.jpeg",
-    "email": "vanshgupta7776@gmail.com",
-    "linkedin": "",
-    "github": "",
-    "instagram": ""
-  },
-  "coLead": {
-    "name": "SRI SAI SOUMYAJIT",
-    "role": "VICE PRESIDENT (GNOSVIA)",
-    "image": "/members/SRI_SAI_SOUMYAJIT.png",
-    "email": "srisaisoumyajit@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/sri-sai-soumyajit-534394382/",
-    "github": "https://github.com/srisaisoumyajit-lgtm"
-  },
-  "members": [
-    {
-      "name": "NEW MEMBER",
-      "role": "Core Member",
-      "year": "3rd Year / TE",
-      "batchYear": "2027",
-      "image": "/members/photo.jpg",
-      "badge": "AI RESEARCHER"
-    }
-  ]
+    "email": "vanshgupta7776@gmail.com"
+  }
 }
 ```
 
 ---
 
-## 3. Managing Faculty & Mentors (`data/faculty.json`)
+## 3. Managing Events & Live Countdown (`data/events.json`)
 
-Open [`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json) to edit faculty incharges or additional faculty advisors:
+Open [`data/events.json`](file:///c:/folder/ppts-website/data/events.json) to edit organized events or configure a live event countdown:
 
 ```json
 {
-  "facultyMembers": [
+  "liveCountdown": {
+    "enabled": true,
+    "title": "HACK-CSVTU 2026 REGISTRATION",
+    "targetDate": "2026-10-15T00:00:00Z",
+    "buttonText": "REGISTER FOR HACKATHON",
+    "buttonHref": "#contact"
+  },
+  "timelineEvents": [
     {
-      "name": "MR. YUVRAJ GHOLAP",
-      "role": "FACULTY INCHARGE",
-      "email": "yuvraj.gholap@csvtu.ac.in",
-      "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-      "linkedin": "#",
-      "instagram": "",
-      "github": ""
+      "id": "event-01",
+      "refLog": "REF_LOG // 01",
+      "tag": "Upcoming Poster",
+      "title": "HACK-CSVTU 2026",
+      "date": "Dates: Oct 2026",
+      "description": "State-level hackathon & system design challenge...",
+      "buttonText": "Join_Hackathon",
+      "buttonHref": "#contact"
     }
   ]
 }
 ```
 
+> 💡 **Conditional Live Countdown**: Set `"enabled": false` or set `"liveCountdown": null` to hide the live countdown widget. The countdown card will ONLY appear on the website when `enabled` is `true` and a `targetDate` is defined.
+
 ---
 
-## 4. Quick Summary Checklist
+## 4. Managing Gallery Photos & Events (`data/gallery.json`)
 
-- **To edit a member, club officer, or faculty**: Modify their details in `data/members.json`, `data/clubs.json`, or `data/faculty.json`.
-- **To add a member or club officer**: Append a new JSON block to the appropriate file in `data/`.
+Open [`data/gallery.json`](file:///c:/folder/ppts-website/data/gallery.json) to edit or append event photos and studies.
+
+---
+
+## 5. Managing Faculty & Mentors (`data/faculty.json`)
+
+Open [`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json) to edit faculty incharges or additional faculty advisors.
+
+---
+
+## 6. Quick Summary Checklist
+
+- **To edit a member, club officer, event, live countdown, or faculty**: Modify their details in `data/members.json`, `data/clubs.json`, `data/events.json`, `data/gallery.json`, or `data/faculty.json`.
 - Save the file, and your website frontend will update live!

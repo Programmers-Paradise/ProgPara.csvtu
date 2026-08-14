@@ -8,13 +8,13 @@ import { DoodleArrow, DoodleSparkle, DoodleTape } from "@/components/DoodleIllus
 const aboutCards = [
   {
     id: "card_01",
-    tag: "CORE_VISION",
+    tag: "STUDENT MENTORSHIP",
     icon: Compass,
     title: "THE APPROACH",
     mainText: "We integrate junior developers directly into live, production-ready systems designed to solve actual campus challenges.",
     subText: "Under the active guidance of senior peer developers (TE and BE leads), juniors gain early hands-on industry exposure while seniors sharpen engineering leadership.",
     terminalText: [
-      "~ A COLLABORATIVE PIPELINE WHERE:",
+      "~ COLLABORATIVE STRUCTURE:",
       ">> JUNIORS OPERATE WITH REAL SYSTEMS",
       ">> SENIORS ARCHITECT AND LEAD MODULES",
       ">> PROJECTS YIELD STABLE CAMPUS SOLUTIONS",
@@ -22,7 +22,7 @@ const aboutCards = [
   },
   {
     id: "card_02",
-    tag: "CORE_PRECISION",
+    tag: "OUR METHODOLOGY",
     icon: Cpu,
     title: "PRECISION",
     mainText: "PPTS operates as an engineering hub focused on stable, high-performance web systems. Rather than simulated code exercises, we deliver production-level infrastructure.",
@@ -34,13 +34,13 @@ const aboutCards = [
   },
   {
     id: "card_03",
-    tag: "CORE_WORKFLOW",
+    tag: "DEVELOPMENT LIFECYCLE",
     icon: Layers,
     title: "PRODUCTION PIPELINE",
     mainText: "We follow industry-standard Git flow, CI/CD automated deployments, peer code reviews, and containerized staging environments.",
     subText: "Student teams experience real software lifecycle practices — from sprint planning and architectural RFCs to zero-downtime production deployments.",
     terminalText: [
-      "~ PPTS CI/CD DEPLOYMENT MATRIX:",
+      "~ SOCIETY DEVELOPMENT PIPELINE:",
       ">> LINTING & TYPECHECKS PASSED",
       ">> CONTAINERIZED STAGING ENVIRONMENT READY",
       ">> ZERO-DOWNTIME PRODUCTION DISPATCH",
@@ -48,14 +48,14 @@ const aboutCards = [
   },
   {
     id: "card_04",
-    tag: "CORE_INFRASTRUCTURE",
+    tag: "INSTITUTIONAL IMPACT",
     icon: ShieldCheck,
     title: "CAMPUS INTEGRATION",
     mainText: "Building scalable digital infrastructure across CSVTU university teaching departments, hostels, libraries, and administrative units.",
     subText: "Our systems handle peak academic registration loads and campus utility services with 99.9% uptime reliability.",
     details: [
       { heading: "01. HIGHEST SECURITY", desc: "Encrypted data layers, role-based access control, and audited APIs." },
-      { heading: "02. SCALABLE NODES", desc: "Distributed caching and database indexing engineered for campus scale." },
+      { heading: "02. SCALABLE INFRASTRUCTURE", desc: "Distributed caching and database indexing engineered for campus scale." },
     ],
   },
 ];
@@ -96,7 +96,7 @@ export function AboutSection() {
         <div className="flex items-center gap-2 mb-3 sm:mb-4">
           <div className="sticker-tag">
             <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
-            <span>ILLUSTRATED STORY // ABOUT PPTS</span>
+            <span>ABOUT OUR SOCIETY</span>
           </div>
         </div>
 

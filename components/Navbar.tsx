@@ -23,6 +23,7 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
     { label: "Projects", href: "#projects" },
     { label: "About Us", href: "#about" },
     { label: "Events", href: "#events" },
+    { label: "Videos", href: "#videos" },
     { label: "Gallery", href: "#gallery" },
     { label: "Contact Us", href: "#contact" },
   ];

@@ -10,7 +10,8 @@ import { TeamSection } from "@/components/TeamSection";
 import { ClubsSection } from "@/components/ClubsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { AboutSection } from "@/components/AboutSection";
-import { EventsSection } from "@/components/EventsSection";
+//import { EventsSection } from "@/components/EventsSection";
+import { YouTubeSection } from "@/components/YouTubeSection";
 import { GallerySection } from "@/components/GallerySection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
@@ -57,7 +58,8 @@ export default function Home() {
           <ClubsSection />
           <ProjectsSection />
           <AboutSection />
-          <EventsSection />
+          {/* <EventsSection /> */}
+          <YouTubeSection />
           <GallerySection />
           <ContactSection />
           <Footer />
