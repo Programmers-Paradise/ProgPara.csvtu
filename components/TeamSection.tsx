@@ -247,7 +247,7 @@ function MemberAvatar({
   }
 
   return (
-    <img
+    <img loading="lazy" decoding="async"
       src={src}
       alt={name}
       onError={() => setFailed(true)}

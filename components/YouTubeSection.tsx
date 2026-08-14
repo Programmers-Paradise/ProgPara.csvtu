@@ -210,7 +210,7 @@ export function YouTubeSection() {
 
             {/* Big Video Thumbnail & Play Area (Span 7) */}
             <div className="lg:col-span-7 relative group min-h-[240px] sm:min-h-[360px] bg-[#0A0A0F] overflow-hidden flex items-center justify-center">
-              <img
+              <img loading="lazy" decoding="async"
                 src={featuredVideo.thumbnail}
                 alt={featuredVideo.title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
@@ -291,7 +291,7 @@ export function YouTubeSection() {
                     className="relative aspect-video bg-[#0A0A0F] overflow-hidden cursor-pointer"
                     onClick={() => setActiveVideoId(vid.id)}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={vid.thumbnail}
                       alt={vid.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

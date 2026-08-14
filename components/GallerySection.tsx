@@ -49,6 +49,7 @@ export const galleryPhotos: GalleryPhoto[] = galleryJson as GalleryPhoto[];
 
 const categories = ["ALL", ...Array.from(new Set(galleryPhotos.map((p) => p.category || "PPTS CLUB")))];
 
+
 export function GallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
@@ -295,6 +296,7 @@ export function GallerySection() {
                     src={photo.image}
                     alt={photo.title || badgeText}
                     loading="lazy"
+                    decoding="async"
                     className="collage-card-img"
                   />
 
@@ -406,6 +408,7 @@ export function GallerySection() {
                       src={photo.image}
                       alt={photo.title || badgeText}
                       loading="lazy"
+                      decoding="async"
                       className="collage-card-img"
                     />
 
@@ -531,6 +534,8 @@ export function GallerySection() {
                 <img
                   src={selectedPhoto.image}
                   alt={selectedPhoto.title || selectedPhoto.category || "Gallery Photo"}
+                  decoding="async"
+                  loading="eager"
                   className="w-full h-full max-h-[440px] object-contain"
                 />
                 <a

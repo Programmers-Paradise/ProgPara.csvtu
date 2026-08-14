@@ -548,7 +548,7 @@ Submitted via ProgPara Technical Society Portal
                       className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#12111A] border-2 p-1.5 sm:p-2 flex items-center justify-center relative"
                       style={{ borderColor: club.accentColor }}
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={club.logo}
                         alt={club.name}
                         className="w-full h-full object-contain filter drop-shadow"
@@ -860,7 +860,7 @@ Submitted via ProgPara Technical Society Portal
                       className="w-24 h-24 rounded-2xl overflow-hidden border-2 mb-3.5 shadow-md shrink-0"
                       style={{ borderColor: activeClub.accentColor }}
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={activeClub.lead.image || "/members/default.png"}
                         alt={activeClub.lead.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -905,7 +905,7 @@ Submitted via ProgPara Technical Society Portal
                 {activeClub.coLead && activeClub.coLead.name && (
                   <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
                     <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#C4B5FD] mb-3.5 shadow-md shrink-0">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={activeClub.coLead.image || "/members/default.png"}
                         alt={activeClub.coLead.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -943,7 +943,7 @@ Submitted via ProgPara Technical Society Portal
                 {activeClub.coLead2 && activeClub.coLead2.name && (
                   <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
                     <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#A78BFA] mb-3.5 shadow-md shrink-0">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={activeClub.coLead2.image || "/members/default.png"}
                         alt={activeClub.coLead2.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -984,7 +984,7 @@ Submitted via ProgPara Technical Society Portal
                     className="bg-[#1A1729]/80 border-2 border-white/10 rounded-2xl p-5 flex flex-col items-center text-center group shadow-sm transition-all hover:scale-102"
                   >
                     <div className="w-24 h-24 rounded-2xl overflow-hidden border border-white/20 mb-3.5 shrink-0 shadow">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={mem.image}
                         alt={mem.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -1042,7 +1042,7 @@ Submitted via ProgPara Technical Society Portal
                     className="w-16 h-16 rounded-2xl bg-[#1A1729] border-2 p-2 flex items-center justify-center shrink-0 shadow"
                     style={{ borderColor: exploredClub.accentColor }}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={exploredClub.logo}
                       alt={exploredClub.name}
                       className="w-full h-full object-contain filter drop-shadow"
@@ -1157,7 +1157,7 @@ Submitted via ProgPara Technical Society Portal
                             className="bg-[#1A1729] border-2 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md"
                             style={{ borderColor: exploredClub.accentColor }}
                           >
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={exploredClub.lead.image || "/members/default.png"}
                               alt={exploredClub.lead.name}
                               className="w-20 h-20 rounded-xl object-cover border"
@@ -1187,7 +1187,7 @@ Submitted via ProgPara Technical Society Portal
                         {/* Co-Lead */}
                         {exploredClub.coLead && exploredClub.coLead.name && (
                           <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={exploredClub.coLead.image || "/members/default.png"}
                               alt={exploredClub.coLead.name}
                               className="w-20 h-20 rounded-xl object-cover border border-[#C4B5FD]"
@@ -1209,7 +1209,7 @@ Submitted via ProgPara Technical Society Portal
                         {/* Co-Lead 2 */}
                         {exploredClub.coLead2 && exploredClub.coLead2.name && (
                           <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={exploredClub.coLead2.image || "/members/default.png"}
                               alt={exploredClub.coLead2.name}
                               className="w-20 h-20 rounded-xl object-cover border border-[#A78BFA]"
@@ -1297,7 +1297,7 @@ Submitted via ProgPara Technical Society Portal
                           className="bg-[#1A1729] border-2 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md"
                           style={{ borderColor: exploredClub.accentColor }}
                         >
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={exploredClub.lead.image || "/members/default.png"}
                             alt={exploredClub.lead.name}
                             className="w-20 h-20 rounded-xl object-cover border"
@@ -1327,7 +1327,7 @@ Submitted via ProgPara Technical Society Portal
                       {/* Co-Lead */}
                       {exploredClub.coLead && exploredClub.coLead.name && (
                         <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={exploredClub.coLead.image || "/members/default.png"}
                             alt={exploredClub.coLead.name}
                             className="w-20 h-20 rounded-xl object-cover border border-[#C4B5FD]"
@@ -1349,7 +1349,7 @@ Submitted via ProgPara Technical Society Portal
                       {/* Co-Lead 2 */}
                       {exploredClub.coLead2 && exploredClub.coLead2.name && (
                         <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={exploredClub.coLead2.image || "/members/default.png"}
                             alt={exploredClub.coLead2.name}
                             className="w-20 h-20 rounded-xl object-cover border border-[#A78BFA]"
@@ -1382,7 +1382,7 @@ Submitted via ProgPara Technical Society Portal
                             key={idx}
                             className="bg-[#1A1729] border border-white/10 p-3 rounded-2xl space-y-2 text-center"
                           >
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={mem.image}
                               alt={mem.name}
                               className="w-full aspect-square rounded-xl object-cover mb-2"
@@ -1442,7 +1442,7 @@ Submitted via ProgPara Technical Society Portal
                   className="w-12 h-12 rounded-xl bg-[#1A1729] p-1.5 border flex items-center justify-center shrink-0 shadow"
                   style={{ borderColor: `${applyClub.accentColor}60` }}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={applyClub.logo}
                     alt={applyClub.name}
                     className="w-full h-full object-contain filter drop-shadow"
