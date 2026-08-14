@@ -15,6 +15,63 @@
     "imagePosition": "center 30%",
     "imageScale": 1.0
   },
+   {
+    "name": "ABHINAV SHUKLA",
+    "email": "abhinavcsvtu@gmail.com",
+    "github": "https://github.com/Maxprogrammer007",
+    "linkedin": "https://www.linkedin.com/in/Maxprogrammer007",
+    "instagram": "https://www.instagram.com/maxprogrammer007",
+    "photoUrl": "/members/abhinav_shukla.jpg",
+    "currentPosition": "",
+    "formerPosition": "Head of Technical Council",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "PAST TECH HEAD",
+    "imagePosition": "center 20%"
+  },
+  {
+    "name": "Harsh SHARMA",
+    "email": "amanharsh320@gmail.com",
+    "github": "https://github.com/swayamprogramator",
+    "linkedin": "https://www.linkedin.com/in/harsh-sharma-a159a9292",
+    "instagram": "",
+    "photoUrl": "/members/harsh_sharma.jpg",
+    "currentPosition": "",
+    "formerPosition": "General Secretary",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "GEN SECRETARY",
+    "imagePosition": "center 1%"
+  },
+  
+   {
+    "name": "Riya Singh",
+    "email": "sendmailtoriya2104@gmail.com",
+    "github": "https://github.com/riyalise",
+    "linkedin": "https://www.linkedin.com/in/riya-singh-068927321/",
+    "instagram": "",
+    "photoUrl": "/members/riya_singh.jpeg",
+    "currentPosition": "",
+    "formerPosition": "Media Secretary",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "MEDIA SECRETARY",
+    "imagePosition": "center"
+  },
+   {
+    "name": "Ayush dhruw",
+    "email": "dhruwayush71@gmail.com",
+    "github": "https://github.com/DataSorcerer08",
+    "linkedin": "https://acesse.one/n4r37rz",
+    "instagram": "https://www.instagram.com/ayush_dhruw08?igsh=MTRhb2M5bTZ0a3ViNg==",
+    "photoUrl": "/members/ayush_dhruw.jpg",
+    "currentPosition": "",
+    "formerPosition": "Event Secretary",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "EVENT SECRETARY",
+    "imagePosition": "center 10%"
+  },
   {
     "name": "ARNAV JHA",
     "email": "arnavjha77@gmail.com",
@@ -27,6 +84,32 @@
     "batchYear": "2023",
     "category": "mentors",
     "badge": "ADVISOR / EX-PRESIDENT"
+  },
+   {
+    "name": "Sharad Singh Thakur",
+    "email": "sharadthakur77@gmail.com",
+    "github": "https://github.com/",
+    "linkedin": "https://www.linkedin.com/in/",
+    "instagram": "",
+    "photoUrl": "/members/sharad_singh_thakur.jpg",
+    "currentPosition": "Advisor",
+    "formerPosition": "President - Gnosvia",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "ADVISOR / EX-PRESIDENT"
+  },
+  {
+    "name": "JAI KESHAV SHARMA",
+    "email": "ksharma9719@gmail.com",
+    "github": "https://github.com/Jai-Keshav-Sharma",
+    "linkedin": "https://www.linkedin.com/in/jai-keshav-sharma",
+    "instagram": "",
+    "photoUrl": "/members/jai_keshav_sharma.jpg",
+    "currentPosition": "",
+    "formerPosition": "President, MATRIX",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "MATRIX PRESIDENT"
   },
   {
     "name": "Abhay Singh Sisoodiya",
@@ -42,19 +125,7 @@
     "badge": "ADVISOR / EX-VP",
     "imagePosition": "center 20%"
   },
-  {
-    "name": "Sharad Singh Thakur",
-    "email": "sharadthakur77@gmail.com",
-    "github": "https://github.com/",
-    "linkedin": "https://www.linkedin.com/in/",
-    "instagram": "",
-    "photoUrl": "/members/sharad_singh_thakur.jpg",
-    "currentPosition": "Advisor",
-    "formerPosition": "President - Gnosvia",
-    "batchYear": "2023",
-    "category": "mentors",
-    "badge": "ADVISOR / EX-PRESIDENT"
-  },
+ 
   {
     "name": "DIKESH PATEL",
     "email": "heisdk25@gmail.com",
@@ -122,20 +193,7 @@
     "category": "leads",
     "badge": "ACE VICE-PRESIDENT"
   },
-  {
-    "name": "ABHINAV SHUKLA",
-    "email": "abhinavcsvtu@gmail.com",
-    "github": "https://github.com/Maxprogrammer007",
-    "linkedin": "https://www.linkedin.com/in/Maxprogrammer007",
-    "instagram": "https://www.instagram.com/maxprogrammer007",
-    "photoUrl": "/members/abhinav_shukla.jpg",
-    "currentPosition": "",
-    "formerPosition": "Head of Technical Council",
-    "batchYear": "2023",
-    "category": "mentors",
-    "badge": "PAST TECH HEAD",
-    "imagePosition": "center 20%"
-  },
+ 
   {
     "name": "ANSH TAYAL",
     "email": "President_programming_ppts@csvtu.ac.in",
@@ -217,62 +275,9 @@
     "category": "leads",
     "badge": "NEXTRONIX VP"
   },
-  {
-    "name": "JAI KESHAV SHARMA",
-    "email": "ksharma9719@gmail.com",
-    "github": "https://github.com/Jai-Keshav-Sharma",
-    "linkedin": "https://www.linkedin.com/in/jai-keshav-sharma",
-    "instagram": "",
-    "photoUrl": "/members/jai_keshav_sharma.jpg",
-    "currentPosition": "",
-    "formerPosition": "President, MATRIX",
-    "batchYear": "2023",
-    "category": "mentors",
-    "badge": "MATRIX PRESIDENT"
-  },
-   {
-    "name": "Harsh SHARMA",
-    "email": "amanharsh320@gmail.com",
-    "github": "https://github.com/swayamprogramator",
-    "linkedin": "https://www.linkedin.com/in/harsh-sharma-a159a9292",
-    "instagram": "",
-    "photoUrl": "/members/harsh_sharma.jpg",
-    "currentPosition": "",
-    "formerPosition": "General Secretary",
-    "batchYear": "2023",
-    "category": "mentors",
-    "badge": "GEN SECRETARY",
-    "imagePosition": "center 1%"
-  },
   
-   {
-    "name": "Riya Singh",
-    "email": "sendmailtoriya2104@gmail.com",
-    "github": "https://github.com/riyalise",
-    "linkedin": "https://www.linkedin.com/in/riya-singh-068927321/",
-    "instagram": "",
-    "photoUrl": "/members/riya_singh.jpeg",
-    "currentPosition": "",
-    "formerPosition": "Media Secretary",
-    "batchYear": "2023",
-    "category": "mentors",
-    "badge": "MEDIA SECRETARY",
-    "imagePosition": "center"
-  },
-  {
-    "name": "Ayush dhruw",
-    "email": "dhruwayush71@gmail.com",
-    "github": "https://github.com/DataSorcerer08",
-    "linkedin": "https://acesse.one/n4r37rz",
-    "instagram": "https://www.instagram.com/ayush_dhruw08?igsh=MTRhb2M5bTZ0a3ViNg==",
-    "photoUrl": "/members/ayush_dhruw.jpg",
-    "currentPosition": "",
-    "formerPosition": "Event Secretary",
-    "batchYear": "2023",
-    "category": "mentors",
-    "badge": "EVENT SECRETARY",
-    "imagePosition": "center 10%"
-  },
+   
+ 
   {
     "name": "SRI SAI SOUMYAJIT",
     "email": "srisaisoumyajit@gmail.com",

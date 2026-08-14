@@ -9,7 +9,8 @@ You do **NOT** need to edit any TypeScript (`.ts` / `.tsx`) files to manage team
 ## Data File Locations
 
 1. 📁 **[`data/members.json`](file:///c:/folder/ppts-website/data/members.json)** — General Secretariat, Technical Council, Advisors, Past Council & Alumni
-2. 📁 **[`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json)** — Faculty Incharges, Mentors, and HOD / Director Advisors
+2. 📁 **[`data/clubs.json`](file:///c:/folder/ppts-website/data/clubs.json)** — Individual Club Leads (Presidents), Co-Leads (Vice Presidents), & Club Roster Members
+3. 📁 **[`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json)** — Faculty Incharges, Mentors, and HOD / Director Advisors
 
 ---
 
@@ -25,17 +26,59 @@ Open [`data/members.json`](file:///c:/folder/ppts-website/data/members.json) and
   "linkedin": "https://www.linkedin.com/in/username/",
   "instagram": "https://www.instagram.com/username/",
   "photoUrl": "/members/photo_name.jpg",
-  "currentPosition": "General Secretary",
-  "formerPosition": "",
+  "currentPosition": "",
+  "formerPosition": "General Secretary",
   "batchYear": "2024",
-  "category": "secretaries",
-  "badge": "GEN SECRETARY"
+  "category": "mentors",
+  "badge": "PAST GEN SECRETARY"
+}
+```
+
+> 💡 **Former Member Batch Tabs**: Any member with a non-empty `formerPosition` is marked as a former member. The frontend automatically reads all `batchYear` values (e.g. `"2023"`, `"2024"`, `"2025"`) from former members in `data/members.json` and dynamically generates a dedicated tab for each batch year!
+
+---
+
+## 2. Managing Club Leads, Co-Leads & Members (`data/clubs.json`)
+
+Open [`data/clubs.json`](file:///c:/folder/ppts-website/data/clubs.json) to edit club leadership (`lead`, `coLead`, `coLead2`) or club members (`members`):
+
+```json
+{
+  "id": "gnosvia",
+  "name": "GNOSVIA",
+  "lead": {
+    "name": "VANSH GUPTA",
+    "role": "GNOSVIA CLUB PRESIDENT",
+    "image": "/members/vansh_gupta.jpeg",
+    "email": "vanshgupta7776@gmail.com",
+    "linkedin": "",
+    "github": "",
+    "instagram": ""
+  },
+  "coLead": {
+    "name": "SRI SAI SOUMYAJIT",
+    "role": "VICE PRESIDENT (GNOSVIA)",
+    "image": "/members/SRI_SAI_SOUMYAJIT.png",
+    "email": "srisaisoumyajit@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/sri-sai-soumyajit-534394382/",
+    "github": "https://github.com/srisaisoumyajit-lgtm"
+  },
+  "members": [
+    {
+      "name": "NEW MEMBER",
+      "role": "Core Member",
+      "year": "3rd Year / TE",
+      "batchYear": "2027",
+      "image": "/members/photo.jpg",
+      "badge": "AI RESEARCHER"
+    }
+  ]
 }
 ```
 
 ---
 
-## 2. Managing Faculty & Mentors (`data/faculty.json`)
+## 3. Managing Faculty & Mentors (`data/faculty.json`)
 
 Open [`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json) to edit faculty incharges or additional faculty advisors:
 
@@ -50,29 +93,6 @@ Open [`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json) to 
       "linkedin": "#",
       "instagram": "",
       "github": ""
-    },
-    {
-      "name": "DR. RUPALI BAGATE",
-      "role": "FACULTY INCHARGE",
-      "email": "rupali.bagate@csvtu.ac.in",
-      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-      "linkedin": "#",
-      "instagram": "",
-      "github": ""
-    }
-  ],
-  "additionalFaculty": [
-    {
-      "name": "DR. S.R. DHORE",
-      "role": "HOD (COMPUTER SCIENCE)"
-    },
-    {
-      "name": "DR. B.P. PATIL",
-      "role": "PATRON & DIRECTOR"
-    },
-    {
-      "name": "PROF. J.B. JAWALE",
-      "role": "TECHNICAL ADVISOR"
     }
   ]
 }
@@ -80,9 +100,8 @@ Open [`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json) to 
 
 ---
 
-## 3. Quick Summary Checklist
+## 4. Quick Summary Checklist
 
-- **To edit a member or faculty**: Modify their details in `data/members.json` or `data/faculty.json`.
-- **To add a member or faculty**: Append a new JSON block to the array in `data/members.json` or `data/faculty.json`.
-- **To remove a member or faculty**: Delete their `{ ... }` object from `data/members.json` or `data/faculty.json`.
+- **To edit a member, club officer, or faculty**: Modify their details in `data/members.json`, `data/clubs.json`, or `data/faculty.json`.
+- **To add a member or club officer**: Append a new JSON block to the appropriate file in `data/`.
 - Save the file, and your website frontend will update live!

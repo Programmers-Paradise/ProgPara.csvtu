@@ -11,7 +11,7 @@ export interface Member {
   directPhotoUrl: string;
   currentPosition: string;
   formerPosition: string;
-  batchYear: "2023" | "2024" | "2025" | "2026" | "2027";
+  batchYear: string;
   category: "mentors" | "leads" | "secretaries";
   badge?: string;
   isPast?: boolean;
@@ -111,7 +111,7 @@ export const rawFormMembers = (membersJson as Record<string, any>[]).map((m) => 
   github: sanitizeGithub(m.github || ""),
   linkedin: sanitizeLinkedin(m.linkedin || ""),
   instagram: sanitizeInstagram(m.instagram || ""),
-  batchYear: (m.batchYear || "2024") as "2023" | "2024" | "2025" | "2026" | "2027",
+  batchYear: String(m.batchYear || "2024"),
   category: (m.category || "secretaries") as "mentors" | "leads" | "secretaries",
 }));
 

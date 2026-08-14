@@ -261,8 +261,19 @@ function MemberAvatar({
 }
 
 export function TeamSection() {
-  const [viewMode, setViewMode] = useState<"current" | "past">("current");
+  const [selectedTab, setSelectedTab] = useState<string>("current");
   const [showOtherFaculty, setShowOtherFaculty] = useState(false);
+
+  // Dynamically extract unique batch years of former members sorted descending
+  const formerBatchYears = Array.from(
+    new Set(
+      allMembers
+        .filter((m) => m.isFormer && m.batchYear)
+        .map((m) => String(m.batchYear))
+    )
+  ).sort((a, b) => b.localeCompare(a));
+
+  const availableFormerYears = formerBatchYears.length > 0 ? formerBatchYears : ["2023"];
 
   // Convert lib/members entries for General Council (loaded directly from data/members.json)
   const councilFromLib: TeamMember[] = allMembers
@@ -282,25 +293,29 @@ export function TeamSection() {
       imageScale: m.imageScale,
     }));
 
-  // Convert lib/members entries for Former Council / Past Members (loaded directly from data/members.json)
-  const pastMembersFromLib: TeamMember[] = allMembers
-    .filter((m) => m.isFormer)
-    .map((m) => ({
-      name: m.name,
-      role: m.formerPosition ? `FORMER ${m.formerPosition.toUpperCase()}` : "FORMER COUNCIL MEMBER",
-      email: m.email,
-      image: m.directPhotoUrl,
-      badge: `BATCH OF '${m.batchYear ? m.batchYear.slice(-2) : "23"}`,
-      linkedin: m.linkedin,
-      github: m.github,
-      instagram: m.instagram,
-      batchYear: m.batchYear,
-      isPast: true,
-      imagePosition: m.imagePosition,
-      imageScale: m.imageScale,
-    }));
+  // Get former members filtered by selected batch year
+  const getFormerMembersForYear = (year: string): TeamMember[] =>
+    allMembers
+      .filter((m) => m.isFormer && m.batchYear === year)
+      .map((m) => ({
+        name: m.name,
+        role: m.formerPosition ? `FORMER ${m.formerPosition.toUpperCase()}` : "FORMER COUNCIL MEMBER",
+        email: m.email,
+        image: m.directPhotoUrl,
+        badge: `BATCH OF '${m.batchYear ? m.batchYear.slice(-2) : year.slice(-2)}`,
+        linkedin: m.linkedin,
+        github: m.github,
+        instagram: m.instagram,
+        batchYear: m.batchYear,
+        isPast: true,
+        imagePosition: m.imagePosition,
+        imageScale: m.imageScale,
+      }));
 
-  const displayedMembers = viewMode === "current" ? councilFromLib : pastMembersFromLib;
+  const displayedMembers =
+    selectedTab === "current"
+      ? councilFromLib
+      : getFormerMembersForYear(selectedTab);
 
   return (
     <section
@@ -413,9 +428,9 @@ export function TeamSection() {
       <div className="flex flex-col items-center mb-6 sm:mb-10">
         <div className="flex flex-wrap justify-center gap-2 sm:gap-3 bg-[#12111A] p-2 sm:p-2.5 rounded-2xl border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
           <button
-            onClick={() => setViewMode("current")}
+            onClick={() => setSelectedTab("current")}
             className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
-              viewMode === "current"
+              selectedTab === "current"
                 ? "bg-[#7C3AED] text-white shadow-md border border-[#A78BFA]"
                 : "text-[#9C94B8] hover:text-white hover:bg-[#1A1729]"
             }`}
@@ -424,26 +439,29 @@ export function TeamSection() {
             <span>GENERAL COUNCIL</span>
           </button>
 
-          <button
-            onClick={() => setViewMode("past")}
-            className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
-              viewMode === "past"
-                ? "bg-[#7C3AED] text-white shadow-md border border-[#A78BFA]"
-                : "text-[#9C94B8] hover:text-white hover:bg-[#1A1729]"
-            }`}
-          >
-            <span>FORMER MEMBERS</span>
-            <span className="bg-[#F59E0B] text-black text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
-              2023
-            </span>
-          </button>
+          {availableFormerYears.map((year) => (
+            <button
+              key={year}
+              onClick={() => setSelectedTab(year)}
+              className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
+                selectedTab === year
+                  ? "bg-[#7C3AED] text-white shadow-md border border-[#A78BFA]"
+                  : "text-[#9C94B8] hover:text-white hover:bg-[#1A1729]"
+              }`}
+            >
+              <span>FORMER MEMBERS</span>
+              <span className="bg-[#F59E0B] text-black text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded uppercase">
+                {year}
+              </span>
+            </button>
+          ))}
         </div>
 
-        {viewMode === "past" && (
+        {selectedTab !== "current" && (
           <div className="mt-3 sm:mt-4 flex items-center gap-2 bg-[#1A1729] px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border-2 border-[#F59E0B] shadow-inner">
             <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F59E0B]" />
             <span className="font-mono text-[10px] sm:text-xs font-black uppercase text-white tracking-wider">
-              FORMER BATCH YEAR: <span className="text-[#F59E0B]">BATCH OF 2023</span>
+              FORMER BATCH YEAR: <span className="text-[#F59E0B]">BATCH OF {selectedTab}</span>
             </span>
           </div>
         )}
