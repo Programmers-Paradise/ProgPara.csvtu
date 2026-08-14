@@ -163,7 +163,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
       github: "",
       instagram: "",
       email: "vanshgupta7776@gmail.com",
-      imagePosition: "center 30%",
+      imagePosition: "center 1%",
       imageScale: 1, // Slight zoom to focus on the face
     },
     coLead: {
@@ -174,7 +174,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
       github: "https://github.com/srisaisoumyajit-lgtm",
       instagram: "https://www.instagram.com/ro.ny2359/",
       email: "srisaisoumyajit@gmail.com",
-      imagePosition: "center 30%",
+      imagePosition: "center 10%",
     },
     members: [],
     upcomingEvents: [
@@ -260,11 +260,13 @@ export const dedicatedClubsData: DedicatedClub[] = [
     lead: {
       name: "MANOJ KUMAR SINHA",
       role: "PRESIDENT - NEXTRONIX",
-      image: "",
+      image: "/members/manoj_sinha.jpg",
       linkedin: "",
       github: "",
       instagram: "",
       email: "",
+      imageScale: 2,
+      imagePosition: "center 10%"
     },
     coLead: {
       name: "SHIVAM TANDON",
@@ -470,7 +472,7 @@ export const dedicatedClubsData: DedicatedClub[] = [
       github: "https://github.com/wide-shunks-67",
       instagram: "",
       email: "President_programming_ppts@csvtu.ac.in",
-      imagePosition: "center 30%",
+      imagePosition: "center 1%",
     },
     coLead: {
       name: "HARSHIT KUMAR",

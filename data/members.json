@@ -230,6 +230,49 @@
     "category": "mentors",
     "badge": "MATRIX PRESIDENT"
   },
+   {
+    "name": "Harsh SHARMA",
+    "email": "amanharsh320@gmail.com",
+    "github": "https://github.com/swayamprogramator",
+    "linkedin": "https://www.linkedin.com/in/harsh-sharma-a159a9292",
+    "instagram": "",
+    "photoUrl": "/members/harsh_sharma.jpg",
+    "currentPosition": "",
+    "formerPosition": "General Secretary",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "GEN SECRETARY",
+    "imagePosition": "center 1%"
+  },
+  
+   {
+    "name": "Riya Singh",
+    "email": "sendmailtoriya2104@gmail.com",
+    "github": "https://github.com/riyalise",
+    "linkedin": "https://www.linkedin.com/in/riya-singh-068927321/",
+    "instagram": "",
+    "photoUrl": "/members/riya_singh.jpeg",
+    "currentPosition": "",
+    "formerPosition": "Media Secretary",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "MEDIA SECRETARY",
+    "imagePosition": "center"
+  },
+  {
+    "name": "Ayush dhruw",
+    "email": "dhruwayush71@gmail.com",
+    "github": "https://github.com/DataSorcerer08",
+    "linkedin": "https://acesse.one/n4r37rz",
+    "instagram": "https://www.instagram.com/ayush_dhruw08?igsh=MTRhb2M5bTZ0a3ViNg==",
+    "photoUrl": "/members/ayush_dhruw.jpg",
+    "currentPosition": "",
+    "formerPosition": "Event Secretary",
+    "batchYear": "2023",
+    "category": "mentors",
+    "badge": "EVENT SECRETARY",
+    "imagePosition": "center 10%"
+  },
   {
     "name": "SRI SAI SOUMYAJIT",
     "email": "srisaisoumyajit@gmail.com",

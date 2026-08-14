@@ -135,9 +135,7 @@ export function Footer() {
               <span className="px-2.5 py-1 rounded-md bg-[#1A1729] border border-white/10">
                 CSVTU RECOGNIZED
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-[#1A1729] border border-white/10">
-                EST. 2020
-              </span>
+              
             </div>
           </div>
 
