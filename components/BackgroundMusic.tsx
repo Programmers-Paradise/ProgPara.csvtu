@@ -18,9 +18,13 @@ import { BG_TRACKS } from "@/data/musicData";
 
 interface BackgroundMusicProps {
   startPlay?: boolean;
+  onAudioReady?: (trigger: () => void) => void;
 }
 
-export function BackgroundMusic({ startPlay = true }: BackgroundMusicProps) {
+export function BackgroundMusic({
+  startPlay = true,
+  onAudioReady,
+}: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true); // Default to PLAY state when getting into website
@@ -29,82 +33,137 @@ export function BackgroundMusic({ startPlay = true }: BackgroundMusicProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
+  const hasStartedRef = useRef(false);
 
   const currentTrack = BG_TRACKS[currentTrackIndex];
 
+  const isMutedRef = useRef(isMuted);
+  const volumeRef = useRef(volume);
+  const isUserPausedRef = useRef(false);
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+    volumeRef.current = volume;
+  }, [isMuted, volume]);
+
   // Helper to attempt play
   const attemptPlay = useCallback(() => {
-    if (!audioRef.current) return;
+    if (!audioRef.current || isUserPausedRef.current) return;
 
-    audioRef.current.volume = isMuted ? 0 : volume;
+    const audio = audioRef.current;
+    audio.muted = isMutedRef.current;
+    audio.volume = isMutedRef.current ? 0 : volumeRef.current;
 
-    const playPromise = audioRef.current.play();
+    const playPromise = audio.play();
     if (playPromise !== undefined) {
       playPromise
         .then(() => {
           setIsPlaying(true);
           setHasStarted(true);
+          hasStartedRef.current = true;
         })
         .catch(() => {
-          // If browser blocked autoplay before user interaction, keep isPlaying=true
-          // and interaction listeners will start audio on first user touch/click/scroll
-          setIsPlaying(true);
+          if (isUserPausedRef.current) return;
+          // Fallback to muted autoplay (always allowed by browsers)
+          audio.muted = true;
+          const mutedPlayPromise = audio.play();
+          if (mutedPlayPromise !== undefined) {
+            mutedPlayPromise
+              .then(() => {
+                setIsPlaying(true);
+                setHasStarted(true);
+              })
+              .catch(() => {
+                setIsPlaying(true);
+              });
+          }
         });
     }
-  }, [isMuted, volume]);
+  }, []);
 
   // Sync volume & muted state with audio element
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = isMuted ? 0 : volume;
+      audioRef.current.muted = isMuted;
     }
   }, [volume, isMuted]);
 
   // Attempt play immediately on mount and whenever startPlay changes
   useEffect(() => {
-    attemptPlay();
+    if (!isUserPausedRef.current) {
+      attemptPlay();
+    }
   }, [startPlay, attemptPlay]);
 
-  // Auto-play on first user interaction anywhere on the page (click, tap, scroll, keydown, mousemove)
+  // Callback to unmute & ensure audio is playing on user interaction
+  const unmuteAndPlay = useCallback(() => {
+    if (!audioRef.current || isUserPausedRef.current) return;
+
+    const audio = audioRef.current;
+
+    // Safety guard: prevent double-firing play() if audio is already unmuted and actively playing
+    if (hasStartedRef.current && !audio.muted && !audio.paused) {
+      return;
+    }
+
+    audio.muted = isMutedRef.current;
+    audio.volume = isMutedRef.current ? 0 : volumeRef.current;
+
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          setIsPlaying(true);
+          setHasStarted(true);
+          hasStartedRef.current = true;
+        })
+        .catch(() => {});
+    }
+  }, []);
+
+  // Expose unmuteAndPlay to parent via onAudioReady callback
   useEffect(() => {
-    if (hasStarted) return;
+    if (onAudioReady) {
+      onAudioReady(unmuteAndPlay);
+    }
+  }, [onAudioReady, unmuteAndPlay]);
 
-    const handleFirstUserInteraction = () => {
-      if (audioRef.current) {
-        audioRef.current.volume = isMuted ? 0 : volume;
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              setIsPlaying(true);
-              setHasStarted(true);
-            })
-            .catch(() => {});
-        }
-      }
-    };
-
-    const interactionEvents = ["pointerdown", "click", "touchstart", "scroll", "keydown", "mousemove"];
+  // Seamless auto-unmute & play on ANY click/tap/key anywhere on the page.
+  // Registered only on `document` (capture phase) — window + document both
+  // firing was causing every interaction to trigger this handler twice.
+  useEffect(() => {
+    const interactionEvents = [
+      "pointerdown",
+      "click",
+      "touchstart",
+      "keydown",
+    ];
 
     interactionEvents.forEach((evt) => {
-      window.addEventListener(evt, handleFirstUserInteraction, { once: true, passive: true });
+      document.addEventListener(evt, unmuteAndPlay, { capture: true });
     });
 
     return () => {
       interactionEvents.forEach((evt) => {
-        window.removeEventListener(evt, handleFirstUserInteraction);
+        document.removeEventListener(evt, unmuteAndPlay, {
+          capture: true,
+        } as any);
       });
     };
-  }, [hasStarted, isMuted, volume]);
+  }, [unmuteAndPlay]);
 
   // Play / Pause toggle
   const togglePlay = () => {
     if (!audioRef.current) return;
 
     if (isPlaying) {
+      isUserPausedRef.current = true;
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
+      isUserPausedRef.current = false;
+      audioRef.current.muted = false;
       attemptPlay();
     }
   };
@@ -114,20 +173,24 @@ export function BackgroundMusic({ startPlay = true }: BackgroundMusicProps) {
     setIsMuted((prev) => !prev);
   };
 
-  // Next Track
+  // Next Track — a deliberate user action should always resume playback,
+  // even if the player was previously paused.
   const handleNextTrack = () => {
+    isUserPausedRef.current = false;
     const nextIdx = (currentTrackIndex + 1) % BG_TRACKS.length;
     setCurrentTrackIndex(nextIdx);
   };
 
-  // Prev Track
+  // Prev Track — same rationale as handleNextTrack
   const handlePrevTrack = () => {
+    isUserPausedRef.current = false;
     const prevIdx = (currentTrackIndex - 1 + BG_TRACKS.length) % BG_TRACKS.length;
     setCurrentTrackIndex(prevIdx);
   };
 
-  // Select Track
+  // Select Track — same rationale as handleNextTrack
   const handleSelectTrack = (index: number) => {
+    isUserPausedRef.current = false;
     setCurrentTrackIndex(index);
   };
 
@@ -150,12 +213,14 @@ export function BackgroundMusic({ startPlay = true }: BackgroundMusicProps) {
 
   return (
     <>
-      {/* Hidden Audio Element */}
+      {/* Hidden Audio Element. `autoPlay` removed — attemptPlay() already
+          handles initial playback (with muted-fallback), so keeping both
+          caused two competing play() calls on mount. */}
       <audio
         ref={audioRef}
         src={currentTrack.src}
         onEnded={handleTrackEnded}
-        preload="metadata"
+        preload="auto"
       />
 
       {/* Floating Audio Controller */}

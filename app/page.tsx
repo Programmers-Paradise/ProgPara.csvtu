@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { ZoomBackground } from "@/components/ZoomBackground";
 import { LoaderOverlay } from "@/components/LoaderOverlay";
 import { Navbar } from "@/components/Navbar";
@@ -22,6 +22,15 @@ import { BackgroundMusic } from "@/components/BackgroundMusic";
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home");
   const [loaderFinished, setLoaderFinished] = useState(false);
+  const audioTriggerRef = useRef<(() => void) | null>(null);
+
+  // Handle explicit enter click from LoaderOverlay
+  const handleLoaderEnter = () => {
+    if (audioTriggerRef.current) {
+      audioTriggerRef.current();
+    }
+    setLoaderFinished(true);
+  };
 
   // Ensure page always opens at top on load / refresh
   useEffect(() => {
@@ -44,11 +53,16 @@ export default function Home() {
       {/* Background zoom on scroll */}
       <ZoomBackground />
 
-      {/* Interactive canvas loading screen */}
-      <LoaderOverlay onEnter={() => setLoaderFinished(true)} />
+      {/* Interactive canvas loading screen with explicit Enter button */}
+      <LoaderOverlay onEnter={handleLoaderEnter} />
 
       {/* Background Calm Ambient Music Player */}
-      <BackgroundMusic startPlay={loaderFinished} />
+      <BackgroundMusic
+        startPlay={loaderFinished}
+        onAudioReady={(trigger) => {
+          audioTriggerRef.current = trigger;
+        }}
+      />
 
       {/* Floating Return to Top Button */}
       <ReturnToTop />
