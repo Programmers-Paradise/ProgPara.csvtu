@@ -17,9 +17,11 @@ import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ReturnToTop } from "@/components/ReturnToTop";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("home");
+  const [loaderFinished, setLoaderFinished] = useState(false);
 
   // Ensure page always opens at top on load / refresh
   useEffect(() => {
@@ -43,7 +45,10 @@ export default function Home() {
       <ZoomBackground />
 
       {/* Interactive canvas loading screen */}
-      <LoaderOverlay />
+      <LoaderOverlay onEnter={() => setLoaderFinished(true)} />
+
+      {/* Background Calm Ambient Music Player */}
+      <BackgroundMusic startPlay={loaderFinished} />
 
       {/* Floating Return to Top Button */}
       <ReturnToTop />

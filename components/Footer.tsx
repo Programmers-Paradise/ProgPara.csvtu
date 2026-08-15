@@ -76,7 +76,16 @@ export function Footer() {
           </div>
 
           <div className="hidden md:flex items-center gap-6 font-bold text-[11px]">
-            <span>📍 CSVTU UTD MAIN CAMPUS</span>
+            <span className="flex items-center gap-1.5">
+              <Image
+                src="/csvtu-logo.png"
+                alt="CSVTU"
+                width={16}
+                height={16}
+                className="object-contain"
+              />
+              <span>CSVTU UTD MAIN CAMPUS</span>
+            </span>
             <span>✦</span>
             <span>⚡ 50+ COMMUNITY MEMBERS</span>
             <span>✦</span>
@@ -106,12 +115,20 @@ export function Footer() {
             <DoodleTape className="absolute -top-5 left-4 z-20" />
 
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
                 <Image
                   src="/ppts.png"
                   alt="PPTS Logo"
-                  width={20}
-                  height={20}
+                  width={24}
+                  height={24}
+                  className="object-contain"
+                />
+                <span className="text-[#7C3AED] font-mono text-sm font-bold">✕</span>
+                <Image
+                  src="/csvtu-logo.png"
+                  alt="CSVTU Logo"
+                  width={32}
+                  height={32}
                   className="object-contain"
                 />
                 <span className="font-mono text-xs font-black uppercase text-[#F5F3FF] tracking-wider">
@@ -131,12 +148,32 @@ export function Footer() {
               </p>
             </div>
 
-            {/* Society Badges */}
-            <div className="flex items-center gap-2 font-mono text-[10px] text-[#A78BFA] font-bold">
-              <span className="px-2.5 py-1 rounded-md bg-[#1A1729] border border-white/10">
-                CSVTU RECOGNIZED
-              </span>
-              
+            {/* Prominent CSVTU University Affiliation Card */}
+            <div className="flex flex-col gap-2 font-mono">
+              <div className="flex items-center gap-3.5 p-3 sm:p-3.5 rounded-xl bg-[#12111A] border-2 border-[#7C3AED]/40 hover:border-[#7C3AED] transition-all shadow-[4px_4px_0px_#7C3AED]">
+                <div className="p-2 bg-[#1A1729] rounded-lg border border-white/10 shrink-0">
+                  <Image
+                    src="/csvtu-logo.png"
+                    alt="CSVTU Emblem"
+                    width={56}
+                    height={56}
+                    className="object-contain filter drop-shadow-[0_0_8px_rgba(124,58,237,0.3)]"
+                  />
+                </div>
+                <div className="flex flex-col text-left">
+                  <div className="flex items-center gap-2">
+                    <span className="text-white text-xs font-black tracking-wide uppercase">
+                      CSVTU RECOGNIZED
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded text-[9px] bg-[#7C3AED]/20 text-[#C4B5FD] font-bold">
+                      OFFICIAL
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[#9C94B8] font-medium leading-snug pt-0.5">
+                    Chhattisgarh Swami Vivekanand Technical University UTD Campus
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -268,12 +305,24 @@ export function Footer() {
 
         {/* 3. FOOTER BOTTOM COPYRIGHT BAR */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#9C94B8] pt-2">
-          <p className="font-bold uppercase tracking-wider text-center sm:text-left">
-            © 2026 PROGPARA TECHNICAL SOCIETY — CSVTU UTD
-          </p>
+          <div className="flex items-center gap-3">
+            
+            <p className="font-bold uppercase tracking-wider text-center sm:text-left">
+              © 2026 PROGPARA TECHNICAL SOCIETY — CSVTU UTD
+            </p>
+          </div>
 
           <div className="flex items-center gap-4 font-bold text-[11px] uppercase">
-            <span className="text-[#A78BFA]">CSVTU UTD Technical COUNCIL</span>
+            <span className="text-[#A78BFA] flex items-center gap-2">
+              <Image
+                src="/csvtu-logo.png"
+                alt="CSVTU"
+                width={18}
+                height={18}
+                className="object-contain"
+              />
+              CSVTU UTD TECHNICAL COUNCIL
+            </span>
             <span>•</span>
             <span className="flex items-center gap-1 text-white">
               BUILT WITH{" "}
