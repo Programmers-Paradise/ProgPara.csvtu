@@ -1,0 +1,62 @@
+[
+  {
+    "id": "csvtu-campus-hub",
+    "tag": "// UPCOMING 01",
+    "status": "IN DEVELOPMENT / Q4 2026",
+    "title": "CampusHub — CSVTU Academic & Campus OS",
+    "description": "A unified open-source campus management portal for CSVTU UTD students. Features automated attendance tracking, real-time timetable alerts, SGPA/CGPA calculator, verified PYQ archive, and digital gate-pass authorization.",
+    "tech": ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS", "Prisma"],
+    "metrics": [
+      { "label": "Target Release", "val": "Q4 2026" },
+      { "label": "Est. Capacity", "val": "5,000+ Users" },
+      { "label": "Current Phase", "val": "Alpha 0.4" }
+    ],
+    "liveUrl": "https://github.com/Programmers-Paradise/CampusHub",
+    "previewType": "dashboard"
+  },
+  {
+    "id": "ppts-ai-copilot",
+    "tag": "// UPCOMING 02",
+    "status": "RESEARCH & PROTO",
+    "title": "Paradise AI — Autonomous Campus Code Reviewer",
+    "description": "An AI-driven continuous integration assistant tailored for university coding clubs. Automatically evaluates pull requests, identifies AST security vulnerabilities, calculates algorithm space/time complexity, and suggests code optimizations.",
+    "tech": ["Python", "FastAPI", "LLMs", "LangChain", "Vector DB", "Docker"],
+    "metrics": [
+      { "label": "Target Release", "val": "Q1 2027" },
+      { "label": "Core Engine", "val": "Fine-tuned LLM" },
+      { "label": "Current Phase", "val": "Prototyping" }
+    ],
+    "liveUrl": "https://github.com/Programmers-Paradise/Paradise-AI",
+    "previewType": "analytics"
+  },
+  {
+    "id": "csvtu-code-judge",
+    "tag": "// UPCOMING 03",
+    "status": "ARCHITECTURE PHASE",
+    "title": "ByteJudge — Sandboxed Distributed Online Judge",
+    "description": "An isolated, high-throughput online code evaluation engine engineered for CSVTU intra-college coding contests. Runs user code in secure gVisor container sandboxes supporting C++, Python, Rust, Java, and Go.",
+    "tech": ["Go", "Docker", "gVisor", "Redis", "React", "gRPC"],
+    "metrics": [
+      { "label": "Target Release", "val": "Q2 2027" },
+      { "label": "Sandbox Engine", "val": "gVisor + Docker" },
+      { "label": "Current Phase", "val": "System Design" }
+    ],
+    "liveUrl": "https://github.com/Programmers-Paradise/ByteJudge",
+    "previewType": "mobile"
+  },
+  {
+    "id": "csvtu-iot-sentinel",
+    "tag": "// UPCOMING 04",
+    "status": "HARDWARE LAB / PROTOTYPE",
+    "title": "IoTSentinel — Smart Campus Environmental Mesh",
+    "description": "An open hardware wireless sensor mesh utilizing ESP32 microcontrollers and LoRaWAN protocol for real-time monitoring of campus power grids, laboratory occupancy, environmental metrics, and automated smart room climate control.",
+    "tech": ["ESP32", "C++ / Arduino", "LoRaWAN", "MQTT", "Grafana", "Rust"],
+    "metrics": [
+      { "label": "Target Release", "val": "Q3 2027" },
+      { "label": "Hardware Mesh", "val": "ESP32 + LoRa" },
+      { "label": "Current Phase", "val": "PCB Testing" }
+    ],
+    "liveUrl": "https://github.com/Programmers-Paradise/IoTSentinel",
+    "previewType": "dashboard"
+  }
+]

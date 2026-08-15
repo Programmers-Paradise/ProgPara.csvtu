@@ -233,7 +233,7 @@ export function AboutSection() {
       </div>
 
       {/* Upcoming Projects Header + Marquee */}
-      <div className="space-y-8 mt-24">
+    {/*  <div className="space-y-8 mt-24">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <h3 className="text-2xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight">
             UPCOMING PROJECTS
@@ -246,9 +246,9 @@ export function AboutSection() {
             <Sparkles className="w-4 h-4 text-white" />
           </a>
         </div>
-
+*/}
         {/* Marquee Track of Upcoming Projects */}
-        <div className="relative w-full overflow-hidden py-4">
+        {/* <div className="relative w-full overflow-hidden py-4">
           <div className="flex gap-6 animate-marquee hover:[animation-play-state:paused] w-max">
             {[...upcomingProjects, ...upcomingProjects].map((proj, idx) => (
               <div
@@ -268,7 +268,7 @@ export function AboutSection() {
           </div>
         </div>
       </div>
-
+*/}
       {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
