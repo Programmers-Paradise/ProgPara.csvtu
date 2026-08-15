@@ -78,7 +78,7 @@ export function Footer() {
           <div className="hidden md:flex items-center gap-6 font-bold text-[11px]">
             <span>📍 CSVTU UTD MAIN CAMPUS</span>
             <span>✦</span>
-            <span>⚡ 1500+ COMMUNITY MEMBERS</span>
+            <span>⚡ 50+ COMMUNITY MEMBERS</span>
             <span>✦</span>
             <span>🚀 ACTIVE STUDENT PROJECTS</span>
           </div>
@@ -273,7 +273,7 @@ export function Footer() {
           </p>
 
           <div className="flex items-center gap-4 font-bold text-[11px] uppercase">
-            <span className="text-[#A78BFA]">CSVTU Technical COUNCIL</span>
+            <span className="text-[#A78BFA]">CSVTU UTD Technical COUNCIL</span>
             <span>•</span>
             <span className="flex items-center gap-1 text-white">
               BUILT WITH{" "}

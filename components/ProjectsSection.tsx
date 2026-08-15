@@ -23,8 +23,8 @@ export function ProjectsSection() {
           </div>
 
           <h2 className="text-2.5xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[0.88] text-[#F5F3FF] mb-4 sm:mb-6 font-sans">
-            BUILDING FOR <br />
-            <span className="text-purple-gradient">CAMPUS</span>
+            Projects To <br />
+            <span className="text-purple-gradient">Showcase</span>
           </h2>
 
           <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-3.5 sm:p-4 rounded-xl border border-[#7C3AED]/40 relative">

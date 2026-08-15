@@ -176,7 +176,8 @@ export function YouTubeSection() {
             <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-3.5 sm:p-4 rounded-xl border border-[#7C3AED]/40">
               EXPLORE TECH TALKS, SENIOR PODCASTS, EVENT RECAPS &amp; CAMPUS STORIES FROM PROGPARA TECHNICAL SOCIETY.
               <br />
-              <span className="text-[#A78BFA] font-bold block mt-1">Official YouTube: @ProgrammersParadiseTechSociety</span>
+              <span className="text-[#A78BFA] font-bold block mt-1">Official YouTube: @
+Programmers&apos; Paradise</span>
             </p>
           </div>
 

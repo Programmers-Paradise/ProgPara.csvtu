@@ -36,11 +36,11 @@
       "HuggingFace",
       "NumPy"
     ],
-    "meetingSchedule": "Every Sunday @ 3:00 PM (AI Research Lab)",
+     "meetingSchedule": "",
     "stats": {
-      "membersCount": 45,
-      "activeProjects": 7,
-      "workshops": 16,
+      "membersCount": 10,
+      "activeProjects": 3,
+      "workshops-taken": 13,
       "rankOrMetric": "99.4% Accuracy"
     },
     "lead": {
@@ -79,30 +79,11 @@
     ],
     "activeProjectsList": [
       {
-        "title": "Annie (Rust k-NN Search Engine)",
-        "desc": "Lightning-fast Rust-powered k-NN library with SIMD & GPU acceleration for Python",
-        "status": "OPEN SOURCE"
-      },
-      {
-        "title": "DsKit (Ak-dskit ML Framework)",
-        "desc": "Comprehensive Python wrapper for 1-line ML pipelines, AutoML & SHAP explainability",
-        "status": "OPEN SOURCE"
-      },
-      {
-        "title": "AI Automated Code Judge",
-        "desc": "Automated test-case evaluation engine for contests",
-        "status": "STAGING"
-      },
-      {
-        "title": "CSVTU Smart Query Agent",
-        "desc": "Retrieval Augmented Generation (RAG) university assistant",
-        "status": "PRODUCTION"
-      },
-      {
-        "title": "Facial Invigilation System",
-        "desc": "Edge AI computer vision for exam authentication",
-        "status": "DEVELOPMENT"
+        "title": "",
+        "desc": "",
+        "status": ""
       }
+     
     ],
     "terminalSnippet": {
       "header": "GNOSVIA MODEL EVALUATION",
@@ -153,12 +134,12 @@
       "MQTT",
       "Python"
     ],
-    "meetingSchedule": "Every Saturday @ 4:00 PM (Robotics & IoT Workshop)",
+    "meetingSchedule": "",
     "stats": {
-      "membersCount": 38,
+      "membersCount": 23,
       "activeProjects": 6,
-      "workshops": 14,
-      "rankOrMetric": "100+ Hardware Builds"
+      "workshops": 8,
+      "rankOrMetric": "10+ Hardware Builds"
     },
     "lead": {
       "name": "MANOJ KUMAR SINHA",
@@ -192,30 +173,16 @@
     "members": [],
     "upcomingEvents": [
       {
-        "title": "ESP32 IoT Home Automation Sprint",
-        "date": "Aug 26, 2026",
-        "type": "Hardware Sprint"
-      },
-      {
-        "title": "KiCad PCB Design & Soldering Workshop",
-        "date": "Sep 15, 2026",
-        "type": "Workshop"
+        "title": "",
+        "date": "",
+        "type": ""
       }
     ],
     "activeProjectsList": [
+     
       {
-        "title": "Smart Campus Energy Monitor",
-        "desc": "ESP32 MQTT current sensor array for labs",
-        "status": "PRODUCTION"
-      },
-      {
-        "title": "Autonomous Line Follower Rover",
-        "desc": "PID controlled dual-motor robot platform",
-        "status": "STAGING"
-      },
-      {
-        "title": "Campus Laundry IoT Monitor",
-        "desc": "Hardware sensor nodes for machine cycle monitoring",
+        "title": "Campus Delivery Robot",
+        "desc": "Autonomous robot for on-campus package delivery",
         "status": "LIVE"
       }
     ],
@@ -268,12 +235,11 @@
       "Rust",
       "Kali Linux"
     ],
-    "meetingSchedule": "Every Wednesday @ 5:30 PM (Cyber & Web3 Lab)",
+    "meetingSchedule": "",
     "stats": {
-      "membersCount": 32,
-      "activeProjects": 5,
-      "workshops": 15,
-      "rankOrMetric": "Top 10 CTF Teams"
+      "membersCount":6,
+      "activeProjects": 1,
+      "workshops": 4
     },
     "lead": {
       "name": "SHUBHANKIT RANJAN",
@@ -296,32 +262,13 @@
     "members": [],
     "upcomingEvents": [
       {
-        "title": "CSVTU AEGIS Intra-College CTF 2026",
-        "date": "Aug 28, 2026",
-        "type": "CTF Competition"
-      },
-      {
-        "title": "Smart Contract Vulnerability & Audit Masterclass",
-        "date": "Sep 18, 2026",
-        "type": "Workshop"
+        "title": "",
+        "date": "",
+        "type": ""
       }
     ],
     "activeProjectsList": [
-      {
-        "title": "Campus Web Vulnerability Scanner",
-        "desc": "Automated security audit bot for CSVTU subdomains",
-        "status": "ACTIVE"
-      },
-      {
-        "title": "AEGIS CTF Platform",
-        "desc": "Internal Capture The Flag challenge portal",
-        "status": "PRODUCTION"
-      },
-      {
-        "title": "DeFi Smart Contract Auditor",
-        "desc": "Automated static analysis for Solidity bytecode",
-        "status": "STAGING"
-      }
+     
     ],
     "terminalSnippet": {
       "header": "AEGIS SECURITY AUDIT STREAM",
@@ -370,12 +317,12 @@
       "Dynamic Programming",
       "Segment Trees"
     ],
-    "meetingSchedule": "Every Sunday @ 10:00 AM (Algorithm Arena)",
+    "meetingSchedule": "",
     "stats": {
-      "membersCount": 40,
-      "activeProjects": 3,
-      "workshops": 18,
-      "rankOrMetric": "ICPC Regionalists"
+      "membersCount": 5,
+      "monthlyContests": 2,
+      "workshops": 4,
+      "rankOrMetric": ""
     },
     "lead": {
       "name": "ANSH TAYAL",
@@ -474,12 +421,12 @@
       "Docker",
       "Node.js"
     ],
-    "meetingSchedule": "Every Thursday @ 4:30 PM (Open Source Studio)",
+    "meetingSchedule": "",
     "stats": {
-      "membersCount": 35,
-      "activeProjects": 8,
-      "workshops": 15,
-      "rankOrMetric": "500+ Open Source PRs"
+      "membersCount": 0,
+      "activeProjects": 2,
+      "workshops": 2,
+      "rankOrMetric": "Overall 260k+ downloads on PyPI"
     },
     "lead": {
       "name": "",
@@ -488,33 +435,10 @@
     },
     "members": [],
     "upcomingEvents": [
-      {
-        "title": "Git & GitHub Open Source Bootcamp",
-        "date": "Aug 22, 2026",
-        "type": "Workshop"
-      },
-      {
-        "title": "Hacktoberfest & GSoC Prep Sprint",
-        "date": "Sep 12, 2026",
-        "type": "Sprint"
-      }
+    
     ],
     "activeProjectsList": [
-      {
-        "title": "PPTS Community Repositories",
-        "desc": "Unified open-source library and developer packages",
-        "status": "PRODUCTION"
-      },
-      {
-        "title": "Open Source Contributor Dashboard",
-        "desc": "Automated GitHub PR tracker for student contributions",
-        "status": "DEVELOPMENT"
-      },
-      {
-        "title": "CSVTU Open SDK",
-        "desc": "Developer SDK for university APIs and campus tools",
-        "status": "LIVE"
-      }
+      
     ],
     "terminalSnippet": {
       "header": "MATRIX OPEN SOURCE BUILD STREAM",
