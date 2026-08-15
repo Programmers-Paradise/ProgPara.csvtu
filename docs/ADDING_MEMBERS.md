@@ -13,6 +13,7 @@ You do **NOT** need to edit any TypeScript (`.ts` / `.tsx`) files to manage team
 3. 📁 **[`data/events.json`](file:///c:/folder/ppts-website/data/events.json)** — Events Organized Timeline & Live Countdown Timer Configuration
 4. 📁 **[`data/gallery.json`](file:///c:/folder/ppts-website/data/gallery.json)** — Event Photos, Hackathons, Blueprints, Workshops, and Expo Case Studies
 5. 📁 **[`data/faculty.json`](file:///c:/folder/ppts-website/data/faculty.json)** — Faculty Incharges, Mentors, and HOD / Director Advisors
+6. 📁 **[`data/projects.json`](file:///c:/folder/ppts-website/data/projects.json)** — Featured Open Source & Campus Software Projects (e.g. Annie, DsKit)
 
 ---
 

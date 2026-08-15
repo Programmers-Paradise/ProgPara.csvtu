@@ -79,6 +79,16 @@
     ],
     "activeProjectsList": [
       {
+        "title": "Annie (Rust k-NN Search Engine)",
+        "desc": "Lightning-fast Rust-powered k-NN library with SIMD & GPU acceleration for Python",
+        "status": "OPEN SOURCE"
+      },
+      {
+        "title": "DsKit (Ak-dskit ML Framework)",
+        "desc": "Comprehensive Python wrapper for 1-line ML pipelines, AutoML & SHAP explainability",
+        "status": "OPEN SOURCE"
+      },
+      {
         "title": "AI Automated Code Judge",
         "desc": "Automated test-case evaluation engine for contests",
         "status": "STAGING"

@@ -62,6 +62,14 @@ const aboutCards = [
 
 const upcomingProjects = [
   {
+    title: "Annie — Rust k-NN Search Engine",
+    desc: "Lightning-fast Rust-powered k-NN library for Python with SIMD & GPU acceleration.",
+  },
+  {
+    title: "DsKit — Unified ML & Data Science Library",
+    desc: "Comprehensive Python wrapper (Ak-dskit) for 1-line ML pipelines, AutoML & SHAP.",
+  },
+  {
     title: "AI Automated Code Judge System",
     desc: "Automated test-case evaluation & plagiarism engine for university programming contests.",
   },
