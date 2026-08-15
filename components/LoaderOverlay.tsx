@@ -41,7 +41,10 @@ export function LoaderOverlay({ onEnter }: LoaderOverlayProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0A0F] transition-all duration-500 ${
+      onClick={() => {
+        if (onEnter) onEnter();
+      }}
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0A0F] transition-all duration-500 cursor-pointer ${
         progress >= 100 ? "opacity-0 pointer-events-none scale-105" : "opacity-100"
       }`}
     >

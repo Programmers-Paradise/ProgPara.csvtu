@@ -20,10 +20,10 @@ interface BackgroundMusicProps {
   startPlay?: boolean;
 }
 
-export function BackgroundMusic({ startPlay = false }: BackgroundMusicProps) {
+export function BackgroundMusic({ startPlay = true }: BackgroundMusicProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true); // Default to PLAY state when getting into website
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.2); // Low sound & calm (20% default)
   const [isExpanded, setIsExpanded] = useState(false);
@@ -46,8 +46,9 @@ export function BackgroundMusic({ startPlay = false }: BackgroundMusicProps) {
           setHasStarted(true);
         })
         .catch(() => {
-          // Autoplay blocked by browser policy until user gesture
-          setIsPlaying(false);
+          // If browser blocked autoplay before user interaction, keep isPlaying=true
+          // and interaction listeners will start audio on first user touch/click/scroll
+          setIsPlaying(true);
         });
     }
   }, [isMuted, volume]);
@@ -59,31 +60,42 @@ export function BackgroundMusic({ startPlay = false }: BackgroundMusicProps) {
     }
   }, [volume, isMuted]);
 
-  // Handle startPlay prop from LoaderOverlay completion
+  // Attempt play immediately on mount and whenever startPlay changes
   useEffect(() => {
-    if (startPlay && !hasStarted) {
-      attemptPlay();
-    }
-  }, [startPlay, hasStarted, attemptPlay]);
+    attemptPlay();
+  }, [startPlay, attemptPlay]);
 
-  // Fallback: If autoplay was blocked, attempt play on first user interaction anywhere on document
+  // Auto-play on first user interaction anywhere on the page (click, tap, scroll, keydown, mousemove)
   useEffect(() => {
-    if (!startPlay || hasStarted) return;
+    if (hasStarted) return;
 
     const handleFirstUserInteraction = () => {
-      if (!hasStarted) {
-        attemptPlay();
+      if (audioRef.current) {
+        audioRef.current.volume = isMuted ? 0 : volume;
+        const playPromise = audioRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              setIsPlaying(true);
+              setHasStarted(true);
+            })
+            .catch(() => {});
+        }
       }
     };
 
-    window.addEventListener("pointerdown", handleFirstUserInteraction, { once: true });
-    window.addEventListener("keydown", handleFirstUserInteraction, { once: true });
+    const interactionEvents = ["pointerdown", "click", "touchstart", "scroll", "keydown", "mousemove"];
+
+    interactionEvents.forEach((evt) => {
+      window.addEventListener(evt, handleFirstUserInteraction, { once: true, passive: true });
+    });
 
     return () => {
-      window.removeEventListener("pointerdown", handleFirstUserInteraction);
-      window.removeEventListener("keydown", handleFirstUserInteraction);
+      interactionEvents.forEach((evt) => {
+        window.removeEventListener(evt, handleFirstUserInteraction);
+      });
     };
-  }, [startPlay, hasStarted, attemptPlay]);
+  }, [hasStarted, isMuted, volume]);
 
   // Play / Pause toggle
   const togglePlay = () => {
