@@ -45,7 +45,7 @@ export function ClickStack({ items }: ClickStackProps) {
         return [...rest, first];
       });
       setSwipingCardId(null);
-    }, 300);
+    }, 280);
   };
 
   const handleCyclePrev = () => {
@@ -62,53 +62,53 @@ export function ClickStack({ items }: ClickStackProps) {
         return [last, ...rest];
       });
       setSwipingCardId(null);
-    }, 300);
+    }, 280);
   };
 
   const activeCard = stack[0];
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <div className="w-full flex flex-col items-center px-1 sm:px-0">
       {/* Controls Header */}
-      <div className="w-full flex items-center justify-between mb-6 bg-[#12111A] border-2 border-[#7C3AED]/40 p-4 rounded-2xl shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#1A1729] border border-[#7C3AED]/50 flex items-center justify-center text-[#A78BFA]">
-            <Layers className="w-5 h-5 animate-pulse" />
+      <div className="w-full flex flex-wrap sm:flex-nowrap items-center justify-between mb-4 sm:mb-6 bg-[#12111A] border-2 border-[#7C3AED]/40 p-3 sm:p-4 rounded-2xl shadow-sm gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1A1729] border border-[#7C3AED]/50 flex items-center justify-center text-[#A78BFA] shrink-0">
+            <Layers className="w-4 h-4 sm:w-5 sm:h-5 animate-pulse" />
           </div>
           <div>
-            <p className="font-mono text-xs font-black text-[#F5F3FF] uppercase tracking-wider flex items-center gap-2">
-              Project CARDs  <span className="text-[10px] text-[#A78BFA] bg-[#7C3AED]/20 px-2 py-0.5 rounded-md border border-[#7C3AED]/40 font-bold">CLICK CARD TO TOSS & FOLD</span>
+            <p className="font-mono text-[11px] sm:text-xs font-black text-[#F5F3FF] uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
+              CLICK STACK <span className="text-[9px] sm:text-[10px] text-[#A78BFA] bg-[#7C3AED]/20 px-1.5 py-0.5 rounded-md border border-[#7C3AED]/40 font-bold">SWIPE CARD</span>
             </p>
-            <p className="font-mono text-[10px] text-[#9C94B8]">
-              Project {items.findIndex((i) => i.id === activeCard.id) + 1} of {items.length} • Click top card to cycle stack
+            <p className="font-mono text-[9px] sm:text-[10px] text-[#9C94B8]">
+              Project {items.findIndex((i) => i.id === activeCard.id) + 1} of {items.length} • Tap top card to cycle
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 ml-auto">
           <button
             onClick={handleCyclePrev}
             disabled={!!swipingCardId}
-            className="w-10 h-10 rounded-xl bg-[#1A1729] border-2 border-[#7C3AED] text-[#F5F3FF] flex items-center justify-center hover:bg-[#7C3AED] transition-all cursor-pointer shadow-[2px_2px_0px_#7C3AED] active:translate-y-0.5 disabled:opacity-50"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#1A1729] border-2 border-[#7C3AED] text-[#F5F3FF] flex items-center justify-center hover:bg-[#7C3AED] transition-all cursor-pointer shadow-[2px_2px_0px_#7C3AED] active:translate-y-0.5 disabled:opacity-50"
             title="Cycle Previous"
             aria-label="Cycle Previous"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
           <button
             onClick={handleCycleNext}
             disabled={!!swipingCardId}
-            className="w-10 h-10 rounded-xl bg-[#1A1729] border-2 border-[#7C3AED] text-[#F5F3FF] flex items-center justify-center hover:bg-[#7C3AED] transition-all cursor-pointer shadow-[2px_2px_0px_#7C3AED] active:translate-y-0.5 disabled:opacity-50"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#1A1729] border-2 border-[#7C3AED] text-[#F5F3FF] flex items-center justify-center hover:bg-[#7C3AED] transition-all cursor-pointer shadow-[2px_2px_0px_#7C3AED] active:translate-y-0.5 disabled:opacity-50"
             title="Cycle Next"
             aria-label="Cycle Next"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
       </div>
 
-      {/* Stack Container - Unclipped height with overflow-visible */}
-      <div className="relative w-full min-h-[660px] sm:min-h-[580px] pb-12 flex justify-center items-start py-4 overflow-visible">
+      {/* Stack Container - Fluid responsive height */}
+      <div className="relative w-full min-h-[480px] sm:min-h-[540px] md:min-h-[580px] pb-6 sm:pb-12 flex justify-center items-start py-2 sm:py-4 overflow-visible">
         {stack.slice(0, 4).map((project, index) => {
           const isTop = index === 0;
           const isSwiping = project.id === swipingCardId;
@@ -119,9 +119,9 @@ export function ClickStack({ items }: ClickStackProps) {
 
           // Prominent fan-tilted angles and offset positions for stacked cards
           const scale = effectiveIndex === 0 ? 1 : effectiveIndex === 1 ? 0.96 : effectiveIndex === 2 ? 0.92 : 0.87;
-          const translateY = effectiveIndex === 0 ? 0 : effectiveIndex === 1 ? 20 : effectiveIndex === 2 ? 38 : 54;
-          const translateX = effectiveIndex === 0 ? 0 : effectiveIndex === 1 ? -12 : effectiveIndex === 2 ? 14 : -18;
-          const rotation = effectiveIndex === 0 ? 0 : effectiveIndex === 1 ? -5.5 : effectiveIndex === 2 ? 6.5 : -9;
+          const translateY = effectiveIndex === 0 ? 0 : effectiveIndex === 1 ? 16 : effectiveIndex === 2 ? 32 : 46;
+          const translateX = effectiveIndex === 0 ? 0 : effectiveIndex === 1 ? -6 : effectiveIndex === 2 ? 8 : -10;
+          const rotation = effectiveIndex === 0 ? 0 : effectiveIndex === 1 ? -4 : effectiveIndex === 2 ? 4.5 : -6;
           const zIndex = isSwiping ? 50 : 40 - effectiveIndex;
           const opacity = effectiveIndex === 0 ? 1 : effectiveIndex === 1 ? 0.9 : effectiveIndex === 2 ? 0.75 : 0.5;
 
@@ -132,9 +132,9 @@ export function ClickStack({ items }: ClickStackProps) {
               whileHover={
                 isTop && !swipingCardId
                   ? {
-                      y: -8,
-                      scale: 1.015,
-                      rotate: -1.5,
+                      y: -6,
+                      scale: 1.01,
+                      rotate: -1,
                       transition: { duration: 0.15 },
                     }
                   : undefined
@@ -142,8 +142,8 @@ export function ClickStack({ items }: ClickStackProps) {
               whileTap={
                 isTop && !swipingCardId
                   ? {
-                      scale: 0.96,
-                      rotate: 3,
+                      scale: 0.97,
+                      rotate: 2,
                       transition: { duration: 0.1 },
                     }
                   : undefined
@@ -151,8 +151,8 @@ export function ClickStack({ items }: ClickStackProps) {
               animate={
                 isSwiping
                   ? {
-                      x: swipeDirection === "right" ? 440 : -440,
-                      rotate: swipeDirection === "right" ? 24 : -24,
+                      x: swipeDirection === "right" ? 380 : -380,
+                      rotate: swipeDirection === "right" ? 20 : -20,
                       opacity: 0,
                       scale: 0.9,
                     }
@@ -167,75 +167,76 @@ export function ClickStack({ items }: ClickStackProps) {
               transition={
                 isSwiping
                   ? {
-                      duration: 0.3,
+                      duration: 0.28,
                       ease: [0.32, 0, 0.67, 0],
                     }
                   : {
                       type: "spring",
-                      stiffness: 280,
-                      damping: 22,
+                      stiffness: 300,
+                      damping: 24,
                     }
               }
               style={{
                 zIndex,
                 transformOrigin: "center top",
               }}
-              className={`absolute top-0 w-full max-w-[960px] cartoon-box flex flex-col justify-between bg-[#12111A] border-2 border-[#7C3AED] rounded-3xl p-6 sm:p-9 shadow-[8px_8px_0px_#7C3AED] transition-shadow duration-300 ${
+              className={`absolute top-0 w-full max-w-[960px] cartoon-box flex flex-col justify-between bg-[#12111A] border-2 border-[#7C3AED] rounded-2xl sm:rounded-3xl p-4 sm:p-7 md:p-8 shadow-[5px_5px_0px_#7C3AED] sm:shadow-[8px_8px_0px_#7C3AED] transition-shadow duration-300 ${
                 isTop && !swipingCardId
-                  ? "cursor-pointer hover:border-[#A78BFA] hover:shadow-[12px_12px_0px_#A78BFA]"
+                  ? "cursor-pointer hover:border-[#A78BFA] hover:shadow-[8px_8px_0px_#A78BFA] sm:hover:shadow-[12px_12px_0px_#A78BFA]"
                   : "pointer-events-none select-none"
               }`}
             >
               {isTop && !swipingCardId && (
                 <>
-                  <DoodleTape className="absolute -top-3 left-10 z-30 hidden sm:block scale-90" />
+                  <DoodleTape className="absolute -top-3 left-6 sm:left-10 z-30 hidden sm:block scale-90" />
                   
-                  {/* Floating Action Badge */}
-                  <div className="absolute top-4 right-6 sm:right-16 z-30 bg-[#7C3AED] text-[#F5F3FF] font-mono text-[10px] font-black uppercase px-3 py-1 rounded-xl flex items-center gap-1.5 shadow-[2px_2px_0px_#A78BFA]">
-                    <RefreshCw className="w-3 h-3 animate-spin" style={{ animationDuration: "5s" }} />
-                    CLICK TO SWIPE CARD 🚀
+                  {/* Floating Action Badge - Compact on Mobile */}
+                  <div className="absolute top-3 right-3 sm:top-4 sm:right-12 z-30 bg-[#7C3AED] text-[#F5F3FF] font-mono text-[9px] sm:text-[10px] font-black uppercase px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg sm:rounded-xl flex items-center gap-1 sm:gap-1.5 shadow-[2px_2px_0px_#A78BFA]">
+                    <RefreshCw className="w-2.5 h-2.5 sm:w-3 sm:h-3 animate-spin" style={{ animationDuration: "5s" }} />
+                    <span className="hidden sm:inline">CLICK TO SWIPE CARD 🚀</span>
+                    <span className="sm:hidden">SWIPE 🚀</span>
                   </div>
                 </>
               )}
 
               <div>
                 {/* Header Dots & Status */}
-                <div className="flex items-center justify-between border-b-2 border-dashed border-[#7C3AED]/30 pb-4 mb-5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                    <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                    <span className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                    <span className="ml-3 font-mono text-[11px] sm:text-xs font-black text-[#A78BFA] tracking-widest flex items-center gap-1.5">
-                      <CodeBracketsIcon className="w-4 h-4 text-[#C4B5FD]" />
+                <div className="flex items-center justify-between border-b-2 border-dashed border-[#7C3AED]/30 pb-2.5 sm:pb-4 mb-3 sm:mb-5">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FF5F56]" />
+                    <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#FFBD2E]" />
+                    <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27C93F]" />
+                    <span className="ml-1.5 sm:ml-3 font-mono text-[10px] sm:text-xs font-black text-[#A78BFA] tracking-wider flex items-center gap-1">
+                      <CodeBracketsIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C4B5FD]" />
                       {project.tag}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 pr-28 sm:pr-0">
-                    <span className="sticker-tag text-[10px] uppercase font-bold">
+                  <div className="flex items-center gap-2 pr-16 sm:pr-0">
+                    <span className="sticker-tag text-[9px] sm:text-[10px] uppercase font-bold px-2 py-0.5">
                       {project.status}
                     </span>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-2xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight mb-2">
+                <h3 className="text-lg sm:text-3xl md:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight mb-1.5 sm:mb-2 line-clamp-2">
                   {project.title}
                 </h3>
 
                 {/* Accent Underline */}
-                <div className="w-20 sm:w-24 h-1.5 bg-gradient-to-r from-[#A78BFA] to-[#7C6FE0] rounded-full mb-4 sm:mb-6 shadow-[0_0_10px_rgba(167,139,250,0.5)]" />
+                <div className="w-14 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-[#A78BFA] to-[#7C6FE0] rounded-full mb-3 sm:mb-5 shadow-[0_0_10px_rgba(167,139,250,0.5)]" />
 
                 {/* Description */}
-                <p className="text-xs sm:text-base text-[#9C94B8] font-medium leading-relaxed mb-6">
+                <p className="text-[11px] sm:text-sm md:text-base text-[#9C94B8] font-medium leading-normal sm:leading-relaxed mb-3 sm:mb-5 line-clamp-3 sm:line-clamp-none">
                   {project.description}
                 </p>
 
                 {/* Tech Badges */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6">
+                <div className="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-5">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="bg-[#1A1729] border-2 border-[#7C3AED]/50 px-3 py-1 rounded-xl font-mono text-[10px] font-black text-[#C4B5FD] uppercase shadow-sm"
+                      className="bg-[#1A1729] border border-[#7C3AED]/50 sm:border-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-lg sm:rounded-xl font-mono text-[9px] sm:text-[10px] font-black text-[#C4B5FD] uppercase shadow-sm"
                     >
                       {t}
                     </span>
@@ -243,13 +244,13 @@ export function ClickStack({ items }: ClickStackProps) {
                 </div>
 
                 {/* Metrics Grid */}
-                <div className="grid grid-cols-3 gap-3 mb-6 bg-[#0A0A0F] border-2 border-[#7C3AED]/40 p-4 rounded-2xl">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-3 mb-3 sm:mb-5 bg-[#0A0A0F] border border-[#7C3AED]/40 sm:border-2 p-2.5 sm:p-4 rounded-xl sm:rounded-2xl">
                   {project.metrics.map((m) => (
                     <div key={m.label} className="text-center">
-                      <p className="text-lg sm:text-2xl font-black text-[#C4B5FD] font-mono drop-shadow-[0_0_8px_rgba(196,181,253,0.4)]">
+                      <p className="text-sm sm:text-xl md:text-2xl font-black text-[#C4B5FD] font-mono drop-shadow-[0_0_8px_rgba(196,181,253,0.4)]">
                         {m.val}
                       </p>
-                      <p className="text-[10px] sm:text-[11px] text-[#9C94B8] font-mono uppercase tracking-wider font-bold truncate">
+                      <p className="text-[8px] sm:text-[10px] md:text-[11px] text-[#9C94B8] font-mono uppercase tracking-wider font-bold truncate">
                         {m.label}
                       </p>
                     </div>
@@ -258,10 +259,10 @@ export function ClickStack({ items }: ClickStackProps) {
               </div>
 
               {/* Action Bar */}
-              <div className="pt-4 border-t-2 border-[#7C3AED]/30 flex items-center justify-between">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#9C94B8] font-bold">
-                  <ShieldCheck className="w-4.5 h-4.5 text-[#A78BFA]" />
-                  <span>VERIFIED BUILD • CLICK TO SWIPE</span>
+              <div className="pt-2.5 sm:pt-4 border-t-2 border-[#7C3AED]/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-0">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-xs text-[#9C94B8] font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-[#A78BFA] shrink-0" />
+                  <span>VERIFIED BUILD • TAP CARD TO SWIPE</span>
                 </div>
 
                 {project.liveUrl && project.liveUrl !== "#" ? (
@@ -270,20 +271,20 @@ export function ClickStack({ items }: ClickStackProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="btn-glow px-5 py-2.5 rounded-xl text-[#F5F3FF] font-mono text-xs font-black uppercase flex items-center gap-2 transition-transform hover:scale-105 shadow-[3px_3px_0px_#7C3AED]"
+                    className="btn-glow px-4 py-1.5 sm:px-5 sm:py-2.5 rounded-xl text-[#F5F3FF] font-mono text-[11px] sm:text-xs font-black uppercase flex items-center justify-center gap-2 transition-transform hover:scale-105 shadow-[2px_2px_0px_#7C3AED] sm:shadow-[3px_3px_0px_#7C3AED]"
                   >
                     {isGitHub ? (
                       <>
-                        <GithubIcon className="w-4 h-4" /> REPOSITORY
+                        <GithubIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> REPOSITORY
                       </>
                     ) : (
                       <>
-                        <ExternalLink className="w-4 h-4" /> DEMO PLATFORM
+                        <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> DEMO PLATFORM
                       </>
                     )}
                   </a>
                 ) : (
-                  <span className="px-3.5 py-1.5 bg-[#1A1729] text-[#9C94B8] rounded-xl border border-[#7C3AED]/40 font-mono text-[10px] uppercase font-bold cursor-not-allowed opacity-80">
+                  <span className="px-3 py-1 bg-[#1A1729] text-[#9C94B8] rounded-xl border border-[#7C3AED]/40 font-mono text-[9px] sm:text-[10px] uppercase font-bold text-center cursor-not-allowed opacity-80">
                     DEMO COMING SOON
                   </span>
                 )}
@@ -294,7 +295,7 @@ export function ClickStack({ items }: ClickStackProps) {
       </div>
 
       {/* Pagination Dots */}
-      <div className="flex items-center gap-2 mt-8">
+      <div className="flex items-center gap-1.5 sm:gap-2 mt-4 sm:mt-8">
         {items.map((item, idx) => {
           const isActive = item.id === activeCard.id;
           return (
@@ -312,13 +313,13 @@ export function ClickStack({ items }: ClickStackProps) {
                       ...prev.slice(0, itemIndex),
                     ]);
                     setSwipingCardId(null);
-                  }, 300);
+                  }, 280);
                 }
               }}
-              className={`h-3 rounded-full transition-all cursor-pointer ${
+              className={`h-2.5 sm:h-3 rounded-full transition-all cursor-pointer ${
                 isActive
-                  ? "bg-[#A78BFA] w-8 shadow-[0_0_10px_rgba(167,139,250,0.8)]"
-                  : "bg-[#7C3AED]/40 w-3 hover:bg-[#7C3AED]"
+                  ? "bg-[#A78BFA] w-6 sm:w-8 shadow-[0_0_10px_rgba(167,139,250,0.8)]"
+                  : "bg-[#7C3AED]/40 w-2.5 sm:w-3 hover:bg-[#7C3AED]"
               }`}
               aria-label={`Jump to project ${idx + 1}`}
             />
