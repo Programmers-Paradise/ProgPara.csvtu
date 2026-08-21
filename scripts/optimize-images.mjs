@@ -4,11 +4,11 @@ import sharp from 'sharp';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
-// Configuration bounds
+// Configuration bounds for optimal web load speed
 const CONFIG = {
-  gallery: { maxWidth: 1920, maxHeight: 1920, quality: 82, maxSizeBytes: 300 * 1024 },
-  members: { maxWidth: 800, maxHeight: 800, quality: 82, maxSizeBytes: 200 * 1024 },
-  general: { maxWidth: 1920, maxHeight: 1920, quality: 82, maxSizeBytes: 400 * 1024 },
+  gallery: { maxWidth: 1200, maxHeight: 1200, quality: 75, maxSizeBytes: 120 * 1024 },
+  members: { maxWidth: 600, maxHeight: 600, quality: 75, maxSizeBytes: 80 * 1024 },
+  general: { maxWidth: 1200, maxHeight: 1200, quality: 75, maxSizeBytes: 150 * 1024 },
 };
 
 function getCategory(filePath) {

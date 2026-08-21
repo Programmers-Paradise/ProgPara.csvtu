@@ -48,6 +48,18 @@ export function HeroSection() {
     return () => clearInterval(timer);
   }, [slideshowItems.length]);
 
+  // Preload all gallery slideshow images into browser cache immediately on mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      slideshowItems.forEach((item) => {
+        if (item.type === "image" && item.image) {
+          const img = new window.Image();
+          img.src = item.image;
+        }
+      });
+    }
+  }, []);
+
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       const { innerWidth, innerHeight } = window;
@@ -314,6 +326,9 @@ export function HeroSection() {
                         className="w-full flex flex-col items-center justify-center h-full"
                       >
                         <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border-2 border-[#7C3AED]/70 shadow-[0_0_20px_rgba(124,58,237,0.4)] bg-[#1A1729]">
+                          {/* Animated Shimmer Background Placeholder during image fetch */}
+                          <div className="absolute inset-0 bg-gradient-to-r from-[#1A1729] via-[#231F38] to-[#1A1729] animate-pulse" />
+
                           <Image
                             src={slideshowItems[currentSlideIndex].image!}
                             alt={
@@ -321,8 +336,9 @@ export function HeroSection() {
                               "PPTS Gallery"
                             }
                             fill
-                            sizes="(max-width: 640px) 220px, 300px"
-                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                            priority={currentSlideIndex <= 3}
+                            sizes="(max-width: 640px) 240px, 340px"
+                            className="object-cover transition-transform duration-700 group-hover:scale-105 relative z-0"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]/90 via-transparent to-transparent" />
 
