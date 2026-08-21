@@ -44,9 +44,7 @@ export function PPTSLogoAnimation({
       className={`ppts-glow select-none ${className}`}
       initial={mode === "loader" ? { opacity: 0, scale: 0.94 } : { opacity: 1 }}
       animate={
-        mode === "loader"
-          ? { opacity: 1, scale: 1 }
-          : { opacity: 1, scale: 1 }
+        mode === "loader" ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }
       }
       transition={{
         opacity: {
@@ -64,7 +62,14 @@ export function PPTSLogoAnimation({
       aria-label="PPTS"
     >
       <defs>
-        <linearGradient id="ppts-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={VIEW_W} y2="0">
+        <linearGradient
+          id="ppts-grad"
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2={VIEW_W}
+          y2="0"
+        >
           <stop offset="0%" stopColor="#a78bfa" />
           <stop offset="28%" stopColor="#c4b5fd" />
           <stop offset="52%" stopColor="#8fb4ff" />
@@ -149,7 +154,6 @@ export function PPTSLogoAnimation({
         PPTS
       </text>
 
-      {/* Subtle Hidden Watermark */}
       <text
         x="980"
         y="312"

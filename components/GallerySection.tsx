@@ -47,8 +47,10 @@ import galleryJson from "@/data/gallery.json";
 
 export const galleryPhotos: GalleryPhoto[] = galleryJson as GalleryPhoto[];
 
-const categories = ["ALL", ...Array.from(new Set(galleryPhotos.map((p) => p.category || "PPTS CLUB")))];
-
+const categories = [
+  "ALL",
+  ...Array.from(new Set(galleryPhotos.map((p) => p.category || "PPTS CLUB"))),
+];
 
 export function GallerySection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
@@ -60,7 +62,9 @@ export function GallerySection() {
   const filteredPhotos =
     selectedCategory === "ALL"
       ? galleryPhotos
-      : galleryPhotos.filter((photo) => (photo.category || "PPTS CLUB") === selectedCategory);
+      : galleryPhotos.filter(
+          (photo) => (photo.category || "PPTS CLUB") === selectedCategory,
+        );
 
   useEffect(() => {
     setVisibleCount(6);
@@ -84,7 +88,8 @@ export function GallerySection() {
   const handlePrevPhoto = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
     if (currentPhotoIndex !== -1) {
-      const prevIdx = (currentPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+      const prevIdx =
+        (currentPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
       setSelectedPhoto(filteredPhotos[prevIdx]);
     }
   };
@@ -106,7 +111,10 @@ export function GallerySection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedPhoto, currentPhotoIndex, filteredPhotos]);
 
-  const getDummyPosClass = (pos?: string, defaultPos: string = "-bottom-4 -right-4") => {
+  const getDummyPosClass = (
+    pos?: string,
+    defaultPos: string = "-bottom-4 -right-4",
+  ) => {
     switch (pos?.toLowerCase()) {
       case "top-left":
       case "tl":
@@ -132,25 +140,66 @@ export function GallerySection() {
     if (key === "NONE" || photo?.dummy?.toLowerCase() === "none") {
       return null;
     }
-    if (key.includes("GNOSVIA") || key.includes("AI") || key.includes("AI LAB")) {
+    if (
+      key.includes("GNOSVIA") ||
+      key.includes("AI") ||
+      key.includes("AI LAB")
+    ) {
       const posClass = getDummyPosClass(photo?.dummyPos, "-bottom-4 -right-4");
-      return <AIRobotMascot size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+      return (
+        <AIRobotMascot
+          size={70}
+          className={`absolute ${posClass} z-20 pointer-events-none`}
+        />
+      );
     }
-    if (key.includes("NEXTRONIX") || key.includes("ROBOT") || key.includes("ROBO")) {
+    if (
+      key.includes("NEXTRONIX") ||
+      key.includes("ROBOT") ||
+      key.includes("ROBO")
+    ) {
       const posClass = getDummyPosClass(photo?.dummyPos, "-top-4 -right-4");
-      return <RoboticArmIllustration size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+      return (
+        <RoboticArmIllustration
+          size={70}
+          className={`absolute ${posClass} z-20 pointer-events-none`}
+        />
+      );
     }
-    if (key.includes("MATRIX") || key.includes("OPEN SOURCE") || key.includes("SPRINT")) {
+    if (
+      key.includes("MATRIX") ||
+      key.includes("OPEN SOURCE") ||
+      key.includes("SPRINT")
+    ) {
       const posClass = getDummyPosClass(photo?.dummyPos, "-bottom-4 -right-4");
-      return <GitTreeOpenSource size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+      return (
+        <GitTreeOpenSource
+          size={70}
+          className={`absolute ${posClass} z-20 pointer-events-none`}
+        />
+      );
     }
-    if (key.includes("ACE") || key.includes("HACKATHON") || key.includes("BLUEPRINT")) {
+    if (
+      key.includes("ACE") ||
+      key.includes("HACKATHON") ||
+      key.includes("BLUEPRINT")
+    ) {
       const posClass = getDummyPosClass(photo?.dummyPos, "-top-4 -left-4");
-      return <AlgoGraphChess size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+      return (
+        <AlgoGraphChess
+          size={70}
+          className={`absolute ${posClass} z-20 pointer-events-none`}
+        />
+      );
     }
     if (key.includes("CYBER") || key.includes("WAR")) {
       const posClass = getDummyPosClass(photo?.dummyPos, "-bottom-4 -left-4");
-      return <CyberShieldLock size={70} className={`absolute ${posClass} z-20 pointer-events-none`} />;
+      return (
+        <CyberShieldLock
+          size={70}
+          className={`absolute ${posClass} z-20 pointer-events-none`}
+        />
+      );
     }
     return null;
   };
@@ -170,7 +219,13 @@ export function GallerySection() {
           return "collage-card-medium";
       }
     }
-    const pattern = ["collage-card-hero", "collage-card-medium", "collage-card-tall", "collage-card-wide", "collage-card-square"];
+    const pattern = [
+      "collage-card-hero",
+      "collage-card-medium",
+      "collage-card-tall",
+      "collage-card-wide",
+      "collage-card-square",
+    ];
     return pattern[idx % pattern.length];
   };
 
@@ -263,9 +318,18 @@ export function GallerySection() {
       {/* 2. CONTINUOUS MARQUEE MEMORY RIBBON */}
       <div className="w-full bg-[#12111A] border-y-2 border-[#7C3AED]/40 py-3 mb-12 overflow-hidden shadow-inner">
         <div className="gallery-marquee-track flex items-center gap-8 font-mono text-xs font-black uppercase tracking-widest text-[#C4B5FD]">
-          <span>PEOPLE ✦ EVENTS ✦ PROJECTS ✦ WORKSHOPS ✦ HACKCSVTU ✦ CTF WARGAMES ✦ AI LABS ✦ OPEN SOURCE ✦ ROBOTICS ✦ COMMUNITY</span>
-          <span>PEOPLE ✦ EVENTS ✦ PROJECTS ✦ WORKSHOPS ✦ HACKCSVTU ✦ CTF WARGAMES ✦ AI LABS ✦ OPEN SOURCE ✦ ROBOTICS ✦ COMMUNITY</span>
-          <span>PEOPLE ✦ EVENTS ✦ PROJECTS ✦ WORKSHOPS ✦ HACKCSVTU ✦ CTF WARGAMES ✦ AI LABS ✦ OPEN SOURCE ✦ ROBOTICS ✦ COMMUNITY</span>
+          <span>
+            PEOPLE ✦ EVENTS ✦ PROJECTS ✦ WORKSHOPS ✦ HACKCSVTU ✦ CTF WARGAMES ✦
+            AI LABS ✦ OPEN SOURCE ✦ ROBOTICS ✦ COMMUNITY
+          </span>
+          <span>
+            PEOPLE ✦ EVENTS ✦ PROJECTS ✦ WORKSHOPS ✦ HACKCSVTU ✦ CTF WARGAMES ✦
+            AI LABS ✦ OPEN SOURCE ✦ ROBOTICS ✦ COMMUNITY
+          </span>
+          <span>
+            PEOPLE ✦ EVENTS ✦ PROJECTS ✦ WORKSHOPS ✦ HACKCSVTU ✦ CTF WARGAMES ✦
+            AI LABS ✦ OPEN SOURCE ✦ ROBOTICS ✦ COMMUNITY
+          </span>
         </div>
       </div>
 
@@ -290,7 +354,7 @@ export function GallerySection() {
                   <DoodleTape className="absolute -top-3 left-6 z-20" />
 
                   {/* Mascot Overlay */}
-                    {renderDomainDoodle(badgeText, photo)}
+                  {renderDomainDoodle(badgeText, photo)}
 
                   <img
                     src={photo.image}
@@ -338,7 +402,10 @@ export function GallerySection() {
                   onClick={() => setVisibleCount((prev) => prev + 6)}
                   className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#1A1729] hover:bg-[#7C3AED] text-white border-2 border-[#7C3AED] rounded-2xl font-mono text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer shadow-[4px_4px_0px_#7C3AED] hover:scale-105"
                 >
-                  <span>VIEW MORE PHOTOS ({filteredPhotos.length - visibleCount} REMAINING)</span>
+                  <span>
+                    VIEW MORE PHOTOS ({filteredPhotos.length - visibleCount}{" "}
+                    REMAINING)
+                  </span>
                   <ChevronDown className="w-4 h-4 text-[#A78BFA]" />
                 </button>
               ) : (
@@ -385,14 +452,18 @@ export function GallerySection() {
 
               <div className="bg-[#1A1729]/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10">
                 <span className="text-[#A78BFA] font-bold">STATUS: </span>
-                <span className="text-white font-black">{isAutoLooping ? "AUTO LOOPING ♾️" : "PAUSED ⏸"}</span>
+                <span className="text-white font-black">
+                  {isAutoLooping ? "AUTO LOOPING ♾️" : "PAUSED ⏸"}
+                </span>
               </div>
             </div>
           </div>
 
           {/* Continuous Auto-Looping Film Reel Track */}
           <div className="w-full overflow-hidden py-4">
-            <div className={`timeline-loop-container ${!isAutoLooping ? "paused" : ""}`}>
+            <div
+              className={`timeline-loop-container ${!isAutoLooping ? "paused" : ""}`}
+            >
               {[...filteredPhotos, ...filteredPhotos].map((photo, index) => {
                 const badgeText = photo.category || "PPTS CLUB";
                 return (
@@ -402,7 +473,7 @@ export function GallerySection() {
                     className="flex-none w-[290px] sm:w-[340px] aspect-[4/5] collage-card group cursor-pointer relative"
                   >
                     <DoodleTape className="absolute -top-3 right-6 z-20" />
-                      {renderDomainDoodle(badgeText, photo)}
+                    {renderDomainDoodle(badgeText, photo)}
 
                     <img
                       src={photo.image}
@@ -461,7 +532,8 @@ export function GallerySection() {
               <span className="text-purple-gradient">MORE MEMORIES.</span>
             </h3>
             <p className="text-sm text-[#9C94B8] font-medium leading-relaxed">
-              Programmers&apos; Paradise Technical Society is constantly building next-generation projects. Be part of our next chapter.
+              Programmers&apos; Paradise Technical Society is constantly
+              building next-generation projects. Be part of our next chapter.
             </p>
           </div>
 
@@ -533,7 +605,11 @@ export function GallerySection() {
               <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0A0A0F] max-h-[460px] flex items-center justify-center group">
                 <img
                   src={selectedPhoto.image}
-                  alt={selectedPhoto.title || selectedPhoto.category || "Gallery Photo"}
+                  alt={
+                    selectedPhoto.title ||
+                    selectedPhoto.category ||
+                    "Gallery Photo"
+                  }
                   decoding="async"
                   loading="eager"
                   className="w-full h-full max-h-[440px] object-contain"
@@ -562,7 +638,6 @@ export function GallerySection() {
         )}
       </AnimatePresence>
 
-      {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"

@@ -68,7 +68,7 @@ export function CustomCursor() {
     <div className="hidden md:block">
       {/* Precision Dot */}
       <motion.div
-        className="fixed top-0 left-0 w-3 h-3 bg-[#A78BFA] rounded-full pointer-events-none z-[9999] shadow-[0_0_10px_rgba(167,139,250,0.8)]"
+        className="fixed top-0 left-0 w-3 h-3 bg-[#A78BFA] rounded-full pointer-events-none z-[9999]"
         animate={{
           x: mousePosition.x - 6,
           y: mousePosition.y - 6,

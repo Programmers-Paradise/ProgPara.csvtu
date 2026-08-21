@@ -46,7 +46,7 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
           }
         });
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 }
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 },
     );
 
     sectionElements.forEach((el) => observer.observe(el));
@@ -57,17 +57,23 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
     <header className="sticky top-0 z-50 w-full flex justify-center pt-2 px-3 sm:px-6 pointer-events-none">
       <div className="relative w-full max-w-[1400px] flex flex-col items-center pointer-events-auto">
         <nav className="bg-[#12111A]/95 backdrop-blur-xl h-[64px] sm:h-[70px] px-4 sm:px-8 md:px-10 rounded-2xl sm:rounded-3xl flex items-center justify-between gap-4 shadow-[0_8px_30px_rgba(0,0,0,0.7),0_0_20px_rgba(124,58,237,0.25)] border-2 border-[#7C3AED]/40 transition-all duration-300">
-          
           {/* Cartoon Logo / Mascot Brand Left */}
           <a
             href="#home"
             className="flex items-center gap-3 font-mono text-xs font-black tracking-widest text-[#F5F3FF] bg-[#1A1729] px-3.5 py-2 rounded-xl border border-[#7C3AED]/50 hover:border-[#A78BFA] hover:scale-105 transition-all shadow-[2px_2px_0px_#7C3AED]"
           >
             <div className="relative w-7 h-7 flex items-center justify-center bg-[#7C3AED] rounded-lg shadow-inner">
-              <Image src="/ppts.png" alt="PPTS Logo" width={22} height={22} className="object-contain" />
+              <Image
+                src="/ppts.png"
+                alt="PPTS Logo"
+                width={22}
+                height={22}
+                className="object-contain"
+              />
             </div>
             <span className="hidden sm:inline-block font-sans font-black text-sm text-purple-gradient">
-              PPTS<span className="text-[#A78BFA] text-xs font-mono">//CSVTU</span>
+              PPTS
+              <span className="text-[#A78BFA] text-xs font-mono">//CSVTU</span>
             </span>
           </a>
 
@@ -126,10 +132,13 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
             className="md:hidden text-white p-2.5 rounded-xl bg-[#1A1729] border border-[#7C3AED]/40 hover:bg-[#7C3AED] transition-colors"
             aria-label="Toggle Navigation"
           >
-            {mobileOpen ? <X className="w-5 h-5 text-[#C4B5FD]" /> : <Menu className="w-5 h-5 text-[#C4B5FD]" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5 text-[#C4B5FD]" />
+            ) : (
+              <Menu className="w-5 h-5 text-[#C4B5FD]" />
+            )}
           </button>
 
-          {/* Subtle Hidden Watermark */}
           <span
             className="absolute top-1 right-4 font-mono font-black text-[#A78BFA]/[0.12] text-[8px] pointer-events-none select-none tracking-widest hidden sm:inline-block"
             aria-hidden="true"

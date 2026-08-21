@@ -33,6 +33,8 @@ import {
   Brain,
   Bot,
   Binary,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import { LinkedinIcon, InstagramIcon, GithubIcon } from "@/components/Icons";
 import {
@@ -420,12 +422,39 @@ Submitted via ProgPara Technical Society Portal
     return { subject, body, mailtoUrl, gmailUrl };
   };
 
-  const handleApplySubmit = (e: React.FormEvent) => {
+  const [applying, setApplying] = useState(false);
+  const [applyError, setApplyError] = useState("");
+
+  const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (applicantName && applicantEmail && applyClub) {
-      const { mailtoUrl } = getEmailContent();
-      window.location.href = mailtoUrl;
-      setApplicationSubmitted(true);
+      setApplying(true);
+      setApplyError("");
+      try {
+        const res = await fetch("/api/send-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "club_application",
+            name: applicantName,
+            email: applicantEmail,
+            club: `${applyClub.name} (${applyClub.shortCode}) - ${applicantYear}`,
+            reason: applicantReason,
+          }),
+        });
+
+        const data = await res.json();
+        if (data.success) {
+          setApplicationSubmitted(true);
+        } else {
+          setApplyError(data.error || "Failed to submit application via SMTP.");
+        }
+      } catch (err) {
+        console.error("Club application error:", err);
+        setApplyError("Network error while submitting club application.");
+      } finally {
+        setApplying(false);
+      }
     }
   };
 
@@ -438,6 +467,8 @@ Submitted via ProgPara Technical Society Portal
 
   const handleResetModal = () => {
     setApplicationSubmitted(false);
+    setApplying(false);
+    setApplyError("");
     setApplyClub(null);
     setApplicantName("");
     setApplicantEmail("");
@@ -494,7 +525,8 @@ Submitted via ProgPara Technical Society Portal
                   EXPLORE SOCIETY CHAPTERS
                 </h3>
                 <p className="text-[10px] sm:text-[11px] font-mono text-[#9C94B8]">
-                  Select a chapter below or use keyboard ← → keys to switch active chapter
+                  Select a chapter below or use keyboard ← → keys to switch
+                  active chapter
                 </p>
               </div>
             </div>
@@ -548,7 +580,9 @@ Submitted via ProgPara Technical Society Portal
                       className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#12111A] border-2 p-1.5 sm:p-2 flex items-center justify-center relative"
                       style={{ borderColor: club.accentColor }}
                     >
-                      <img loading="lazy" decoding="async"
+                      <img
+                        loading="lazy"
+                        decoding="async"
                         src={club.logo}
                         alt={club.name}
                         className="w-full h-full object-contain filter drop-shadow"
@@ -687,7 +721,9 @@ Submitted via ProgPara Technical Society Portal
                     CORE DOMAINS
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    {(activeClub.domainTags || activeClub.features.slice(0, 4)).map((domain, idx) => (
+                    {(
+                      activeClub.domainTags || activeClub.features.slice(0, 4)
+                    ).map((domain, idx) => (
                       <span
                         key={idx}
                         className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1A1729] border border-white/15 font-mono text-xs font-bold text-[#C4B5FD] shadow-sm hover:border-white/30 transition-colors"
@@ -708,14 +744,18 @@ Submitted via ProgPara Technical Society Portal
                     <span className="text-3xl font-black text-[#F5F3FF]">
                       {activeClub.stats.membersCount}
                     </span>
-                    <span className="text-xs font-black text-[#9C94B8] uppercase">MEMBERS</span>
+                    <span className="text-xs font-black text-[#9C94B8] uppercase">
+                      MEMBERS
+                    </span>
                   </div>
                   <div className="w-px h-8 bg-white/10" />
                   <div className="flex items-baseline gap-2 font-mono">
                     <span className="text-3xl font-black text-[#F5F3FF]">
                       {activeClub.stats.activeProjects}
                     </span>
-                    <span className="text-xs font-black text-[#9C94B8] uppercase">PROJECTS</span>
+                    <span className="text-xs font-black text-[#9C94B8] uppercase">
+                      PROJECTS
+                    </span>
                   </div>
                 </div>
 
@@ -798,9 +838,15 @@ Submitted via ProgPara Technical Society Portal
         </div>
 
         {/* DEDICATED CARTOON CARD FOR CLUB TEAM & LEADERSHIP ROSTER (Rendered only if team data exists in clubs.json) */}
-        {((activeClub.lead && activeClub.lead.name && activeClub.lead.name.trim() !== "") ||
-          (activeClub.coLead && activeClub.coLead.name && activeClub.coLead.name.trim() !== "") ||
-          (activeClub.coLead2 && activeClub.coLead2.name && activeClub.coLead2.name.trim() !== "") ||
+        {((activeClub.lead &&
+          activeClub.lead.name &&
+          activeClub.lead.name.trim() !== "") ||
+          (activeClub.coLead &&
+            activeClub.coLead.name &&
+            activeClub.coLead.name.trim() !== "") ||
+          (activeClub.coLead2 &&
+            activeClub.coLead2.name &&
+            activeClub.coLead2.name.trim() !== "") ||
           (activeClub.members && activeClub.members.length > 0)) && (
           <AnimatePresence mode="wait">
             <motion.div
@@ -819,13 +865,13 @@ Submitted via ProgPara Technical Society Portal
                 <div>
                   <div className="sticker-tag mb-2 inline-flex">
                     <Users className="w-3.5 h-3.5 text-[#C4B5FD]" />
-                    <span>CHAPTER TEAM & LEADERSHIP // {activeClub.shortCode}</span>
+                    <span>
+                      CHAPTER TEAM & LEADERSHIP // {activeClub.shortCode}
+                    </span>
                   </div>
                   <h4 className="text-2xl sm:text-3xl font-black uppercase text-[#F5F3FF] tracking-tight">
                     {activeClub.name}{" "}
-                    <span style={{ color: activeClub.accentColor }}>
-                      TEAM 
-                    </span>
+                    <span style={{ color: activeClub.accentColor }}>TEAM</span>
                   </h4>
                 </div>
 
@@ -834,7 +880,9 @@ Submitted via ProgPara Technical Society Portal
                     {activeClub.members.length +
                       (activeClub.lead && activeClub.lead.name ? 1 : 0) +
                       (activeClub.coLead && activeClub.coLead.name ? 1 : 0) +
-                      (activeClub.coLead2 && activeClub.coLead2.name ? 1 : 0)}{" "}
+                      (activeClub.coLead2 && activeClub.coLead2.name
+                        ? 1
+                        : 0)}{" "}
                     TOTAL MEMBERS
                   </span>
                   <button
@@ -860,7 +908,9 @@ Submitted via ProgPara Technical Society Portal
                       className="w-24 h-24 rounded-2xl overflow-hidden border-2 mb-3.5 shadow-md shrink-0"
                       style={{ borderColor: activeClub.accentColor }}
                     >
-                      <img loading="lazy" decoding="async"
+                      <img
+                        loading="lazy"
+                        decoding="async"
                         src={activeClub.lead.image || "/members/default.png"}
                         alt={activeClub.lead.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -905,7 +955,9 @@ Submitted via ProgPara Technical Society Portal
                 {activeClub.coLead && activeClub.coLead.name && (
                   <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
                     <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#C4B5FD] mb-3.5 shadow-md shrink-0">
-                      <img loading="lazy" decoding="async"
+                      <img
+                        loading="lazy"
+                        decoding="async"
                         src={activeClub.coLead.image || "/members/default.png"}
                         alt={activeClub.coLead.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -943,7 +995,9 @@ Submitted via ProgPara Technical Society Portal
                 {activeClub.coLead2 && activeClub.coLead2.name && (
                   <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-5 flex flex-col items-center text-center relative group shadow-[4px_4px_0px_rgba(255,255,255,0.1)] transition-all hover:scale-102">
                     <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#A78BFA] mb-3.5 shadow-md shrink-0">
-                      <img loading="lazy" decoding="async"
+                      <img
+                        loading="lazy"
+                        decoding="async"
                         src={activeClub.coLead2.image || "/members/default.png"}
                         alt={activeClub.coLead2.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -984,7 +1038,9 @@ Submitted via ProgPara Technical Society Portal
                     className="bg-[#1A1729]/80 border-2 border-white/10 rounded-2xl p-5 flex flex-col items-center text-center group shadow-sm transition-all hover:scale-102"
                   >
                     <div className="w-24 h-24 rounded-2xl overflow-hidden border border-white/20 mb-3.5 shrink-0 shadow">
-                      <img loading="lazy" decoding="async"
+                      <img
+                        loading="lazy"
+                        decoding="async"
                         src={mem.image}
                         alt={mem.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
@@ -1020,8 +1076,6 @@ Submitted via ProgPara Technical Society Portal
             </motion.div>
           </AnimatePresence>
         )}
-
-
       </section>
 
       {/* 4. EXPANDED IMMERSIVE CLUB WORLD MODAL */}
@@ -1042,7 +1096,9 @@ Submitted via ProgPara Technical Society Portal
                     className="w-16 h-16 rounded-2xl bg-[#1A1729] border-2 p-2 flex items-center justify-center shrink-0 shadow"
                     style={{ borderColor: exploredClub.accentColor }}
                   >
-                    <img loading="lazy" decoding="async"
+                    <img
+                      loading="lazy"
+                      decoding="async"
                       src={exploredClub.logo}
                       alt={exploredClub.name}
                       className="w-full h-full object-contain filter drop-shadow"
@@ -1142,10 +1198,17 @@ Submitted via ProgPara Technical Society Portal
                   </div>
 
                   {/* Leadership & Team Squad directly visible on Overview if data exists in clubs.json */}
-                  {((exploredClub.lead && exploredClub.lead.name && exploredClub.lead.name.trim() !== "") ||
-                    (exploredClub.coLead && exploredClub.coLead.name && exploredClub.coLead.name.trim() !== "") ||
-                    (exploredClub.coLead2 && exploredClub.coLead2.name && exploredClub.coLead2.name.trim() !== "") ||
-                    (exploredClub.members && exploredClub.members.length > 0)) && (
+                  {((exploredClub.lead &&
+                    exploredClub.lead.name &&
+                    exploredClub.lead.name.trim() !== "") ||
+                    (exploredClub.coLead &&
+                      exploredClub.coLead.name &&
+                      exploredClub.coLead.name.trim() !== "") ||
+                    (exploredClub.coLead2 &&
+                      exploredClub.coLead2.name &&
+                      exploredClub.coLead2.name.trim() !== "") ||
+                    (exploredClub.members &&
+                      exploredClub.members.length > 0)) && (
                     <div className="space-y-4 pt-4 border-t border-white/10">
                       <h4 className="font-mono text-xs font-bold text-[#A78BFA] uppercase">
                         CHAPTER LEADERSHIP & TEAM
@@ -1157,16 +1220,29 @@ Submitted via ProgPara Technical Society Portal
                             className="bg-[#1A1729] border-2 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md"
                             style={{ borderColor: exploredClub.accentColor }}
                           >
-                            <img loading="lazy" decoding="async"
-                              src={exploredClub.lead.image || "/members/default.png"}
-                              alt={exploredClub.lead.name}
-                              className="w-20 h-20 rounded-xl object-cover border"
-                              style={{
-                                borderColor: exploredClub.accentColor,
-                                objectPosition: exploredClub.lead.imagePosition || "center center",
-                                transform: exploredClub.lead.imageScale ? `scale(${exploredClub.lead.imageScale})` : undefined,
-                              }}
-                            />
+                            <div
+                              className="w-20 h-20 rounded-xl overflow-hidden border shrink-0"
+                              style={{ borderColor: exploredClub.accentColor }}
+                            >
+                              <img
+                                loading="lazy"
+                                decoding="async"
+                                src={
+                                  exploredClub.lead.image ||
+                                  "/members/default.png"
+                                }
+                                alt={exploredClub.lead.name}
+                                className="w-full h-full object-cover"
+                                style={{
+                                  objectPosition:
+                                    exploredClub.lead.imagePosition ||
+                                    "center center",
+                                  transform: exploredClub.lead.imageScale
+                                    ? `scale(${exploredClub.lead.imageScale})`
+                                    : undefined,
+                                }}
+                              />
+                            </div>
                             <h5 className="font-black text-sm text-[#F5F3FF] uppercase">
                               {exploredClub.lead.name}
                             </h5>
@@ -1187,15 +1263,26 @@ Submitted via ProgPara Technical Society Portal
                         {/* Co-Lead */}
                         {exploredClub.coLead && exploredClub.coLead.name && (
                           <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                            <img loading="lazy" decoding="async"
-                              src={exploredClub.coLead.image || "/members/default.png"}
-                              alt={exploredClub.coLead.name}
-                              className="w-20 h-20 rounded-xl object-cover border border-[#C4B5FD]"
-                              style={{
-                                objectPosition: exploredClub.coLead.imagePosition || "center center",
-                                transform: exploredClub.coLead.imageScale ? `scale(${exploredClub.coLead.imageScale})` : undefined,
-                              }}
-                            />
+                            <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#C4B5FD] shrink-0">
+                              <img
+                                loading="lazy"
+                                decoding="async"
+                                src={
+                                  exploredClub.coLead.image ||
+                                  "/members/default.png"
+                                }
+                                alt={exploredClub.coLead.name}
+                                className="w-full h-full object-cover"
+                                style={{
+                                  objectPosition:
+                                    exploredClub.coLead.imagePosition ||
+                                    "center center",
+                                  transform: exploredClub.coLead.imageScale
+                                    ? `scale(${exploredClub.coLead.imageScale})`
+                                    : undefined,
+                                }}
+                              />
+                            </div>
                             <h5 className="font-black text-sm text-[#F5F3FF] uppercase">
                               {exploredClub.coLead.name}
                             </h5>
@@ -1209,22 +1296,35 @@ Submitted via ProgPara Technical Society Portal
                         {/* Co-Lead 2 */}
                         {exploredClub.coLead2 && exploredClub.coLead2.name && (
                           <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                            <img loading="lazy" decoding="async"
-                              src={exploredClub.coLead2.image || "/members/default.png"}
-                              alt={exploredClub.coLead2.name}
-                              className="w-20 h-20 rounded-xl object-cover border border-[#A78BFA]"
-                              style={{
-                                objectPosition: exploredClub.coLead2.imagePosition || "center center",
-                                transform: exploredClub.coLead2.imageScale ? `scale(${exploredClub.coLead2.imageScale})` : undefined,
-                              }}
-                            />
+                            <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#A78BFA] shrink-0">
+                              <img
+                                loading="lazy"
+                                decoding="async"
+                                src={
+                                  exploredClub.coLead2.image ||
+                                  "/members/default.png"
+                                }
+                                alt={exploredClub.coLead2.name}
+                                className="w-full h-full object-cover"
+                                style={{
+                                  objectPosition:
+                                    exploredClub.coLead2.imagePosition ||
+                                    "center center",
+                                  transform: exploredClub.coLead2.imageScale
+                                    ? `scale(${exploredClub.coLead2.imageScale})`
+                                    : undefined,
+                                }}
+                              />
+                            </div>
                             <h5 className="font-black text-sm text-[#F5F3FF] uppercase">
                               {exploredClub.coLead2.name}
                             </h5>
                             <span className="text-[10px] font-mono font-black uppercase text-[#A78BFA] bg-[#7C3AED]/30 border border-[#7C3AED] px-2.5 py-0.5 rounded">
                               {exploredClub.coLead2.role}
                             </span>
-                            <OfficerSocialLinks officer={exploredClub.coLead2} />
+                            <OfficerSocialLinks
+                              officer={exploredClub.coLead2}
+                            />
                           </div>
                         )}
                       </div>
@@ -1288,7 +1388,7 @@ Submitted via ProgPara Technical Society Portal
                   {/* Leadership Section */}
                   <div className="space-y-3">
                     <h4 className="font-mono text-xs font-bold text-[#A78BFA] uppercase">
-                      CHAPTER LEADERSHIP 
+                      CHAPTER LEADERSHIP
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {/* Lead */}
@@ -1297,16 +1397,28 @@ Submitted via ProgPara Technical Society Portal
                           className="bg-[#1A1729] border-2 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md"
                           style={{ borderColor: exploredClub.accentColor }}
                         >
-                          <img loading="lazy" decoding="async"
-                            src={exploredClub.lead.image || "/members/default.png"}
-                            alt={exploredClub.lead.name}
-                            className="w-20 h-20 rounded-xl object-cover border"
-                            style={{
-                              borderColor: exploredClub.accentColor,
-                              objectPosition: exploredClub.lead.imagePosition || "center center",
-                              transform: exploredClub.lead.imageScale ? `scale(${exploredClub.lead.imageScale})` : undefined,
-                            }}
-                          />
+                          <div
+                            className="w-20 h-20 rounded-xl overflow-hidden border shrink-0"
+                            style={{ borderColor: exploredClub.accentColor }}
+                          >
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              src={
+                                exploredClub.lead.image || "/members/default.png"
+                              }
+                              alt={exploredClub.lead.name}
+                              className="w-full h-full object-cover"
+                              style={{
+                                objectPosition:
+                                  exploredClub.lead.imagePosition ||
+                                  "center center",
+                                transform: exploredClub.lead.imageScale
+                                  ? `scale(${exploredClub.lead.imageScale})`
+                                  : undefined,
+                              }}
+                            />
+                          </div>
                           <h5 className="font-black text-sm text-[#F5F3FF] uppercase">
                             {exploredClub.lead.name}
                           </h5>
@@ -1327,15 +1439,26 @@ Submitted via ProgPara Technical Society Portal
                       {/* Co-Lead */}
                       {exploredClub.coLead && exploredClub.coLead.name && (
                         <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                          <img loading="lazy" decoding="async"
-                            src={exploredClub.coLead.image || "/members/default.png"}
-                            alt={exploredClub.coLead.name}
-                            className="w-20 h-20 rounded-xl object-cover border border-[#C4B5FD]"
-                            style={{
-                              objectPosition: exploredClub.coLead.imagePosition || "center center",
-                              transform: exploredClub.coLead.imageScale ? `scale(${exploredClub.coLead.imageScale})` : undefined,
-                            }}
-                          />
+                          <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#C4B5FD] shrink-0">
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              src={
+                                exploredClub.coLead.image ||
+                                "/members/default.png"
+                              }
+                              alt={exploredClub.coLead.name}
+                              className="w-full h-full object-cover"
+                              style={{
+                                objectPosition:
+                                  exploredClub.coLead.imagePosition ||
+                                  "center center",
+                                transform: exploredClub.coLead.imageScale
+                                  ? `scale(${exploredClub.coLead.imageScale})`
+                                  : undefined,
+                              }}
+                            />
+                          </div>
                           <h5 className="font-black text-sm text-[#F5F3FF] uppercase">
                             {exploredClub.coLead.name}
                           </h5>
@@ -1349,15 +1472,26 @@ Submitted via ProgPara Technical Society Portal
                       {/* Co-Lead 2 */}
                       {exploredClub.coLead2 && exploredClub.coLead2.name && (
                         <div className="bg-[#1A1729] border-2 border-white/20 rounded-2xl p-4 flex flex-col items-center text-center space-y-2 relative shadow-md">
-                          <img loading="lazy" decoding="async"
-                            src={exploredClub.coLead2.image || "/members/default.png"}
-                            alt={exploredClub.coLead2.name}
-                            className="w-20 h-20 rounded-xl object-cover border border-[#A78BFA]"
-                            style={{
-                              objectPosition: exploredClub.coLead2.imagePosition || "center center",
-                              transform: exploredClub.coLead2.imageScale ? `scale(${exploredClub.coLead2.imageScale})` : undefined,
-                            }}
-                          />
+                          <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#A78BFA] shrink-0">
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              src={
+                                exploredClub.coLead2.image ||
+                                "/members/default.png"
+                              }
+                              alt={exploredClub.coLead2.name}
+                              className="w-full h-full object-cover"
+                              style={{
+                                objectPosition:
+                                  exploredClub.coLead2.imagePosition ||
+                                  "center center",
+                                transform: exploredClub.coLead2.imageScale
+                                  ? `scale(${exploredClub.coLead2.imageScale})`
+                                  : undefined,
+                              }}
+                            />
+                          </div>
                           <h5 className="font-black text-sm text-[#F5F3FF] uppercase">
                             {exploredClub.coLead2.name}
                           </h5>
@@ -1382,15 +1516,22 @@ Submitted via ProgPara Technical Society Portal
                             key={idx}
                             className="bg-[#1A1729] border border-white/10 p-3 rounded-2xl space-y-2 text-center"
                           >
-                            <img loading="lazy" decoding="async"
-                              src={mem.image}
-                              alt={mem.name}
-                              className="w-full aspect-square rounded-xl object-cover mb-2"
-                              style={{
-                                objectPosition: mem.imagePosition || "center center",
-                                transform: mem.imageScale ? `scale(${mem.imageScale})` : undefined,
-                              }}
-                            />
+                            <div className="w-full aspect-square rounded-xl overflow-hidden mb-2 shrink-0">
+                              <img
+                                loading="lazy"
+                                decoding="async"
+                                src={mem.image}
+                                alt={mem.name}
+                                className="w-full h-full object-cover"
+                                style={{
+                                  objectPosition:
+                                    mem.imagePosition || "center center",
+                                  transform: mem.imageScale
+                                    ? `scale(${mem.imageScale})`
+                                    : undefined,
+                                }}
+                              />
+                            </div>
                             <h5 className="text-xs font-bold text-[#F5F3FF] truncate">
                               {mem.name}
                             </h5>
@@ -1442,7 +1583,9 @@ Submitted via ProgPara Technical Society Portal
                   className="w-12 h-12 rounded-xl bg-[#1A1729] p-1.5 border flex items-center justify-center shrink-0 shadow"
                   style={{ borderColor: `${applyClub.accentColor}60` }}
                 >
-                  <img loading="lazy" decoding="async"
+                  <img
+                    loading="lazy"
+                    decoding="async"
                     src={applyClub.logo}
                     alt={applyClub.name}
                     className="w-full h-full object-contain filter drop-shadow"
@@ -1556,6 +1699,13 @@ Submitted via ProgPara Technical Society Portal
                 onSubmit={handleApplySubmit}
                 className="space-y-4 text-left"
               >
+                {applyError && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono font-bold flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                    <span>{applyError}</span>
+                  </div>
+                )}
+
                 <div>
                   <label className="block font-mono text-[10px] font-bold uppercase text-[#9C94B8] mb-1">
                     FULL NAME *
@@ -1620,11 +1770,21 @@ Submitted via ProgPara Technical Society Portal
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full text-white font-mono text-xs font-black uppercase py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={applying}
+                    className="w-full text-white font-mono text-xs font-black uppercase py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{ backgroundColor: applyClub.accentColor }}
                   >
-                    <Send className="w-4 h-4" />
-                    <span>SUBMIT CHAPTER APPLICATION</span>
+                    {applying ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-white" />
+                        <span>SUBMITTING VIA SMTP...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>SUBMIT CHAPTER APPLICATION</span>
+                      </>
+                    )}
                   </button>
                 </div>
               </form>
@@ -1633,7 +1793,6 @@ Submitted via ProgPara Technical Society Portal
         </div>
       )}
 
-      {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"

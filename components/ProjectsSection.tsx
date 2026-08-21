@@ -13,7 +13,10 @@ export function ProjectsSection() {
   const [viewMode, setViewMode] = useState<"stack" | "grid">("stack");
 
   return (
-    <section id="projects" className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative">
+    <section
+      id="projects"
+      className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative"
+    >
       {/* Section Header */}
       <header className="mb-8 sm:mb-12 relative flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
@@ -28,9 +31,12 @@ export function ProjectsSection() {
           </h2>
 
           <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-3.5 sm:p-4 rounded-xl border border-[#7C3AED]/40 relative">
-            PRODUCTION-GRADE SOFTWARE & OPEN SOURCE SYSTEMS BUILT BY PROGPARA TECHNICAL SOCIETY COMMUNITY AT CSVTU UTD.
+            PRODUCTION-GRADE SOFTWARE & OPEN SOURCE SYSTEMS BUILT BY PROGPARA
+            TECHNICAL SOCIETY COMMUNITY AT CSVTU UTD.
             <br />
-            <span className="text-[#A78BFA] font-bold block mt-1">Maintained by PPTS Development & Engineering Team</span>
+            <span className="text-[#A78BFA] font-bold block mt-1">
+              Maintained by PPTS Development & Engineering Team
+            </span>
           </p>
         </div>
 
@@ -165,7 +171,6 @@ export function ProjectsSection() {
         </div>
       )}
 
-      {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"

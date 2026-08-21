@@ -26,6 +26,15 @@
   box-sizing: border-box;
 }
 
+/* Hide native OS mouse cursor on desktop so only CustomCursor component is visible */
+@media (min-width: 768px) and (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-deep);
@@ -75,44 +84,45 @@ body {
 }
 
 .card-glow {
-  background-color: rgba(18, 17, 26, 0.92);
+  background-color: rgba(18, 17, 26, 0.94);
   backdrop-filter: blur(16px);
-  border: 2px solid rgba(124, 58, 237, 0.4);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), var(--cartoon-shadow);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid rgba(124, 58, 237, 0.5);
+  box-shadow: 8px 8px 0px 0px #0A0A0F, 0 12px 40px rgba(0, 0, 0, 0.7);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .card-glow:hover {
-  border-color: rgba(196, 181, 253, 0.7);
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6), var(--cartoon-shadow-hover);
-  transform: translateY(-4px) rotate(0.3deg);
+  border-color: #C4B5FD;
+  box-shadow: 3px 3px 0px 0px #0A0A0F, 0 0 45px rgba(167, 139, 250, 0.7), 0 0 80px rgba(124, 58, 237, 0.45);
+  transform: translate(2px, 2px);
 }
 
 .cartoon-box {
   background: #12111A;
   border: 2px solid #7C3AED;
   border-radius: 20px;
-  box-shadow: 4px 4px 0px #7C3AED;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 6px 6px 0px #0A0A0F, 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .cartoon-box:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0px #A78BFA;
-  border-color: #A78BFA;
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px #0A0A0F, 0 0 35px rgba(167, 139, 250, 0.8), 0 0 60px rgba(124, 58, 237, 0.5);
+  border-color: #C4B5FD;
 }
 
 .btn-glow {
   background: var(--purple-gradient);
   color: #F5F3FF;
   border: 2px solid #A78BFA;
-  box-shadow: 3px 3px 0px #1A1729, 0 4px 20px rgba(124, 58, 237, 0.4);
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 5px 5px 0px #0A0A0F, 0 4px 20px rgba(124, 58, 237, 0.4);
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .btn-glow:hover {
-  box-shadow: 5px 5px 0px #1A1729, 0 6px 28px rgba(167, 139, 250, 0.6);
-  transform: translateY(-2px) scale(1.02);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0A0A0F, 0 0 40px rgba(167, 139, 250, 0.9), 0 0 70px rgba(124, 58, 237, 0.6);
+  border-color: #F5F3FF;
 }
 
 .sticker-tag {
@@ -123,18 +133,21 @@ body {
   border-radius: 9999px;
   background: #1A1729;
   border: 1.5px solid #7C3AED;
-  box-shadow: 2px 2px 0px #7C3AED;
+  box-shadow: 4px 4px 0px #0A0A0F;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
   color: #C4B5FD;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  transition: transform 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .sticker-tag:hover {
-  transform: rotate(-2deg) scale(1.05);
+  transform: translate(2px, 2px) rotate(-1deg);
+  box-shadow: 1px 1px 0px #0A0A0F, 0 0 25px rgba(167, 139, 250, 0.8);
+  border-color: #C4B5FD;
+  color: #FFFFFF;
 }
 
 /* Floating Animations */
@@ -205,4 +218,55 @@ body {
   background-size: 8px 4px;
   background-repeat: repeat-x;
   border-radius: 2px;
+}
+
+/* Glitch keyframe animation */
+@keyframes glitchFlicker {
+  0%, 88%, 100% {
+    transform: translate(0, 0);
+    text-shadow: none;
+    opacity: 1;
+  }
+  89% {
+    transform: translate(-3px, 1px);
+    text-shadow: -2px 0 #EC4899, 2px 0 #3B82F6;
+  }
+  91% {
+    transform: translate(3px, -1px);
+    text-shadow: 2px 0 #EC4899, -2px 0 #3B82F6;
+  }
+  93% {
+    transform: translate(-2px, 0);
+    text-shadow: -1px 0 #EC4899, 1px 0 #3B82F6;
+  }
+  95% {
+    transform: translate(0, 0);
+    text-shadow: none;
+  }
+}
+
+.animate-glitch {
+  animation: glitchFlicker 6s ease-in-out infinite;
+}
+
+/* Redaction / Scanline Sweep animation */
+@keyframes scanlineSweep {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+.animate-scanline {
+  animation: scanlineSweep 7s ease-in-out infinite;
 }

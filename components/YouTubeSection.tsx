@@ -1,7 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Play, ExternalLink, X, Eye, Calendar, Sparkles, Radio, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Play,
+  ExternalLink,
+  X,
+  Eye,
+  Calendar,
+  Sparkles,
+  Radio,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import Image from "next/image";
 import { YoutubeIcon } from "@/components/Icons";
 import { DoodleSparkle, DoodleTape } from "@/components/DoodleIllustrations";
@@ -38,7 +48,8 @@ export const EXPANDED_SMALL_VIDEOS_LIMIT: 8 | undefined = undefined; // undefine
 const FALLBACK_VIDEOS: YouTubeVideo[] = [
   {
     id: "kqwu6UrIke8",
-    title: "Senior Frequency | Episode 01 | ft. Anoushka Chatterjee | Programmers' Paradise",
+    title:
+      "Senior Frequency | Episode 01 | ft. Anoushka Chatterjee | Programmers' Paradise",
     thumbnail: "https://i.ytimg.com/vi/kqwu6UrIke8/hqdefault.jpg",
     publishedAt: "May 3, 2026",
     description:
@@ -56,7 +67,8 @@ const FALLBACK_VIDEOS: YouTubeVideo[] = [
   },
   {
     id: "QRT8fQBL-J8",
-    title: '"Put Your Heart Into Effort, the Results Will Follow" : Dr.Toran Verma | Episode 5 | BEYOND DEGREES',
+    title:
+      '"Put Your Heart Into Effort, the Results Will Follow" : Dr.Toran Verma | Episode 5 | BEYOND DEGREES',
     thumbnail: "https://i.ytimg.com/vi/QRT8fQBL-J8/hqdefault.jpg",
     publishedAt: "Nov 28, 2025",
     description:
@@ -78,12 +90,17 @@ export function YouTubeSection() {
         setIsLoading(true);
         const res = await fetch(
           `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(
-            `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
-          )}`
+            `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`,
+          )}`,
         );
         if (!res.ok) return;
         const data = await res.json();
-        if (data && data.items && Array.isArray(data.items) && data.items.length > 0) {
+        if (
+          data &&
+          data.items &&
+          Array.isArray(data.items) &&
+          data.items.length > 0
+        ) {
           const parsed: YouTubeVideo[] = data.items
             .filter((item: any) => {
               const link = (item.link || "").toLowerCase();
@@ -118,7 +135,9 @@ export function YouTubeSection() {
                       year: "numeric",
                     })
                   : "Recent",
-                description: item.description?.replace(/<[^>]*>?/gm, "").slice(0, 160) + "..." || "",
+                description:
+                  item.description?.replace(/<[^>]*>?/gm, "").slice(0, 160) +
+                    "..." || "",
                 url: item.link || `https://www.youtube.com/watch?v=${videoId}`,
               };
             })
@@ -142,15 +161,20 @@ export function YouTubeSection() {
 
   // 1 Big featured video + small videos below based on configuration constants
   const featuredVideo = videos[0];
-  const maxSmallCount = expanded ? EXPANDED_SMALL_VIDEOS_LIMIT : INITIAL_SMALL_VIDEOS_COUNT;
+  const maxSmallCount = expanded
+    ? EXPANDED_SMALL_VIDEOS_LIMIT
+    : INITIAL_SMALL_VIDEOS_COUNT;
   const smallVideos = videos.slice(
     1,
-    maxSmallCount !== undefined ? 1 + maxSmallCount : undefined
+    maxSmallCount !== undefined ? 1 + maxSmallCount : undefined,
   );
   const hasMoreVideos = videos.length > 1 + INITIAL_SMALL_VIDEOS_COUNT;
 
   return (
-    <section id="videos" className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative">
+    <section
+      id="videos"
+      className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative"
+    >
       {/* Background Decorative Sparkle */}
       <div className="absolute top-4 right-8 hidden lg:block opacity-70">
         <DoodleSparkle size={42} color="#EF4444" />
@@ -174,10 +198,12 @@ export function YouTubeSection() {
             </h2>
 
             <p className="font-mono text-xs uppercase tracking-widest text-[#9C94B8] max-w-xl leading-relaxed bg-[#12111A] p-3.5 sm:p-4 rounded-xl border border-[#7C3AED]/40">
-              EXPLORE TECH TALKS, SENIOR PODCASTS, EVENT RECAPS &amp; CAMPUS STORIES FROM PROGPARA TECHNICAL SOCIETY.
+              EXPLORE TECH TALKS, SENIOR PODCASTS, EVENT RECAPS &amp; CAMPUS
+              STORIES FROM PROGPARA TECHNICAL SOCIETY.
               <br />
-              <span className="text-[#A78BFA] font-bold block mt-1">Official YouTube: @
-Programmers&apos; Paradise</span>
+              <span className="text-[#A78BFA] font-bold block mt-1">
+                Official YouTube: @ Programmers&apos; Paradise
+              </span>
             </p>
           </div>
 
@@ -192,7 +218,9 @@ Programmers&apos; Paradise</span>
               <YoutubeIcon className="w-5 h-5" />
             </div>
             <div className="flex flex-col text-left">
-              <span className="text-[10px] text-red-400 font-bold tracking-widest">OFFICIAL CHANNEL</span>
+              <span className="text-[10px] text-red-400 font-bold tracking-widest">
+                OFFICIAL CHANNEL
+              </span>
               <span className="text-sm font-black tracking-wider flex items-center gap-1.5">
                 SUBSCRIBE ON YOUTUBE
                 <ExternalLink className="w-3.5 h-3.5 text-red-400 group-hover:translate-x-0.5 transition-transform" />
@@ -211,7 +239,9 @@ Programmers&apos; Paradise</span>
 
             {/* Big Video Thumbnail & Play Area (Span 7) */}
             <div className="lg:col-span-7 relative group min-h-[240px] sm:min-h-[360px] bg-[#0A0A0F] overflow-hidden flex items-center justify-center">
-              <img loading="lazy" decoding="async"
+              <img
+                loading="lazy"
+                decoding="async"
                 src={featuredVideo.thumbnail}
                 alt={featuredVideo.title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
@@ -292,7 +322,9 @@ Programmers&apos; Paradise</span>
                     className="relative aspect-video bg-[#0A0A0F] overflow-hidden cursor-pointer"
                     onClick={() => setActiveVideoId(vid.id)}
                   >
-                    <img loading="lazy" decoding="async"
+                    <img
+                      loading="lazy"
+                      decoding="async"
                       src={vid.thumbnail}
                       alt={vid.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -350,8 +382,14 @@ Programmers&apos; Paradise</span>
                 onClick={() => setExpanded(!expanded)}
                 className="px-6 py-3 bg-[#1A1729] hover:bg-[#25203A] text-white border-2 border-[#7C3AED]/60 hover:border-[#A78BFA] rounded-2xl font-mono text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shadow-[3px_3px_0px_#7C3AED]"
               >
-                <span>{expanded ? "SHOW LESS VIDEOS" : "VIEW MORE VIDEOS"}</span>
-                {expanded ? <ChevronUp className="w-4 h-4 text-[#A78BFA]" /> : <ChevronDown className="w-4 h-4 text-[#A78BFA]" />}
+                <span>
+                  {expanded ? "SHOW LESS VIDEOS" : "VIEW MORE VIDEOS"}
+                </span>
+                {expanded ? (
+                  <ChevronUp className="w-4 h-4 text-[#A78BFA]" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-[#A78BFA]" />
+                )}
               </button>
             )}
 
@@ -373,7 +411,6 @@ Programmers&apos; Paradise</span>
       {activeVideoId && selectedVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-200">
           <div className="relative w-full max-w-4xl bg-[#12111A] border-2 border-red-500 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(239,68,68,0.5)]">
-            
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 bg-[#1A1729] border-b border-red-500/40">
               <div className="flex items-center gap-3 truncate pr-4">
@@ -421,7 +458,6 @@ Programmers&apos; Paradise</span>
         </div>
       )}
 
-      {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"

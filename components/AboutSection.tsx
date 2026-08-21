@@ -3,7 +3,11 @@
 import React from "react";
 import { Compass, Cpu, Sparkles, Layers, ShieldCheck } from "lucide-react";
 import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
-import { DoodleArrow, DoodleSparkle, DoodleTape } from "@/components/DoodleIllustrations";
+import {
+  DoodleArrow,
+  DoodleSparkle,
+  DoodleTape,
+} from "@/components/DoodleIllustrations";
 
 const aboutCards = [
   {
@@ -11,8 +15,10 @@ const aboutCards = [
     tag: "STUDENT MENTORSHIP",
     icon: Compass,
     title: "THE APPROACH",
-    mainText: "We integrate junior developers directly into live, production-ready systems designed to solve actual campus challenges.",
-    subText: "Under the active guidance of senior peer developers (TE and BE leads), juniors gain early hands-on industry exposure while seniors sharpen engineering leadership.",
+    mainText:
+      "We integrate junior developers directly into live, production-ready systems designed to solve actual campus challenges.",
+    subText:
+      "Under the active guidance of senior peer developers (TE and BE leads), juniors gain early hands-on industry exposure while seniors sharpen engineering leadership.",
     terminalText: [
       "~ COLLABORATIVE STRUCTURE:",
       ">> JUNIORS OPERATE WITH REAL SYSTEMS",
@@ -25,11 +31,19 @@ const aboutCards = [
     tag: "OUR METHODOLOGY",
     icon: Cpu,
     title: "PRECISION",
-    mainText: "PPTS operates as an engineering hub focused on stable, high-performance web systems. Rather than simulated code exercises, we deliver production-level infrastructure.",
-    subText: "Every line of code and UI component serves active requirements. We design clean architecture without unnecessary bulk.",
+    mainText:
+      "PPTS operates as an engineering hub focused on stable, high-performance web systems. Rather than simulated code exercises, we deliver production-level infrastructure.",
+    subText:
+      "Every line of code and UI component serves active requirements. We design clean architecture without unnecessary bulk.",
     details: [
-      { heading: "01. FUNCTIONAL INTENT", desc: "Every component serves active requirements with minimal overhead." },
-      { heading: "02. RESILIENT ARCHITECTURE", desc: "Secure data models, high availability, and long-term maintainability." },
+      {
+        heading: "01. FUNCTIONAL INTENT",
+        desc: "Every component serves active requirements with minimal overhead.",
+      },
+      {
+        heading: "02. RESILIENT ARCHITECTURE",
+        desc: "Secure data models, high availability, and long-term maintainability.",
+      },
     ],
   },
   {
@@ -37,8 +51,10 @@ const aboutCards = [
     tag: "DEVELOPMENT LIFECYCLE",
     icon: Layers,
     title: "PRODUCTION PIPELINE",
-    mainText: "We follow industry-standard Git flow, CI/CD automated deployments, peer code reviews, and containerized staging environments.",
-    subText: "Student teams experience real software lifecycle practices — from sprint planning and architectural RFCs to zero-downtime production deployments.",
+    mainText:
+      "We follow industry-standard Git flow, CI/CD automated deployments, peer code reviews, and containerized staging environments.",
+    subText:
+      "Student teams experience real software lifecycle practices — from sprint planning and architectural RFCs to zero-downtime production deployments.",
     terminalText: [
       "~ SOCIETY DEVELOPMENT PIPELINE:",
       ">> LINTING & TYPECHECKS PASSED",
@@ -51,11 +67,19 @@ const aboutCards = [
     tag: "INSTITUTIONAL IMPACT",
     icon: ShieldCheck,
     title: "CAMPUS INTEGRATION",
-    mainText: "Building scalable digital infrastructure across CSVTU university teaching departments, hostels, libraries, and administrative units.",
-    subText: "Our systems handle peak academic registration loads and campus utility services with 99.9% uptime reliability.",
+    mainText:
+      "Building scalable digital infrastructure across CSVTU university teaching departments, hostels, libraries, and administrative units.",
+    subText:
+      "Our systems handle peak academic registration loads and campus utility services with 99.9% uptime reliability.",
     details: [
-      { heading: "01. HIGHEST SECURITY", desc: "Encrypted data layers, role-based access control, and audited APIs." },
-      { heading: "02. SCALABLE INFRASTRUCTURE", desc: "Distributed caching and database indexing engineered for campus scale." },
+      {
+        heading: "01. HIGHEST SECURITY",
+        desc: "Encrypted data layers, role-based access control, and audited APIs.",
+      },
+      {
+        heading: "02. SCALABLE INFRASTRUCTURE",
+        desc: "Distributed caching and database indexing engineered for campus scale.",
+      },
     ],
   },
 ];
@@ -97,8 +121,10 @@ const upcomingProjects = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative overflow-hidden">
-      
+    <section
+      id="about"
+      className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 relative overflow-hidden"
+    >
       {/* Illustrated Story Statement Banner */}
       <header className="mb-6 sm:mb-16 relative">
         <div className="flex items-center gap-2 mb-3 sm:mb-4">
@@ -115,7 +141,8 @@ export function AboutSection() {
             WE DON&apos;T JUST <br />
             <span className="text-purple-gradient inline-block underline decoration-[#A78BFA]/50 decoration-wavy">
               LEARN TECHNOLOGY.
-            </span> <br />
+            </span>{" "}
+            <br />
             WE BUILD WITH IT.
           </h2>
 
@@ -124,17 +151,30 @@ export function AboutSection() {
             <DoodleSparkle size={36} color="#A78BFA" />
           </div>
           <div className="absolute -bottom-6 right-10 hidden sm:block">
-            <DoodleArrow size={60} color="#C4B5FD" className="transform rotate-45" />
+            <DoodleArrow
+              size={60}
+              color="#C4B5FD"
+              className="transform rotate-45"
+            />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 text-[#9C94B8] text-sm sm:text-lg leading-relaxed font-medium mt-4 sm:mt-6">
           <p className="bg-[#12111A] p-4 sm:p-6 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED]">
-            ProgPara Technical Society (PPTS) is a student-driven software and engineering community at CSVTU UTD focused on building real-world systems for the university ecosystem. We follow a hands-on project-based approach where students don&apos;t just learn — they{" "}
-            <strong className="text-[#F5F3FF] font-extrabold">architect, deploy, and solve actual problems</strong> within the institute.
+            ProgPara Technical Society (PPTS) is a student-driven software and
+            engineering community at CSVTU UTD focused on building real-world
+            systems for the university ecosystem. We follow a hands-on
+            project-based approach where students don&apos;t just learn — they{" "}
+            <strong className="text-[#F5F3FF] font-extrabold">
+              architect, deploy, and solve actual problems
+            </strong>{" "}
+            within the institute.
           </p>
           <p className="bg-[#12111A] p-4 sm:p-6 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[4px_4px_0px_#7C3AED]">
-            From day one, members are exposed to practical development workflows, collaborative peer environments, and production-level system thinking. Every contribution matters and every line of code ships.
+            From day one, members are exposed to practical development
+            workflows, collaborative peer environments, and production-level
+            system thinking. Every contribution matters and every line of code
+            ships.
           </p>
         </div>
       </header>
@@ -203,7 +243,11 @@ export function AboutSection() {
                     {card.terminalText.map((line, idx) => (
                       <p
                         key={idx}
-                        className={idx === 0 ? "text-[#A78BFA] font-bold" : "text-[#F5F3FF]"}
+                        className={
+                          idx === 0
+                            ? "text-[#A78BFA] font-bold"
+                            : "text-[#F5F3FF]"
+                        }
                       >
                         {line}
                       </p>
@@ -233,7 +277,7 @@ export function AboutSection() {
       </div>
 
       {/* Upcoming Projects Header + Marquee */}
-    {/*  <div className="space-y-8 mt-24">
+      {/*  <div className="space-y-8 mt-24">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <h3 className="text-2xl sm:text-4xl font-black uppercase text-[#F5F3FF] tracking-tight">
             UPCOMING PROJECTS
@@ -247,8 +291,8 @@ export function AboutSection() {
           </a>
         </div>
 */}
-        {/* Marquee Track of Upcoming Projects */}
-        {/* <div className="relative w-full overflow-hidden py-4">
+      {/* Marquee Track of Upcoming Projects */}
+      {/* <div className="relative w-full overflow-hidden py-4">
           <div className="flex gap-6 animate-marquee hover:[animation-play-state:paused] w-max">
             {[...upcomingProjects, ...upcomingProjects].map((proj, idx) => (
               <div
@@ -269,7 +313,7 @@ export function AboutSection() {
         </div>
       </div>
 */}
-      {/* Subtle Hidden Watermark */}
+
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"

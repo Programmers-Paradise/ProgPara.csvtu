@@ -19,6 +19,8 @@ import {
   Zap,
   ShieldCheck,
   ArrowRight,
+  Loader2,
+  AlertCircle,
 } from "lucide-react";
 import {
   DoodleTape,
@@ -47,6 +49,9 @@ export function ContactSection() {
 
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitSuccessMessage, setSubmitSuccessMessage] = useState("");
+  const [submitErrorMessage, setSubmitErrorMessage] = useState("");
   const [activeTab, setActiveTab] = useState<"form" | "terminal">("form");
 
   const handleCopyEmail = () => {
@@ -59,26 +64,52 @@ export function ContactSection() {
     setFormData((prev) => ({ ...prev, subject: preset }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
-    const emailSubject = encodeURIComponent(
-      formData.subject || `Inquiry from ${formData.name}`,
-    );
-    const emailBody = encodeURIComponent(
-      `Name: ${formData.name}\nSender Email: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`,
-    );
+    setSubmitting(true);
+    setSubmitErrorMessage("");
+    setSubmitSuccessMessage("");
 
-    const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
+    try {
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "contact",
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
 
-    // Launch mail client
-    window.location.href = mailtoUrl;
+      const data = await res.json();
 
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 6000);
+      if (data.success) {
+        setSubmitted(true);
+        setSubmitSuccessMessage(
+          data.message || "Your query has been sent directly to our email server!",
+        );
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setTimeout(() => {
+          setSubmitted(false);
+          setSubmitSuccessMessage("");
+        }, 7000);
+      } else {
+        setSubmitErrorMessage(
+          data.error || "Failed to send email. Please try again or use direct mail option.",
+        );
+      }
+    } catch (err) {
+      console.error("Query dispatch error:", err);
+      setSubmitErrorMessage(
+        "Network error while dispatching email. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleOpenGmail = () => {
@@ -320,11 +351,24 @@ export function ContactSection() {
                 <Check className="w-5 h-5 text-emerald-400 shrink-0" />
                 <div>
                   <p className="font-extrabold text-white">
-                    Launching Email Client...
+                    Query Dispatched Successfully!
                   </p>
                   <p className="text-[11px] opacity-90">
-                    If your email app didn&apos;t open automatically, click
-                    &quot;Open Web Gmail&quot; on the left!
+                    {submitSuccessMessage || "Your query has been sent directly via SMTP to our team inbox."}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {submitErrorMessage && (
+              <div className="p-4 rounded-2xl bg-rose-500/10 border-2 border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-3 animate-in fade-in duration-300">
+                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+                <div>
+                  <p className="font-extrabold text-white">
+                    Dispatch Error
+                  </p>
+                  <p className="text-[11px] opacity-90">
+                    {submitErrorMessage}
                   </p>
                 </div>
               </div>
@@ -432,7 +476,7 @@ export function ContactSection() {
                 <div className="flex items-center justify-between border-b border-white/10 pb-2 text-[#A78BFA]">
                   <span>MESSAGE_DETAILS.JSON</span>
                   <span className="text-emerald-400">
-                    ● READY TO SEND
+                    ● READY TO SEND VIA SMTP
                   </span>
                 </div>
 
@@ -448,8 +492,7 @@ export function ContactSection() {
                 </pre>
 
                 <p className="text-[11px] text-[#9C94B8]">
-                  Clicking send will launch your email client with this exact
-                  formatted payload.
+                  Clicking send will dispatch this query directly to our mail server via SMTP.
                 </p>
               </div>
             )}
@@ -458,10 +501,20 @@ export function ContactSection() {
             <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
               <button
                 type="submit"
-                className="w-full sm:w-auto flex-1 btn-glow font-mono text-xs font-black uppercase tracking-wider py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-white cursor-pointer shadow-lg"
+                disabled={submitting}
+                className="w-full sm:w-auto flex-1 btn-glow font-mono text-xs font-black uppercase tracking-wider py-4 px-6 rounded-2xl flex items-center justify-center gap-3 text-white cursor-pointer shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <Send className="w-4 h-4" />
-                <span>SEND MAIL TO OUR TEAM</span>
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <span>DISPATCHING VIA SMTP...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>SEND MAIL TO OUR TEAM</span>
+                  </>
+                )}
               </button>
 
               <button
@@ -477,7 +530,6 @@ export function ContactSection() {
         </motion.div>
       </div>
 
-      {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"

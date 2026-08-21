@@ -2,7 +2,16 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Calendar, ArrowRight, CheckCircle2, Radio, Clock, Sparkles } from "lucide-react";
+import {
+  Calendar,
+  ArrowRight,
+  CheckCircle2,
+  Radio,
+  Clock,
+  Sparkles,
+  Loader2,
+  AlertCircle,
+} from "lucide-react";
 import { DoodleTape, DoodleSparkle } from "@/components/DoodleIllustrations";
 import eventsData from "@/data/events.json";
 
@@ -46,14 +55,23 @@ function calculateTimeLeft(targetDateStr?: string) {
 export function EventsSection() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
+  const [subscribeSuccessMsg, setSubscribeSuccessMsg] = useState("");
 
-  const countdownConfig: LiveCountdownConfig | undefined = eventsData.liveCountdown;
+  const countdownConfig: LiveCountdownConfig | undefined =
+    eventsData.liveCountdown;
   const showCountdown = Boolean(
-    countdownConfig && countdownConfig.enabled && countdownConfig.targetDate
+    countdownConfig && countdownConfig.enabled && countdownConfig.targetDate,
   );
 
   const [mounted, setMounted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
 
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -79,25 +97,67 @@ export function EventsSection() {
     return () => clearInterval(timer);
   }, [showCountdown, countdownConfig?.targetDate]);
 
-  const displayTimeLeft = mounted ? timeLeft : { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  const displayTimeLeft = mounted
+    ? timeLeft
+    : { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setTimeout(() => setSubscribed(false), 4000);
-      setEmail("");
+    if (!email) return;
+
+    setSubscribing(true);
+    setSubscribeError("");
+    setSubscribeSuccessMsg("");
+
+    try {
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "event_subscription",
+          email: email,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        setSubscribed(true);
+        setSubscribeSuccessMsg(
+          data.message || "Subscribed! Details sent via SMTP.",
+        );
+        setEmail("");
+        setTimeout(() => {
+          setSubscribed(false);
+          setSubscribeSuccessMsg("");
+        }, 5000);
+      } else {
+        setSubscribeError(data.error || "Subscription failed. Please try again.");
+      }
+    } catch (err) {
+      console.error("Subscribe error:", err);
+      setSubscribeError("Network error while subscribing.");
+    } finally {
+      setSubscribing(false);
     }
   };
 
-  const timelineEvents: TimelineEvent[] = (eventsData.timelineEvents || []) as TimelineEvent[];
+  const timelineEvents: TimelineEvent[] = (eventsData.timelineEvents ||
+    []) as TimelineEvent[];
 
   return (
-    <section id="events" className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 overflow-x-clip relative">
+    <section
+      id="events"
+      className="w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-8 sm:py-20 border-t-2 border-[#7C3AED]/30 overflow-x-clip relative"
+    >
       {/* Hero Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start mb-8 sm:mb-16">
         {/* Left text */}
-        <div className={showCountdown ? "lg:col-span-8 relative" : "lg:col-span-12 relative"}>
+        <div
+          className={
+            showCountdown ? "lg:col-span-8 relative" : "lg:col-span-12 relative"
+          }
+        >
           <div className="sticker-tag mb-3 sm:mb-4">
             <Radio className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-pulse text-[#A78BFA]" />
             <span>SOCIETY EVENTS & TIMELINE</span>
@@ -109,7 +169,8 @@ export function EventsSection() {
           </h2>
 
           <p className="text-xs sm:text-lg text-[#9C94B8] font-medium leading-relaxed max-w-2xl bg-[#12111A] p-3.5 sm:p-5 rounded-2xl border-2 border-[#7C3AED]/40 shadow-[3px_3px_0px_#7C3AED]">
-            Scheduled technical symposiums, hackathons, and software engineering deep-dives illustrated as mini posters in our society world.
+            Scheduled technical symposiums, hackathons, and software engineering
+            deep-dives illustrated as mini posters in our society world.
           </p>
 
           <div className="absolute top-0 right-10 hidden md:block">
@@ -150,58 +211,72 @@ export function EventsSection() {
                   <span className="text-lg sm:text-2xl font-black text-[#C4B5FD] drop-shadow-[0_0_8px_rgba(196,181,253,0.5)]">
                     {String(displayTimeLeft.days).padStart(2, "0")}
                   </span>
-                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">DAYS</span>
+                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">
+                    DAYS
+                  </span>
                 </div>
                 <div className="bg-[#0A0A0F] border-2 border-[#7C3AED]/50 p-1.5 sm:p-2.5 rounded-xl shadow-inner">
                   <span className="text-lg sm:text-2xl font-black text-[#C4B5FD] drop-shadow-[0_0_8px_rgba(196,181,253,0.5)]">
                     {String(displayTimeLeft.hours).padStart(2, "0")}
                   </span>
-                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">HRS</span>
+                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">
+                    HRS
+                  </span>
                 </div>
                 <div className="bg-[#0A0A0F] border-2 border-[#7C3AED]/50 p-1.5 sm:p-2.5 rounded-xl shadow-inner">
                   <span className="text-lg sm:text-2xl font-black text-[#C4B5FD] drop-shadow-[0_0_8px_rgba(196,181,253,0.5)]">
                     {String(displayTimeLeft.minutes).padStart(2, "0")}
                   </span>
-                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">MINS</span>
+                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">
+                    MINS
+                  </span>
                 </div>
                 <div className="bg-[#0A0A0F] border-2 border-[#7C3AED]/50 p-1.5 sm:p-2.5 rounded-xl shadow-inner">
                   <span className="text-lg sm:text-2xl font-black text-[#A78BFA] drop-shadow-[0_0_8px_rgba(167,139,250,0.5)]">
                     {String(displayTimeLeft.seconds).padStart(2, "0")}
                   </span>
-                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">SECS</span>
+                  <span className="block text-[8px] sm:text-[9px] text-[#9C94B8] uppercase font-bold">
+                    SECS
+                  </span>
                 </div>
               </div>
 
-              {countdownConfig.buttonText && (() => {
-                const countdownLink =
-                  countdownConfig.googleFormUrl ||
-                  countdownConfig.registrationUrl ||
-                  countdownConfig.buttonHref ||
-                  "#contact";
-                const isCountdownExternal =
-                  countdownLink.startsWith("http://") ||
-                  countdownLink.startsWith("https://");
-                return (
-                  <a
-                    href={countdownLink}
-                    target={isCountdownExternal ? "_blank" : undefined}
-                    rel={isCountdownExternal ? "noopener noreferrer" : undefined}
-                    className="mt-2 w-full py-2.5 sm:py-3.5 btn-glow rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-widest text-center block shadow-md cursor-pointer"
-                  >
-                    {countdownConfig.buttonText}
-                  </a>
-                );
-              })()}
+              {countdownConfig.buttonText &&
+                (() => {
+                  const countdownLink =
+                    countdownConfig.googleFormUrl ||
+                    countdownConfig.registrationUrl ||
+                    countdownConfig.buttonHref ||
+                    "#contact";
+                  const isCountdownExternal =
+                    countdownLink.startsWith("http://") ||
+                    countdownLink.startsWith("https://");
+                  return (
+                    <a
+                      href={countdownLink}
+                      target={isCountdownExternal ? "_blank" : undefined}
+                      rel={
+                        isCountdownExternal ? "noopener noreferrer" : undefined
+                      }
+                      className="mt-2 w-full py-2.5 sm:py-3.5 btn-glow rounded-xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-widest text-center block shadow-md cursor-pointer"
+                    >
+                      {countdownConfig.buttonText}
+                    </a>
+                  );
+                })()}
             </motion.div>
           </div>
         )}
       </div>
 
       {/* Timeline Section with Scroll-driven Flowing Line & Pop-up Cards */}
-      <div ref={timelineRef} className="relative max-w-4xl mx-auto mb-10 sm:mb-24">
+      <div
+        ref={timelineRef}
+        className="relative max-w-4xl mx-auto mb-10 sm:mb-24"
+      >
         {/* Static Background Line Track */}
         <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-1.5 sm:w-2 bg-[#1A1729] -translate-x-1/2 z-0 rounded-full" />
-        
+
         {/* Flowing Illuminated Progress Line */}
         <motion.div
           style={{ scaleY, transformOrigin: "top" }}
@@ -318,7 +393,10 @@ export function EventsSection() {
           </p>
         </div>
 
-        <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-0">
+        <form
+          onSubmit={handleSubscribe}
+          className="flex flex-col sm:flex-row gap-0"
+        >
           <input
             type="email"
             required
@@ -329,21 +407,38 @@ export function EventsSection() {
           />
           <button
             type="submit"
-            className="btn-glow px-4 sm:px-6 py-2.5 sm:py-3.5 font-mono text-[11px] sm:text-xs font-black uppercase tracking-widest rounded-b-xl sm:rounded-bl-none sm:rounded-r-xl whitespace-nowrap cursor-pointer"
+            disabled={subscribing}
+            className="btn-glow px-4 sm:px-6 py-2.5 sm:py-3.5 font-mono text-[11px] sm:text-xs font-black uppercase tracking-widest rounded-b-xl sm:rounded-bl-none sm:rounded-r-xl whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            SUBSCRIBE TO UPDATES
+            {subscribing ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin text-white" />
+                <span>SUBSCRIBING...</span>
+              </>
+            ) : (
+              <span>SUBSCRIBE TO UPDATES</span>
+            )}
           </button>
         </form>
 
         {subscribed && (
           <div className="col-span-full bg-[#1F1B30] text-[#C4B5FD] border-2 border-[#7C3AED] p-3 sm:p-3.5 rounded-xl font-mono text-[10px] sm:text-xs font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#A78BFA]" />
-            THANK YOU FOR SUBSCRIBING! YOU ARE NOW ON OUR MAILING LIST.
+            <CheckCircle2 className="w-4 h-4 text-[#A78BFA] shrink-0" />
+            <span>
+              {subscribeSuccessMsg ||
+                "THANK YOU FOR SUBSCRIBING! YOU ARE NOW ON OUR MAILING LIST."}
+            </span>
+          </div>
+        )}
+
+        {subscribeError && (
+          <div className="col-span-full bg-rose-500/10 text-rose-300 border-2 border-rose-500/40 p-3 sm:p-3.5 rounded-xl font-mono text-[10px] sm:text-xs font-bold flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <span>{subscribeError}</span>
           </div>
         )}
       </div>
 
-      {/* Subtle Hidden Watermark */}
       <span
         className="absolute bottom-4 right-6 font-mono font-black text-[#A78BFA]/[0.15] text-[10px] pointer-events-none select-none tracking-widest z-0"
         aria-hidden="true"
