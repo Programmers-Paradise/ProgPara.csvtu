@@ -15,7 +15,11 @@ import {
   DoodleTape,
 } from "@/components/DoodleIllustrations";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  isLoaderFinished?: boolean;
+}
+
+export function HeroSection({ isLoaderFinished = true }: HeroSectionProps) {
   // Normalized mouse coordinates from -1 to +1
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [cursorHeroPos, setCursorHeroPos] = useState({ x: 200, y: 200 });
@@ -41,12 +45,19 @@ export function HeroSection() {
   ];
 
   useEffect(() => {
+    if (!isLoaderFinished) {
+      setCurrentSlideIndex(0);
+      return;
+    }
+
+    setCurrentSlideIndex(0);
+
     const timer = setInterval(() => {
       setCurrentSlideIndex((prev) => (prev + 1) % slideshowItems.length);
     }, 4000);
 
     return () => clearInterval(timer);
-  }, [slideshowItems.length]);
+  }, [isLoaderFinished, slideshowItems.length]);
 
   // Preload all gallery slideshow images into browser cache immediately on mount
   useEffect(() => {

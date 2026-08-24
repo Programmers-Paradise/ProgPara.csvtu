@@ -7,10 +7,10 @@
     "shortCategory": "AI / ML",
     "shortTagline": "Build intelligent systems.",
     "domainTags": [
-      "AI Research",
+      "Generative AI",
+      "RAG & LLMs",
       "Computer Vision",
-      "LLMs",
-      "MLOps"
+      "AI Agents"
     ],
     "tagline": "Pioneering Machine Intelligence, Deep Learning & LLM Systems",
     "categoryLabel": "Artificial Intelligence & Machine Learning",
@@ -18,30 +18,36 @@
     "accentColor": "#06B6D4",
     "borderColor": "#0891B2",
     "badge": "AI & ML LAB",
-    "summary": "GNOSVIA is the dedicated Artificial Intelligence and Machine Learning wing of ProgPara Technical Society — building deep learning models, neural invigilation systems, and CSVTU assistant chatbots.",
-    "detailedDescription": "GNOSVIA is the AI and Machine Learning club of ProgPara Technical Society. Members explore deep learning, natural language processing, computer vision, data pipelines (MLOps), neural networks, and fine-tuning open-source foundation models like LLaMA and Mistral for campus and real-world applications.",
+    "summary": "GNOSVIA is the dedicated Artificial Intelligence and Machine Learning wing of ProgPara Technical Society — building deep learning models, RAG pipelines, virtual companions, and AI agents.",
+    "detailedDescription": "GNOSVIA is the AI and Machine Learning club of ProgPara Technical Society. Focus areas include Machine Learning, Deep Learning, Generative AI, RAG Systems, LLMs, Computer Vision, and LangChain, progressing towards AI Agents, Multimodal AI, NLP, Agentic AI, and AI Research.",
     "features": [
-      "Deep Learning & Neural Network Architecture",
-      "Computer Vision & Image Processing",
-      "LLM Fine-Tuning & Autonomous AI Agents",
-      "MLOps & Automated Model Deployment"
+      "Machine Learning & Deep Learning Models",
+      "RAG Systems & LLM Applications",
+      "AI-Based Virtual Companions & Computer Vision",
+      "Autonomous AI Agents & Agentic Workflows"
     ],
     "techStack": [
-      "Python",
-      "PyTorch",
-      "TensorFlow",
-      "OpenCV",
-      "FastAPI",
+      "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
+      "RAG",
+      "LLMs",
+      "Computer Vision",
       "LangChain",
-      "HuggingFace",
-      "NumPy"
+      "AI Agents",
+      "Multimodal AI",
+      "NLP",
+      "Agentic AI",
+      "AI Research",
+      "Python",
+      "PyTorch"
     ],
-     "meetingSchedule": "",
+    "meetingSchedule": "",
     "stats": {
-      "membersCount": 10,
-      "activeProjects": 3,
+      "membersCount": 17,
+      "activeProjects": 6,
       "workshops-taken": 13,
-      "rankOrMetric": "99.4% Accuracy"
+      "rankOrMetric": "AI & ML Wing"
     },
     "lead": {
       "name": "VANSH GUPTA",
@@ -65,6 +71,47 @@
       "imagePosition": "center 10%"
     },
     "members": [],
+    "teams": [
+      {
+        "name": "NLP Team",
+        "mentors": ["Sharad Singh Thakur (7th Sem)"],
+        "members": [
+          "Gyan Prakash (5th Sem)",
+          "Lukeshwari Sahu (5th Sem)",
+          "Harshlata Kosare (3rd Sem)",
+          "Tripti Nirmalkar (3rd Sem)"
+        ]
+      },
+      {
+        "name": "MAI Team",
+        "mentors": ["Sharad Singh Thakur (7th Sem)"],
+        "members": [
+          "Nitesh Verma (5th Sem)",
+          "Vivek Pandey (5th Sem)",
+          "Gaurav Mishra (5th Sem)",
+          "Suvam Jena (3rd Sem)"
+        ]
+      },
+      {
+        "name": "R&O Team",
+        "mentors": ["Sharad Singh Thakur (6th Sem)", "Abhinav Shukla (6th Sem)"],
+        "members": [
+          "Sanjay Singh (7th Sem)",
+          "Bhagyrashri Sahu (7th Sem)"
+        ]
+      },
+      {
+        "name": "CV Team",
+        "mentors": ["Abhinav Shukla (6th Sem)"],
+        "members": [
+          "Deepesh Batra (5th Sem)",
+          "Peehu Agrawal (7th Sem)",
+          "Harshita Gavel (7th Sem)",
+          "Falguni Dubey (3rd Sem)",
+          "Doorvi Sahu (5th Sem)"
+        ]
+      }
+    ],
     "upcomingEvents": [
       {
         "title": "Building Autonomous LLM Agents with LangChain",
@@ -79,11 +126,35 @@
     ],
     "activeProjectsList": [
       {
-        "title": "",
-        "desc": "",
-        "status": ""
+        "title": "AI Knowledge Assistant — RAG System",
+        "desc": "Developing a Retrieval-Augmented Generation (RAG) based AI system capable of processing documents, performing semantic search, and generating context-aware responses using embeddings, vector databases, LangChain, and Large Language Models (LLMs).",
+        "status": "CURRENT WORK"
+      },
+      {
+        "title": "AI-Based Virtual Friend",
+        "desc": "Developing an intelligent virtual companion that combines conversational AI, computer vision, and emotion-aware interaction to create a more natural and engaging user experience.",
+        "status": "CURRENT WORK"
+      },
+      {
+        "title": "Machine Learning, Deep Learning & Generative AI",
+        "desc": "Working on and experimenting with a range of Machine Learning, Deep Learning, and Generative AI models, with hands-on experience in data preprocessing, model training, evaluation, neural networks, CNNs, NLP, and modern AI frameworks including LangChain.",
+        "status": "CURRENT WORK"
+      },
+      {
+        "title": "Generative AI & LLM Applications",
+        "desc": "Exploring advanced applications of Large Language Models, RAG pipelines, multimodal AI, and AI-powered knowledge systems to address real-world problems.",
+        "status": "FUTURE WORK"
+      },
+      {
+        "title": "AI Agent Systems",
+        "desc": "Building intelligent AI agents capable of reasoning, using external tools, maintaining context and memory, and executing multi-step tasks autonomously.",
+        "status": "FUTURE WORK"
+      },
+      {
+        "title": "AI Research & Innovation",
+        "desc": "Exploring emerging areas including NLP, Advanced Computer Vision, Agentic AI, Multimodal AI, and AI-driven automation, with an emphasis on research-oriented experimentation and deployable real-world solutions.",
+        "status": "FUTURE WORK"
       }
-     
     ],
     "terminalSnippet": {
       "header": "GNOSVIA MODEL EVALUATION",
@@ -164,7 +235,7 @@
     "coLead2": {
       "name": "AMAN SONWANI",
       "role": "VICE PRESIDENT (TECHNICAL)",
-      "image": "",
+      "image": "/members/AmanSonwani.jpeg",
       "linkedin": "",
       "github": "",
       "instagram": "",
@@ -207,8 +278,8 @@
     "domainTags": [
       "Smart Contract Auditing",
       "Penetration Testing",
-      "Cryptography",
-      "CTF Competitions"
+      "Bug Bounty & CTFs",
+      "Cybersecurity Awareness"
     ],
     "tagline": "Securing Digital Infrastructure, Smart Contracts & Ethical Hacking",
     "categoryLabel": "Blockchain & Cybersecurity",
@@ -216,13 +287,13 @@
     "accentColor": "#8B5CF6",
     "borderColor": "#7C3AED",
     "badge": "BLOCKCHAIN & CYBERSEC",
-    "summary": "AEGIS (AGIS) is the Blockchain and Cybersecurity club of ProgPara Technical Society — auditing smart contracts, securing decentralized protocols, conducting penetration tests, and competing in CTFs.",
-    "detailedDescription": "AEGIS (AGIS) is the dedicated Blockchain and Cybersecurity wing of ProgPara Technical Society. Members master Web3 architecture, Solidity smart contract auditing, network security, penetration testing (OWASP Top 10), zero-knowledge cryptography, binary exploitation, and Capture The Flag (CTF) defense strategies.",
+    "summary": "AEGIS (AGIS) is the Blockchain and Cybersecurity club of ProgPara Technical Society — auditing smart contracts, analyzing defenses, conducting CTFs, and driving cyber awareness.",
+    "detailedDescription": "AEGIS (AGIS) is the dedicated Blockchain and Cybersecurity wing of ProgPara Technical Society. Members master Web3 architecture, Solidity smart contract security, networking fundamentals, threat analysis, ethical hacking, Bug Bounty competitions, and Capture The Flag (CTF) defense strategies.",
     "features": [
-      "Smart Contract Security & Web3 Auditing",
-      "Web & Network Penetration Testing",
-      "Zero-Trust Architecture & Cryptography",
-      "Intra-College CTF Hacking Competitions"
+      "Smart Contract Vulnerability & Audit Analysis",
+      "Keylogger Detection & Defense Research",
+      "Networking & Network Architecture Labs",
+      "Bug Bounty & Capture The Flag (CTF) Competitions"
     ],
     "techStack": [
       "Solidity",
@@ -237,14 +308,14 @@
     ],
     "meetingSchedule": "",
     "stats": {
-      "membersCount":6,
-      "activeProjects": 1,
+      "membersCount": 7,
+      "activeProjects": 6,
       "workshops": 4
     },
     "lead": {
       "name": "SHUBHANKIT RANJAN",
       "role": "PRESIDENT",
-      "image": "",
+      "image": "/members/subhankit_ranjan.jpeg",
       "linkedin": "",
       "github": "",
       "instagram": "",
@@ -260,15 +331,62 @@
       "email": "ashlesharamteke02@gmail.com"
     },
     "members": [],
+    "teams": [
+      {
+        "name": "AEGIS Security & Research Squad",
+        "mentors": [],
+        "members": [
+          "Divyansh Patel (3rd Sem)",
+          "Himank Gupta (3rd Sem)",
+          "Deepesh Batra (5th Sem)",
+          "Nomend Sahu (5th Sem)",
+          "Vrushabh Nipane (5th Sem)"
+        ]
+      }
+    ],
     "upcomingEvents": [
       {
-        "title": "",
-        "date": "",
-        "type": ""
+        "title": "Workshop on Networking & Core Protocols",
+        "date": "Coming Soon",
+        "type": "Workshop"
+      },
+      {
+        "title": "Bug Bounty & CTF Championship",
+        "date": "Coming Soon",
+        "type": "Competition"
       }
     ],
     "activeProjectsList": [
-     
+      {
+        "title": "Smart Contract Analysis",
+        "desc": "An ongoing project focused on examining blockchain-based smart contracts to identify security vulnerabilities and coding flaws. This involves analyzing contract logic for issues like reentrancy attacks, integer overflows, and access control flaws. The goal is to strengthen the security posture of decentralized applications before deployment.",
+        "status": "CURRENT WORK"
+      },
+      {
+        "title": "Keylogger",
+        "desc": "An ongoing technical project involving the study and development of keystroke-logging tools to understand how such attacker techniques function. The focus is on analyzing detection and defense mechanisms against keyloggers. This research helps build stronger protections against credential theft and surveillance-based attacks.",
+        "status": "CURRENT WORK"
+      },
+      {
+        "title": "Workshops on Networking",
+        "desc": "A planned workshop aimed at building foundational networking knowledge among participants. It will cover core concepts like IP addressing, protocols, and network architecture. This forms the essential base needed for deeper cybersecurity learning.",
+        "status": "FUTURE WORK"
+      },
+      {
+        "title": "Competitions on Bug Bounty and Capture The Flag",
+        "desc": "Upcoming competitive events designed to give participants hands-on experience in real-world vulnerability hunting and problem-solving. Bug Bounty challenges will focus on finding live security flaws, while CTFs will test a broader range of offensive and defensive skills. These events help sharpen practical, applied cybersecurity abilities.",
+        "status": "FUTURE WORK"
+      },
+      {
+        "title": "Workshop on Cybercrime and Cyber-awareness",
+        "desc": "A planned outreach session focused on educating a broader audience about common cyber threats and safe online practices. Topics will likely include phishing, scams, social engineering, and basic digital hygiene. The aim is to build awareness and reduce vulnerability among everyday users.",
+        "status": "FUTURE WORK"
+      },
+      {
+        "title": "Workshop on Roadmap and Future in Cybersecurity",
+        "desc": "A career-focused workshop designed to guide newcomers on how to enter and grow within the cybersecurity field. It will cover learning paths, certifications, specializations, and industry expectations. The goal is to help participants make informed decisions about their cybersecurity career journey.",
+        "status": "FUTURE WORK"
+      }
     ],
     "terminalSnippet": {
       "header": "AEGIS SECURITY AUDIT STREAM",
@@ -285,27 +403,27 @@
     "id": "ace",
     "sectionId": "club-ace",
     "name": "ACE",
-    "shortCode": "ACE // CODE-CP",
+    "shortCode": "ACE // ALGO-ARENA",
     "shortCategory": "ALGORITHMS / CP",
-    "shortTagline": "Master algorithmic thinking.",
+    "shortTagline": "Master algorithmic thinking & Algo Arena contests.",
     "domainTags": [
+      "Algo Arena Contests",
       "Dynamic Programming",
       "Graph Algorithms",
-      "ICPC Preparation",
-      "Code Contests"
+      "ICPC Preparation"
     ],
-    "tagline": "Mastering Algorithmic Thinking, Data Structures & ICPC Contest Strategy",
+    "tagline": "Mastering Algorithmic Thinking, Data Structures & Algo Arena Contests",
     "categoryLabel": "Competitive Programming & Algorithms",
     "logo": "/club-logo/Ace.png",
     "accentColor": "#F59E0B",
     "borderColor": "#D97706",
-    "badge": "PARENT CLUB OF MATRIX",
-    "summary": "ACE (Association of Coding Engineers) is the flagship Competitive Programming club of ProgPara Technical Society and parent club of Matrix — training students for ICPC, Codeforces, and algorithmic mastery.",
-    "detailedDescription": "ACE is the Competitive Programming club of ProgPara Technical Society and the parent club of Matrix (Open Source Club). Members practice dynamic programming, graph theory, advanced data structures, segment trees, and mathematical algorithms, representing CSVTU in ICPC regionals, Codeforces, CodeChef, and national hackathons.",
+    "badge": "OFFICIAL CP & ALGO ARENA CLUB",
+    "summary": "ACE (Association of Coding Engineers) is the flagship Competitive Programming club of ProgPara Technical Society and parent club of Matrix — hosting Algo Arena (the official college CP contest) and training students for ICPC and Codeforces.",
+    "detailedDescription": "ACE is the Competitive Programming club of ProgPara Technical Society and the parent club of Matrix (Open Source Club). ACE organizes Algo Arena, the official competitive programming contest series at CSVTU. Members practice dynamic programming, graph theory, advanced data structures, segment trees, and mathematical algorithms, representing CSVTU in ICPC regionals, Codeforces, CodeChef, and national hackathons.",
     "features": [
-      "Weekly ProgPara Code Clash Contests",
+      "Algo Arena — Official CSVTU College Contest Series",
+      "Inter-College & Intra-College Algo Arena Contests",
       "ICPC & Codeforces Division Mentorship",
-      "Advanced Graph & Dynamic Programming Labs",
       "Parent Club Guidance & Algorithmic Foundations"
     ],
     "techStack": [
@@ -319,10 +437,11 @@
     ],
     "meetingSchedule": "",
     "stats": {
-      "membersCount": 5,
-      "monthlyContests": 2,
+      "membersCount": 2,
+      "activeProjects": 3,
+      "projectsLabel": "CONTESTS HELD",
       "workshops": 4,
-      "rankOrMetric": ""
+      "rankOrMetric": "3 Contests Held"
     },
     "lead": {
       "name": "ANSH TAYAL",
@@ -346,41 +465,41 @@
     "members": [],
     "upcomingEvents": [
       {
-        "title": "Weekly ProgPara ACE Code Clash #42",
-        "date": "Aug 17, 2026",
-        "type": "Contest"
+        "title": "Algo Arena (Inter-College Level)",
+        "date": "Last Year Techfest",
+        "type": "Inter-College Contest"
       },
       {
-        "title": "ICPC Regional Prep Bootcamp",
-        "date": "Sep 05, 2026",
-        "type": "Bootcamp"
+        "title": "Algo Arena (Intra-College Level)",
+        "date": "Recent College Contest",
+        "type": "Intra-College Contest"
       }
     ],
     "activeProjectsList": [
       {
+        "title": "Algo Arena Official Contest Platform",
+        "desc": "Official CSVTU college competitive programming contest series hosted by ACE",
+        "status": "OFFICIAL CONTEST"
+      },
+      {
         "title": "ACE Problem Set Archive",
-        "desc": "Curated 500+ CSVTU algorithmic problem repository",
+        "desc": "Curated 500+ CSVTU algorithmic problem repository for Algo Arena",
         "status": "LIVE"
       },
       {
         "title": "Algo Visualizer Engine",
         "desc": "Interactive graph & tree algorithm visualizer for students",
         "status": "PRODUCTION"
-      },
-      {
-        "title": "ICPC Team Arena Portal",
-        "desc": "Real-time team contest environment simulation",
-        "status": "ACTIVE"
       }
     ],
     "terminalSnippet": {
-      "header": "ACE CONTEST JUDGE FEED",
+      "header": "ALGO ARENA CONTEST JUDGE FEED",
       "lines": [
         "$ g++ -O3 solution.cpp -o main && ./main < input.txt",
-        ">> EXECUTING DIJKSTRA SHORTED PATH WITH BINARY HEAP...",
-        ">> COMPLEXITY: O((V + E) log V) | RUNTIME: 4ms | RAM: 1.2MB",
-        ">> VERIFYING AGAINST 100 HIDDEN TESTCASES...",
-        "[ACCEPTED] VERDICT: ACCEPTED (100/100 PTS)"
+        ">> EXECUTING DIJKSTRA SHORTEST PATH WITH BINARY HEAP...",
+        ">> ALGO ARENA TESTCASES: 100/100 PASSED | RUNTIME: 4ms | RAM: 1.2MB",
+        ">> VERIFYING SUBMISSION AGAINST ALGO ARENA SYSTEM...",
+        "[ACCEPTED] ALGO ARENA VERDICT: ACCEPTED (100/100 PTS)"
       ]
     }
   },

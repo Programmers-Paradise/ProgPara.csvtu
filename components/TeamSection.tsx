@@ -343,50 +343,76 @@ export function TeamSection() {
           — FACULTY INCHARGES & MENTORS —
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto mb-6">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-2xl mx-auto mb-8">
           {facultyMembers.map((member) => (
-            <div
-              key={member.name}
-              className="cartoon-box p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 relative group shadow-[4px_4px_0px_#7C3AED]"
-            >
-              <DoodleTape className="absolute -top-3 left-4 hidden sm:block" />
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 border-[#7C3AED] shrink-0">
-                <MemberAvatar src={member.image} name={member.name} />
+            <div key={member.name} className="relative pt-3 w-full sm:w-[280px] max-w-[320px]">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-[#7C3AED] text-white font-mono text-[8px] sm:text-[9px] font-black px-2 sm:px-3 py-0.5 rounded-full border border-white/30 z-20 uppercase tracking-widest shadow-md truncate max-w-[90%]">
+                FACULTY INCHARGE
               </div>
-              <div className="flex-1 min-w-0">
-                <h4 className="font-black text-xs sm:text-sm text-[#F5F3FF] truncate uppercase">
-                  {member.name}
-                </h4>
-                <p className="text-[9px] sm:text-[10px] font-mono font-bold text-[#A78BFA]">
-                  {member.role}
-                </p>
-                {member.email ? (
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="text-[9px] sm:text-[10px] font-mono text-[#9C94B8] hover:text-white block truncate mt-0.5"
-                    title={member.email}
-                  >
-                    {member.email}
-                  </a>
-                ) : null}
-                {member.linkedin && member.linkedin !== "#" ? (
-                  <a
-                    href={member.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-mono text-[#C4B5FD] hover:text-white mt-1"
-                  >
-                    <LinkedinIcon className="w-3 h-3 text-[#A78BFA]" />
-                    <span>LINKEDIN</span>
-                  </a>
-                ) : null}
+
+              <div className="cartoon-box p-3 sm:p-5 flex flex-col items-center text-center group h-full justify-between shadow-[4px_4px_0px_#7C3AED] sm:shadow-[6px_6px_0px_#7C3AED]">
+                <div className="space-y-2 sm:space-y-3 w-full flex flex-col items-center">
+                  <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#7C3AED] group-hover:border-[#C4B5FD] transition-colors relative shadow-inner">
+                    <MemberAvatar
+                      src={member.image}
+                      name={member.name}
+                      imagePosition={member.imagePosition}
+                      imageScale={member.imageScale}
+                    />
+                  </div>
+
+                  <div className="w-full px-1">
+                    <h4 className="font-black text-xs sm:text-base text-[#F5F3FF] uppercase tracking-tight leading-snug truncate">
+                      {member.name}
+                    </h4>
+                    <p className="text-[10px] sm:text-xs font-mono font-extrabold text-[#A78BFA] mt-0.5 truncate">
+                      {member.role}
+                    </p>
+                    {member.email ? (
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="text-[9px] sm:text-[11px] font-mono text-[#9C94B8] hover:text-[#C4B5FD] mt-0.5 block truncate max-w-full transition-colors"
+                        title={member.email}
+                      >
+                        {member.email}
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* Social & Contact Links Bar */}
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2 pt-2.5 sm:pt-4 w-full border-t border-[#7C3AED]/20 mt-3 sm:mt-4">
+                  {member.email ? (
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                      aria-label={`Email ${member.name}`}
+                      title={`Email: ${member.email}`}
+                    >
+                      <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </a>
+                  ) : null}
+
+                  {member.linkedin && member.linkedin !== "#" ? (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                      aria-label="LinkedIn Profile"
+                      title="LinkedIn Profile"
+                    >
+                      <LinkedinIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* View Other Faculty Toggle */}
-        <div className="flex flex-col items-center">
+        {/* View Other Faculty Toggle (Commented out for now) */}
+        {/* <div className="flex flex-col items-center">
           <button
             onClick={() => setShowOtherFaculty(!showOtherFaculty)}
             aria-expanded={showOtherFaculty}
@@ -419,7 +445,7 @@ export function TeamSection() {
               ))}
             </div>
           )}
-        </div>
+        </div> */}
       </div>
 
       <hr className="border-t-2 border-[#7C3AED]/20 mb-6 sm:mb-10" />

@@ -72,7 +72,7 @@ export default function Home() {
         <Navbar activeSection={activeSection} />
 
         <div className="w-full flex flex-col items-center gap-4 sm:gap-16 pt-2 sm:pt-4">
-          <HeroSection />
+          <HeroSection isLoaderFinished={loaderFinished} />
           <TeamSection />
           <ClubsSection />
           <ProjectsSection />

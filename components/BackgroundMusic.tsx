@@ -31,7 +31,7 @@ export function BackgroundMusic({
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.2); // Low sound & calm (20% default)
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(true);
   const [hasStarted, setHasStarted] = useState(false);
   const hasStartedRef = useRef(false);
 

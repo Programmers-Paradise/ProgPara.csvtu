@@ -98,13 +98,19 @@ export interface DedicatedClub {
   stats: {
     membersCount: number;
     activeProjects: number;
-    workshops: number;
+    projectsLabel?: string;
+    workshops?: number;
     rankOrMetric: string;
   };
   lead: ClubOfficerInfo;
   coLead?: ClubOfficerInfo;
   coLead2?: ClubOfficerInfo;
   members: ClubMember[];
+  teams?: {
+    name: string;
+    mentors: string[];
+    members: string[];
+  }[];
   upcomingEvents: {
     title: string;
     date: string;
@@ -754,7 +760,7 @@ Submitted via ProgPara Technical Society Portal
                       {activeClub.stats.activeProjects}
                     </span>
                     <span className="text-xs font-black text-[#9C94B8] uppercase">
-                      PROJECTS
+                      {activeClub.stats.projectsLabel || "PROJECTS"}
                     </span>
                   </div>
                 </div>
@@ -1072,6 +1078,66 @@ Submitted via ProgPara Technical Society Portal
                     </div>
                   </div>
                 ))}
+
+                {/* Sub-Teams Section */}
+                {activeClub.teams && activeClub.teams.length > 0 && (
+                  <div className="col-span-full mt-6 space-y-4 pt-6 border-t border-white/10">
+                    <h5 className="font-mono text-xs font-black uppercase text-[#A78BFA] tracking-wider">
+                      SUB-TEAMS & DOMAIN SPECIALISTS
+                    </h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {activeClub.teams.map((t, idx) => (
+                        <div
+                          key={idx}
+                          className="bg-[#1A1729] border border-white/15 rounded-2xl p-4 space-y-3 text-left shadow-sm"
+                        >
+                          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                            <span className="font-black text-sm text-[#F5F3FF] uppercase font-sans tracking-tight">
+                              {t.name}
+                            </span>
+                            <span className="text-[10px] font-mono font-bold text-[#C4B5FD] bg-[#7C3AED]/30 px-2 py-0.5 rounded border border-[#7C3AED]/50">
+                              {t.members.length} MEMBERS
+                            </span>
+                          </div>
+
+                          {t.mentors && t.mentors.length > 0 && (
+                            <div className="space-y-1">
+                              <span className="text-[9px] font-mono font-bold text-[#A78BFA] uppercase tracking-wider block">
+                                MENTOR{t.mentors.length > 1 ? "S" : ""}:
+                              </span>
+                              <div className="flex flex-wrap gap-1.5">
+                                {t.mentors.map((m, mIdx) => (
+                                  <span
+                                    key={mIdx}
+                                    className="text-[10px] font-mono font-bold text-[#F59E0B] bg-[#F59E0B]/15 px-2.5 py-1 rounded-lg border border-[#F59E0B]/40"
+                                  >
+                                    ★ {m}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="space-y-1">
+                            <span className="text-[9px] font-mono font-bold text-[#9C94B8] uppercase tracking-wider block">
+                              MEMBERS:
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {t.members.map((mem, memIdx) => (
+                                <span
+                                  key={memIdx}
+                                  className="text-[10px] font-mono font-bold text-[#C4B5FD] bg-[#161424] px-2.5 py-1 rounded-lg border border-white/10"
+                                >
+                                  {mem}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </motion.div>
           </AnimatePresence>
@@ -1159,7 +1225,10 @@ Submitted via ProgPara Technical Society Portal
                   >
                     {tab === "overview" && "OVERVIEW"}
                     {tab === "tech" && "TECH STACK"}
-                    {tab === "projects" && "PROJECTS & BUILDS"}
+                    {tab === "projects" &&
+                      (exploredClub.stats.projectsLabel
+                        ? `${exploredClub.stats.projectsLabel} & BUILDS`
+                        : "PROJECTS & BUILDS")}
                     {tab === "squad" && "CHAPTER TEAM"}
                     {tab === "terminal" && "CODE ENVIRONMENT"}
                   </button>
@@ -1353,11 +1422,13 @@ Submitted via ProgPara Technical Society Portal
                 </div>
               )}
 
-              {/* Tab 3: Active Builds */}
+              {/* Tab 3: Active Builds & Contests */}
               {modalTab === "projects" && (
                 <div className="space-y-4">
                   <h4 className="font-mono text-xs font-bold text-[#A78BFA] uppercase">
-                    ACTIVE LAB PROJECTS
+                    {exploredClub.stats.projectsLabel
+                      ? `${exploredClub.stats.projectsLabel} & CONTEST PLATFORM`
+                      : "ACTIVE LAB PROJECTS"}
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {exploredClub.activeProjectsList.map((proj, idx) => (
@@ -1548,6 +1619,66 @@ Submitted via ProgPara Technical Society Portal
                               </a>
                             ) : null}
                             <OfficerSocialLinks officer={mem} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Sub-Teams Section in Modal */}
+                  {exploredClub.teams && exploredClub.teams.length > 0 && (
+                    <div className="space-y-4 pt-4 border-t border-white/10">
+                      <h4 className="font-mono text-xs font-bold text-[#A78BFA] uppercase">
+                        SUB-TEAMS & DOMAIN SPECIALISTS
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {exploredClub.teams.map((t, idx) => (
+                          <div
+                            key={idx}
+                            className="bg-[#1A1729] border border-white/15 rounded-2xl p-4 space-y-3 text-left shadow-sm"
+                          >
+                            <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                              <span className="font-black text-sm text-[#F5F3FF] uppercase font-sans tracking-tight">
+                                {t.name}
+                              </span>
+                              <span className="text-[10px] font-mono font-bold text-[#C4B5FD] bg-[#7C3AED]/30 px-2 py-0.5 rounded border border-[#7C3AED]/50">
+                                {t.members.length} MEMBERS
+                              </span>
+                            </div>
+
+                            {t.mentors && t.mentors.length > 0 && (
+                              <div className="space-y-1">
+                                <span className="text-[9px] font-mono font-bold text-[#A78BFA] uppercase tracking-wider block">
+                                  MENTOR{t.mentors.length > 1 ? "S" : ""}:
+                                </span>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {t.mentors.map((m, mIdx) => (
+                                    <span
+                                      key={mIdx}
+                                      className="text-[10px] font-mono font-bold text-[#F59E0B] bg-[#F59E0B]/15 px-2.5 py-1 rounded-lg border border-[#F59E0B]/40"
+                                    >
+                                      ★ {m}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="space-y-1">
+                              <span className="text-[9px] font-mono font-bold text-[#9C94B8] uppercase tracking-wider block">
+                                MEMBERS:
+                              </span>
+                              <div className="flex flex-wrap gap-1.5">
+                                {t.members.map((mem, memIdx) => (
+                                  <span
+                                    key={memIdx}
+                                    className="text-[10px] font-mono font-bold text-[#C4B5FD] bg-[#161424] px-2.5 py-1 rounded-lg border border-white/10"
+                                  >
+                                    {mem}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
                           </div>
                         ))}
                       </div>
