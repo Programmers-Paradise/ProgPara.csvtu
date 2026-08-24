@@ -1,36 +1,48 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { DoodleTape } from "@/components/DoodleIllustrations";
 
 interface NavbarProps {
   activeSection?: string;
 }
 
 /**
- * Custom Animated Hamburger Icon with Smooth Morphing 3-Bar Transitions
+ * Custom Animated Toggle Icon:
+ * Morphs smoothly between 3-bar hamburger lines and a glowing `</>` code symbol!
  */
-function AnimatedHamburger({ isOpen }: { isOpen: boolean }) {
+function AnimatedCodingIcon({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="w-5 h-5 flex flex-col justify-center items-center gap-[4px] relative">
-      <motion.span
-        animate={isOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="w-5 h-[2.5px] bg-[#C4B5FD] rounded-full origin-center block shadow-[0_0_8px_#A78BFA]"
-      />
-      <motion.span
-        animate={isOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-        transition={{ duration: 0.2 }}
-        className="w-5 h-[2.5px] bg-[#A78BFA] rounded-full block"
-      />
-      <motion.span
-        animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="w-5 h-[2.5px] bg-[#C4B5FD] rounded-full origin-center block shadow-[0_0_8px_#A78BFA]"
-      />
+    <div className="w-6 h-6 flex items-center justify-center relative select-none">
+      <AnimatePresence mode="wait">
+        {!isOpen ? (
+          <motion.div
+            key="hamburger"
+            initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+            animate={{ rotate: 0, opacity: 1, scale: 1 }}
+            exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
+            className="flex flex-col justify-center items-center gap-[4px] w-5 h-5"
+          >
+            <span className="w-5 h-[2.5px] bg-[#C4B5FD] rounded-full block shadow-[0_0_8px_#A78BFA]" />
+            <span className="w-5 h-[2.5px] bg-[#A78BFA] rounded-full block" />
+            <span className="w-5 h-[2.5px] bg-[#C4B5FD] rounded-full block shadow-[0_0_8px_#A78BFA]" />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="codesign"
+            initial={{ rotate: 90, opacity: 0, scale: 0.6 }}
+            animate={{ rotate: 0, opacity: 1, scale: 1 }}
+            exit={{ rotate: -90, opacity: 0, scale: 0.6 }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
+            className="flex items-center justify-center text-[#A78BFA] font-black text-sm font-mono tracking-tighter drop-shadow-[0_0_10px_rgba(167,139,250,0.9)]"
+          >
+            &lt;/&gt;
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -94,9 +106,9 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
     <header className="sticky top-0 z-50 w-full flex justify-center pt-2 px-3 sm:px-6 pointer-events-none">
       <div className="relative w-full max-w-[1400px] flex flex-col items-center pointer-events-auto">
         <nav
-          className={`w-full h-[64px] sm:h-[70px] px-3 sm:px-6 xl:px-10 rounded-2xl sm:rounded-3xl flex items-center justify-between gap-3 xl:gap-4 border-2 transition-all duration-500 ${
-            scrolled
-              ? "bg-[#0E0D16]/98 backdrop-blur-2xl shadow-[0_12px_45px_rgba(0,0,0,0.85),0_0_30px_rgba(124,58,237,0.4)] border-[#7C3AED]/70 scale-[0.99]"
+          className={`w-full h-[64px] sm:h-[70px] px-3 sm:px-6 xl:px-10 rounded-2xl sm:rounded-3xl flex items-center justify-between gap-3 xl:gap-4 border-2 transition-all duration-300 ${
+            scrolled || mobileOpen
+              ? "bg-[#0E0D16]/98 backdrop-blur-2xl shadow-[0_12px_45px_rgba(0,0,0,0.85),0_0_30px_rgba(124,58,237,0.4)] border-[#7C3AED]/70"
               : "bg-[#12111A]/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.7),0_0_20px_rgba(124,58,237,0.25)] border-[#7C3AED]/40"
           }`}
         >
@@ -173,14 +185,17 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
             </a>
           </div>
 
-          {/* Animated Mobile Hamburger Button */}
+          {/* Animated Mobile/Tablet Toggle Button with Morphing Coding Icon */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="xl:hidden text-white p-2.5 sm:p-3 rounded-xl bg-[#1A1729] border border-[#7C3AED]/50 hover:bg-[#7C3AED] hover:border-[#A78BFA] transition-all cursor-pointer shadow-[3px_3px_0px_#7C3AED] active:translate-y-0.5"
+            className="xl:hidden text-white px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#1A1729] border border-[#7C3AED]/60 hover:bg-[#7C3AED] hover:border-[#A78BFA] transition-all cursor-pointer shadow-[3px_3px_0px_#7C3AED] active:translate-y-0.5 flex items-center gap-2"
             aria-label="Toggle Navigation Menu"
             title="Toggle Navigation"
           >
-            <AnimatedHamburger isOpen={mobileOpen} />
+            <AnimatedCodingIcon isOpen={mobileOpen} />
+            <span className="font-mono text-[10px] font-black uppercase text-[#C4B5FD]">
+              {mobileOpen ? "CLOSE" : "MENU"}
+            </span>
           </button>
 
           <span
@@ -191,100 +206,73 @@ export function Navbar({ activeSection: externalActiveSection }: NavbarProps) {
           </span>
         </nav>
 
-        {/* Animated Mobile Nav Dropdown Drawer & Backdrop */}
+        {/* Absolute Floating Menu Overlay for Mobile (Does NOT push Hero section down) */}
         <AnimatePresence>
           {mobileOpen && (
-            <>
-              {/* Dimmed Backdrop Overlay */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+            <motion.div
+              initial={{ height: 0, opacity: 0, scaleY: 0.95 }}
+              animate={{ height: "auto", opacity: 1, scaleY: 1 }}
+              exit={{ height: 0, opacity: 0, scaleY: 0.95 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="xl:hidden absolute top-full left-0 right-0 mt-2 bg-[#0E0D16]/98 backdrop-blur-2xl border-2 border-[#7C3AED]/70 rounded-3xl p-4 sm:p-6 flex flex-col gap-1.5 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(124,58,237,0.4)] z-50 overflow-hidden origin-top"
+            >
+              <div className="flex items-center justify-between pb-2 mb-1 border-b border-white/10 font-mono text-[10px] text-[#A78BFA]">
+                <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] animate-ping" />
+                  NAVIGATION MATRIX // &lt;/&gt;
+                </span>
+                <span className="text-[#C4B5FD] font-mono font-extrabold uppercase bg-[#7C3AED]/20 px-2 py-0.5 rounded border border-[#7C3AED]/40">
+                  PROGPARA
+                </span>
+              </div>
+
+              {navItems.map((item, idx) => {
+                const sectionId = item.href.substring(1);
+                const isActive = activeSection === sectionId;
+
+                return (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.025, duration: 0.18 }}
+                    onClick={() => setMobileOpen(false)}
+                    className={`text-xs sm:text-sm font-extrabold uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center justify-between transition-all ${
+                      isActive
+                        ? "bg-[#7C3AED] text-white shadow-[0_0_15px_rgba(124,58,237,0.6)] font-black"
+                        : "text-[#F5F3FF] hover:text-[#A78BFA] hover:bg-[#1A1729]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[10px] font-mono text-[#A78BFA] font-bold">
+                        0{idx + 1}.
+                      </span>
+                      <span>{item.label}</span>
+                    </div>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    )}
+                  </motion.a>
+                );
+              })}
+
+              <motion.a
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navItems.length * 0.025 + 0.04 }}
+                href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 xl:hidden"
-              />
-
-              {/* Mobile Drawer Container */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: -15 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92, y: -15 }}
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                className="xl:hidden fixed top-[80px] left-1/2 -translate-x-1/2 bg-[#12111A]/98 backdrop-blur-2xl border-2 border-[#7C3AED] rounded-3xl p-5 sm:p-6 w-[92%] max-w-[380px] flex flex-col items-center gap-2 shadow-[0_15px_50px_rgba(0,0,0,0.9),0_0_30px_rgba(124,58,237,0.4)] z-50 overflow-hidden"
+                className="w-full mt-2.5 btn-glow py-3 rounded-xl font-mono text-xs font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-lg"
               >
-                <DoodleTape className="absolute -top-3 right-8" />
-
-                {/* Mobile Drawer Header with Explicit Close Button */}
-                <div className="w-full flex items-center justify-between border-b border-[#7C3AED]/30 pb-3 mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-ping" />
-                    <span className="font-mono text-[11px] font-black text-[#C4B5FD] uppercase tracking-wider">
-                      NAVIGATION MENU
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[9px] font-bold text-[#7C3AED] uppercase bg-[#7C3AED]/20 px-2 py-0.5 rounded border border-[#7C3AED]/40 hidden sm:inline-block">
-                      PROGPARA
-                    </span>
-                    {/* Explicit Close Button */}
-                    <button
-                      onClick={() => setMobileOpen(false)}
-                      className="p-1.5 rounded-lg bg-[#1A1729] text-[#C4B5FD] hover:text-white hover:bg-[#7C3AED] border border-[#7C3AED]/40 transition-colors cursor-pointer flex items-center justify-center"
-                      aria-label="Close Navigation Menu"
-                      title="Close Menu"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Nav Items List with Staggered Fade-In */}
-                <div className="w-full flex flex-col gap-1 max-h-[60vh] overflow-y-auto pr-1">
-                  {navItems.map((item, idx) => {
-                    const sectionId = item.href.substring(1);
-                    const isActive = activeSection === sectionId;
-
-                    return (
-                      <motion.a
-                        key={item.label}
-                        href={item.href}
-                        initial={{ opacity: 0, x: -15 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.03, duration: 0.2 }}
-                        onClick={() => setMobileOpen(false)}
-                        className={`text-sm font-extrabold uppercase tracking-wider py-2.5 px-4 rounded-xl flex items-center justify-between transition-all ${
-                          isActive
-                            ? "bg-[#7C3AED] text-white shadow-[0_0_15px_rgba(124,58,237,0.6)] font-black"
-                            : "text-[#F5F3FF] hover:text-[#A78BFA] hover:bg-[#1A1729]"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                        )}
-                      </motion.a>
-                    );
-                  })}
-                </div>
-
-                {/* Mobile CTA Button */}
-                <motion.a
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: navItems.length * 0.03 + 0.08 }}
-                  href="#contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full mt-3 btn-glow py-3 rounded-xl font-mono text-xs font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-lg"
-                >
-                  <span>JOIN PPTS</span>
-                  <Sparkles className="w-4 h-4 text-white animate-pulse" />
-                </motion.a>
-              </motion.div>
-            </>
+                <span>JOIN PPTS</span>
+                <Sparkles className="w-4 h-4 text-white animate-pulse" />
+              </motion.a>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>
     </header>
   );
 }
+

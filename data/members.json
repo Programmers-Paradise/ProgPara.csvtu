@@ -180,46 +180,9 @@
     "badge": "TECH SECRETARY",
     "imagePosition": "center 20%"
   },
-  {
-    "name": "ASHLESHA MUKESH RAMTEKE",
-    "email": "ashlesharamteke02@gmail.com",
-    "github": "https://github.com/ashlesha2306",
-    "linkedin": "https://www.linkedin.com/in/ashlesha-ramteke23062007",
-    "instagram": "https://www.instagram.com/simply__ashhh",
-    "photoUrl": "/members/ashlesha_mukesh_ramteke.jpg",
-    "currentPosition": "Vice-president of Aegis",
-    "formerPosition": "",
-    "batchYear": "2025",
-    "category": "leads",
-    "badge": "AEGIS VICE-PRESIDENT"
-  },
-  {
-    "name": "HARSHIT KUMAR",
-    "email": "Harshitkumar810271@gmail.com",
-    "github": "https://github.com/Harshitttech",
-    "linkedin": "https://www.linkedin.com/in/harshit-kumar-connect",
-    "instagram": "",
-    "photoUrl": "/members/harshit_kumar.jpg",
-    "currentPosition": "Vice President of Ace Club",
-    "formerPosition": "",
-    "batchYear": "2025",
-    "category": "leads",
-    "badge": "ACE VICE-PRESIDENT"
-  },
  
-  {
-    "name": "ANSH TAYAL",
-    "email": "President_programming_ppts@csvtu.ac.in",
-    "github": "https://github.com/wide-shunks-67",
-    "linkedin": "https://www.linkedin.com/in/ansh-tayal-439b1b31a",
-    "instagram": "",
-    "photoUrl": "/members/ansh_tayal.png",
-    "currentPosition": "President (Ace)",
-    "formerPosition": "",
-    "batchYear": "2024",
-    "category": "leads",
-    "badge": "ACE PRESIDENT"
-  },
+ 
+  
   {
     "name": "KAVYA SAHU",
     "email": "kavyasahu.0712@gmail.com",
@@ -233,6 +196,7 @@
     "category": "secretaries",
     "badge": "PR & OUTREACH SECRETARY"
   },
+
   {
     "name": "SRIJAN DUBEY",
     "email": "srijandubey639@gmail.com",
@@ -248,6 +212,19 @@
     "imagePosition": "top 60%",
     "imageScale": 1.4
   },
+  {
+  "name": "Amanpreet Kaur ",
+  "email": "3023amanpreet@gmail.com",
+  "github": "https://github.com/3023amanpreet-art",
+  "linkedin": "https://www.linkedin.com/in/amanpreet-kaur-9a137b377",
+  "instagram": "https://www.instagram.com/amanpreet__0230",
+  "photoUrl": "/members/AmanpreetKaur.jpg",
+  "currentPosition": "PR Lead",
+  "formerPosition": "",
+  "batchYear": "2025",
+  "category": "Leads",
+  "badge": "PR Lead"
+},
   {
     "name": "ARYAN PARICHHA",
     "email": "aryanonesix@gmail.com",
@@ -274,36 +251,6 @@
     "category": "secretaries",
     "badge": "EVENT SECRETARY",
     "imagePosition": "center 20%"
-  },
-  {
-    "name": "SHIVAM TANDON",
-    "email": "shivamtandonn@gmail.com",
-    "github": "https://github.com/tShivam25",
-    "linkedin": "https://www.linkedin.com/in/tshivam25",
-    "instagram": "",
-    "photoUrl": "/members/shivam_tandon.jpg",
-    "currentPosition": "Vice President (PR) - Nextronix",
-    "formerPosition": "",
-    "batchYear": "2025",
-    "category": "leads",
-    "badge": "NEXTRONIX VP"
-  },
-  
-   
- 
-  {
-    "name": "SRI SAI SOUMYAJIT",
-    "email": "srisaisoumyajit@gmail.com",
-    "github": "https://github.com/srisaisoumyajit-lgtm",
-    "linkedin": "https://www.linkedin.com/in/sri-sai-soumyajit-534394382/",
-    "instagram": "https://www.instagram.com/ro.ny2359/",
-    "photoUrl": "/members/SRI_SAI_SOUMYAJIT.png",
-    "currentPosition": "Vice President (Gnosvia)",
-    "formerPosition": "",
-    "batchYear": "2025",
-    "category": "leads",
-    "badge": "GNOSVIA VP",
-    "imagePosition": "center 30%"
   },
   {
     "name": "ROHIT RANA",

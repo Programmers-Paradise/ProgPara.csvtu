@@ -184,14 +184,8 @@ export function Footer() {
 
             <div className="space-y-4">
               <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#1A1729] border-2 border-[#7C3AED] shadow-[3px_3px_0px_#7C3AED]">
-                <Image
-                  src="/ppts.png"
-                  alt="PPTS Logo"
-                  width={24}
-                  height={24}
-                  className="object-contain"
-                />
-                <span className="text-[#7C3AED] font-mono text-sm font-bold">✕</span>
+               
+                
                 <Image
                   src="/csvtu-logo.png"
                   alt="CSVTU Logo"

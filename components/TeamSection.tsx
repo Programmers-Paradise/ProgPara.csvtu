@@ -393,6 +393,19 @@ export function TeamSection() {
                     </a>
                   ) : null}
 
+                  {member.github && member.github !== "#" ? (
+                    <a
+                      href={member.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                      aria-label="GitHub Profile"
+                      title="GitHub Profile"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </a>
+                  ) : null}
+
                   {member.linkedin && member.linkedin !== "#" ? (
                     <a
                       href={member.linkedin}
@@ -403,6 +416,19 @@ export function TeamSection() {
                       title="LinkedIn Profile"
                     >
                       <LinkedinIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </a>
+                  ) : null}
+
+                  {member.instagram && member.instagram !== "#" ? (
+                    <a
+                      href={member.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 sm:p-2 bg-[#1A1729] rounded-lg sm:rounded-xl border border-[#7C3AED]/40 text-[#C4B5FD] hover:bg-[#7C3AED] hover:text-white transition-all cursor-pointer shadow-sm"
+                      aria-label="Instagram Profile"
+                      title="Instagram Profile"
+                    >
+                      <InstagramIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </a>
                   ) : null}
                 </div>
