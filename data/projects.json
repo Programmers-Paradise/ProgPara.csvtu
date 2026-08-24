@@ -1,10 +1,10 @@
 [
   {
     "id": "annie-knn",
-    "tag": "// PROJECT 01",
+    "tag": "// GNOSVIA / Matrix",
     "status": "OPEN SOURCE / PYPI",
     "title": "Annie — Rust k-NN Search Engine",
-    "description": "A lightning-fast, Rust-powered Approximate & Exact Nearest Neighbor library for Python. Features SIMD acceleration, HNSW indexing, thread-safety, GPU acceleration, zero-copy NumPy integration, and on-disk persistence.",
+    "description": "A lightning-fast, Rust-powered Approximate & Exact Nearest Neighbor vector search library for Python. Features SIMD acceleration, HNSW indexing, PyO3 bindings, CUDA GPU acceleration, and zero-copy NumPy integration.",
     "tech": ["Rust", "Python", "SIMD", "PyO3", "CUDA", "HNSW"],
     "metrics": [
       { "label": "GitHub Stars", "val": "27 ⭐" },
@@ -16,7 +16,7 @@
   },
   {
     "id": "dskit-ml",
-    "tag": "// PROJECT 02",
+    "tag": "// Matrix / ML",
     "status": "OPEN SOURCE / PYPI",
     "title": "DsKit — Unified Data Science & ML Framework",
     "description": "A comprehensive, community-driven Python wrapper library (Ak-dskit) containing 221+ functions that simplify end-to-end Data Science & Machine Learning pipelines into intuitive 1-line commands with SHAP explainability and AutoML.",
@@ -28,5 +28,50 @@
     ],
     "liveUrl": "https://github.com/Programmers-Paradise/DsKit",
     "previewType": "dashboard"
+  },
+  {
+    "id": "rag-assistant",
+    "tag": "// GNOSVIA / AI",
+    "status": "CURRENT WORK",
+    "title": "AI Knowledge Assistant — RAG System",
+    "description": "Retrieval-Augmented Generation (RAG) system capable of processing academic documents, performing semantic vector search, and generating context-aware answers using embeddings, vector databases, LangChain, and Large Language Models.",
+    "tech": ["Python", "LangChain", "Vector DB", "LLMs", "RAG", "Embeddings"],
+    "metrics": [
+      { "label": "Architecture", "val": "RAG Pipeline" },
+      { "label": "Search", "val": "Semantic" },
+      { "label": "Context", "val": "LLM Aware" }
+    ],
+    "liveUrl": "#",
+    "previewType": "analytics"
+  },
+  {
+    "id": "smart-contract-auditor",
+    "tag": "// AEGIS / CYBERSEC",
+    "status": "CURRENT WORK",
+    "title": "Smart Contract Vulnerability & Audit Analysis",
+    "description": "Security audit engine examining Ethereum and Solidity smart contracts for critical flaws like reentrancy attacks, integer overflows, and access control bugs to protect decentralized campus applications.",
+    "tech": ["Solidity", "Ethereum", "Web3.js", "Security Audit", "Cryptography"],
+    "metrics": [
+      { "label": "Security", "val": "Zero Critical" },
+      { "label": "Audit Type", "val": "Solidity Bytecode" },
+      { "label": "Defense", "val": "AEGIS Cipher" }
+    ],
+    "liveUrl": "#",
+    "previewType": "dashboard"
+  },
+  {
+    "id": "algo-arena-platform",
+    "tag": "// ACE / CP CONTESTS",
+    "status": "OFFICIAL PLATFORM",
+    "title": "Algo Arena — College CP Contest Platform",
+    "description": "Official competitive programming contest judge & arena platform for CSVTU, hosting Inter-College Techfest competitions and Intra-College algorithmic speed contests with real-time leaderboards.",
+    "tech": ["C++20", "Algorithms", "Dynamic Programming", "Contest Judge", "Graph Theory"],
+    "metrics": [
+      { "label": "Contests Held", "val": "3 Contests" },
+      { "label": "Official", "val": "Algo Arena" },
+      { "label": "Testcases", "val": "100/100 Passed" }
+    ],
+    "liveUrl": "#",
+    "previewType": "analytics"
   }
 ]

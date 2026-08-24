@@ -50,14 +50,16 @@ export function HeroSection({ isLoaderFinished = true }: HeroSectionProps) {
       return;
     }
 
-    setCurrentSlideIndex(0);
+    // The first slide (PPTS Logo) displays for 2000ms after loader exit,
+    // allowing the user to immediately witness the slideshow transition before scrolling!
+    const delay = currentSlideIndex === 0 ? 2000 : 3200;
 
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setCurrentSlideIndex((prev) => (prev + 1) % slideshowItems.length);
-    }, 4000);
+    }, delay);
 
-    return () => clearInterval(timer);
-  }, [isLoaderFinished, slideshowItems.length]);
+    return () => clearTimeout(timer);
+  }, [isLoaderFinished, currentSlideIndex, slideshowItems.length]);
 
   // Preload all gallery slideshow images into browser cache immediately on mount
   useEffect(() => {

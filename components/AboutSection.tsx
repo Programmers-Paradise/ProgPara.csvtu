@@ -12,73 +12,73 @@ import {
 const aboutCards = [
   {
     id: "card_01",
-    tag: "STUDENT MENTORSHIP",
+    tag: "GNOSVIA & AEGIS DOMAINS",
     icon: Compass,
-    title: "THE APPROACH",
+    title: "ARTIFICIAL INTELLIGENCE & SECURITY",
     mainText:
-      "We integrate junior developers directly into live, production-ready systems designed to solve actual campus challenges.",
+      "Engineering RAG pipelines, emotion-aware virtual companions, smart contract auditing engines, and keylogger defense research.",
     subText:
-      "Under the active guidance of senior peer developers (TE and BE leads), juniors gain early hands-on industry exposure while seniors sharpen engineering leadership.",
+      "Our specialized domain sub-teams (NLP, Multimodal AI, CV, Research & Optimization, Security & Audit) build intelligent and resilient campus systems.",
     terminalText: [
-      "~ COLLABORATIVE STRUCTURE:",
-      ">> JUNIORS OPERATE WITH REAL SYSTEMS",
-      ">> SENIORS ARCHITECT AND LEAD MODULES",
-      ">> PROJECTS YIELD STABLE CAMPUS SOLUTIONS",
+      "~ GNOSVIA & AEGIS DOMAIN MATRIX:",
+      ">> RAG PIPELINES & LLM KNOWLEDGE SYSTEMS",
+      ">> VIRTUAL FRIEND EMOTION-AWARE CV ENGINE",
+      ">> SOLIDITY SMART CONTRACT AUDITS & CTFs",
     ],
   },
   {
     id: "card_02",
-    tag: "OUR METHODOLOGY",
+    tag: "ACE & MATRIX CLUBS",
     icon: Cpu,
-    title: "PRECISION",
+    title: "ALGO ARENA & OPEN SOURCE SYSTEMS",
     mainText:
-      "PPTS operates as an engineering hub focused on stable, high-performance web systems. Rather than simulated code exercises, we deliver production-level infrastructure.",
+      "Hosting Algo Arena — CSVTU's official college competitive programming contest series — alongside community open-source tooling.",
     subText:
-      "Every line of code and UI component serves active requirements. We design clean architecture without unnecessary bulk.",
+      "ACE trains engineers for ICPC regionals, Codeforces divisions, and algorithmic speed, while Matrix drives open-source package contributions.",
     details: [
       {
-        heading: "01. FUNCTIONAL INTENT",
-        desc: "Every component serves active requirements with minimal overhead.",
+        heading: "01. ALGO ARENA CONTESTS",
+        desc: "Inter-College Techfest championships & Intra-College algorithmic speed contests.",
       },
       {
-        heading: "02. RESILIENT ARCHITECTURE",
-        desc: "Secure data models, high availability, and long-term maintainability.",
+        heading: "02. OPEN SOURCE TOOLING",
+        desc: "Community libraries, PyPI packages, Git workflows, and CI/CD automation.",
       },
     ],
   },
   {
     id: "card_03",
-    tag: "DEVELOPMENT LIFECYCLE",
+    tag: "NEXTRONIX & ROBOTICS",
     icon: Layers,
-    title: "PRODUCTION PIPELINE",
+    title: "HARDWARE, IOT & EMBEDDED FIRMWARE",
     mainText:
-      "We follow industry-standard Git flow, CI/CD automated deployments, peer code reviews, and containerized staging environments.",
+      "Building hardware prototypes, ESP32 IoT sensors, ROS-based autonomous delivery robots, and micro-controller embedded systems.",
     subText:
-      "Student teams experience real software lifecycle practices — from sprint planning and architectural RFCs to zero-downtime production deployments.",
+      "Students transition from high-level software down to bare-metal C++ firmware, PCB schematics, and MQTT sensor networks.",
     terminalText: [
-      "~ SOCIETY DEVELOPMENT PIPELINE:",
-      ">> LINTING & TYPECHECKS PASSED",
-      ">> CONTAINERIZED STAGING ENVIRONMENT READY",
-      ">> ZERO-DOWNTIME PRODUCTION DISPATCH",
+      "~ NEXTRONIX FIRMWARE CONSOLE:",
+      ">> ESP32 FLASH WRITTEN @ 115200 BAUD",
+      ">> ROS ROBOTIC NAVIGATION ACTIVE",
+      ">> MQTT TELEMETRY STREAMING LIVE",
     ],
   },
   {
     id: "card_04",
-    tag: "INSTITUTIONAL IMPACT",
+    tag: "INSTITUTIONAL INTEGRATION",
     icon: ShieldCheck,
-    title: "CAMPUS INTEGRATION",
+    title: "CSVTU ECOSYSTEM & CAMPUS IMPACT",
     mainText:
-      "Building scalable digital infrastructure across CSVTU university teaching departments, hostels, libraries, and administrative units.",
+      "Architecting high-availability digital infrastructure across university departments, hostels, central library, and student portals.",
     subText:
-      "Our systems handle peak academic registration loads and campus utility services with 99.9% uptime reliability.",
+      "Our production applications serve thousands of CSVTU students with role-based security, 99.9% uptime, and zero-downtime deployments.",
     details: [
       {
-        heading: "01. HIGHEST SECURITY",
-        desc: "Encrypted data layers, role-based access control, and audited APIs.",
+        heading: "01. ZERO-TRUST SECURITY",
+        desc: "Encrypted data layers, role-based access control, smart contract verification, and audited APIs.",
       },
       {
-        heading: "02. SCALABLE INFRASTRUCTURE",
-        desc: "Distributed caching and database indexing engineered for campus scale.",
+        heading: "02. CAMPUS INFRASTRUCTURE",
+        desc: "Automated contest judge engines, library reservation systems, and grievance portals.",
       },
     ],
   },

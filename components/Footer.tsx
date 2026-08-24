@@ -23,9 +23,77 @@ import {
   GitTreeOpenSource,
 } from "@/components/DoodleIllustrations";
 
+import clubsData from "@/data/clubs.json";
+import membersData from "@/data/members.json";
+
+function getDynamicMemberCount(): number {
+  const memberSet = new Set<string>();
+
+  // 1. Add active members from members.json (excluding former position holders & pure mentors)
+  if (Array.isArray(membersData)) {
+    membersData.forEach((m: any) => {
+      const isFormer =
+        m.category === "mentors" ||
+        m.category === "former" ||
+        (m.formerPosition &&
+          (!m.currentPosition ||
+            m.currentPosition.toLowerCase().includes("advisor")));
+
+      if (!isFormer && m.name && typeof m.name === "string" && m.name.trim() !== "") {
+        memberSet.add(m.name.trim().toLowerCase());
+      }
+    });
+  }
+
+  // 2. Add current active club leads and subteams from clubs.json
+  if (Array.isArray(clubsData)) {
+    clubsData.forEach((club: any) => {
+      if (club.lead?.name && club.lead.name.trim() !== "") {
+        memberSet.add(club.lead.name.trim().toLowerCase());
+      }
+      if (club.coLead?.name && club.coLead.name.trim() !== "") {
+        memberSet.add(club.coLead.name.trim().toLowerCase());
+      }
+      if (club.coLead2?.name && club.coLead2.name.trim() !== "") {
+        memberSet.add(club.coLead2.name.trim().toLowerCase());
+      }
+
+      if (Array.isArray(club.members)) {
+        club.members.forEach((mem: any) => {
+          const name = typeof mem === "string" ? mem : mem.name;
+          if (name && name.trim() !== "") {
+            memberSet.add(name.trim().toLowerCase());
+          }
+        });
+      }
+
+      if (Array.isArray(club.teams)) {
+        club.teams.forEach((t: any) => {
+          if (Array.isArray(t.members)) {
+            t.members.forEach((m: string) => {
+              if (m && m.trim() !== "") memberSet.add(m.trim().toLowerCase());
+            });
+          }
+        });
+      }
+    });
+  }
+
+  const clubStatsSum = Array.isArray(clubsData)
+    ? clubsData.reduce(
+        (acc: number, club: any) => acc + (club.stats?.membersCount || 0),
+        0
+      )
+    : 0;
+
+  return Math.max(memberSet.size, clubStatsSum);
+}
+
 export function Footer() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const totalCommunityMembers = getDynamicMemberCount();
 
   const PRIMARY_EMAIL = "programmers.paradise.utd@csvtu.ac.in";
   
@@ -87,7 +155,7 @@ export function Footer() {
               <span>CSVTU UTD MAIN CAMPUS</span>
             </span>
             <span>✦</span>
-            <span>⚡ 50+ COMMUNITY MEMBERS</span>
+            <span>⚡ {totalCommunityMembers}+ COMMUNITY MEMBERS</span>
             <span>✦</span>
             <span>🚀 ACTIVE STUDENT PROJECTS</span>
           </div>

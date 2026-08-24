@@ -94,15 +94,15 @@
       },
       {
         "name": "R&O Team",
-        "mentors": ["Sharad Singh Thakur (6th Sem)", "Abhinav Shukla (6th Sem)"],
-        "members": [
-          "Sanjay Singh (7th Sem)",
-          "Bhagyrashri Sahu (7th Sem)"
-        ]
+        "mentors": [
+          "Sharad Singh Thakur ( 7th Sem)",
+          "Abhinav Shukla ( 7th Sem)"
+        ],
+        "members": ["Sanjay Singh (7th Sem)", "Bhagyrashri Sahu (7th Sem)"]
       },
       {
         "name": "CV Team",
-        "mentors": ["Abhinav Shukla (6th Sem)"],
+        "mentors": ["Abhinav Shukla ( 7th Sem)"],
         "members": [
           "Deepesh Batra (5th Sem)",
           "Peehu Agrawal (7th Sem)",
@@ -207,7 +207,7 @@
     ],
     "meetingSchedule": "",
     "stats": {
-      "membersCount": 23,
+      "membersCount": 17,
       "activeProjects": 6,
       "workshops": 8,
       "rankOrMetric": "10+ Hardware Builds"
@@ -242,18 +242,42 @@
       "email": ""
     },
     "members": [],
+    "teams": [
+      {
+        "name": "Technical Team",
+        "mentors": [],
+        "members": [
+          "Devashish Gayakwad (3rd Sem)",
+          "Vaibhav Sonwani (3rd Sem)",
+          "Jivesh Kumar Verma (3rd Sem)",
+          "Antra Singh (3rd Sem)",
+          "Avani Dewan (3rd Sem)",
+          "Chatika Nirmal (3rd Sem)",
+          "Harshit Kumar (3rd Sem)",
+          "Sintu Hazarika (5th Sem)",
+          "Rohit Kumar (5th Sem)",
+          "Anuj (3rd Sem)",
+          "Sarthak Dewangan (3rd Sem)",
+          "Abhishek Anand (5th Sem)"
+        ]
+      },
+      {
+        "name": "PR Team",
+        "mentors": [],
+        "members": ["Neha Tirkey (3rd Sem)", "Pankaj Kumar Mahipal (3rd Sem)"]
+      }
+    ],
     "upcomingEvents": [
       {
-        "title": "",
-        "date": "",
-        "type": ""
+        "title": "ESP32 & IoT Telemetry Workshop",
+        "date": "Coming Soon",
+        "type": "Hardware Workshop"
       }
     ],
     "activeProjectsList": [
-     
       {
         "title": "Campus Delivery Robot",
-        "desc": "Autonomous robot for on-campus package delivery",
+        "desc": "Autonomous robot for on-campus package delivery using ROS and ESP32 motor drivers",
         "status": "LIVE"
       }
     ],
@@ -553,12 +577,8 @@
       "image": ""
     },
     "members": [],
-    "upcomingEvents": [
-    
-    ],
-    "activeProjectsList": [
-      
-    ],
+    "upcomingEvents": [],
+    "activeProjectsList": [],
     "terminalSnippet": {
       "header": "MATRIX OPEN SOURCE BUILD STREAM",
       "lines": [
