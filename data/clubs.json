@@ -276,9 +276,19 @@
     ],
     "activeProjectsList": [
       {
+        "title": "Arduino LED Sequence & Pattern Controller",
+        "desc": "Programmable LED lighting patterns using digital output control, GPIO programming, timing logic, and embedded C/C++",
+        "status": "EMBEDDED BUILD"
+      },
+      {
+        "title": "Autonomous Obstacle Avoidance Robot",
+        "desc": "4-Wheel autonomous robotic vehicle with HC-SR04 ultrasonic distance scanning and L298N motor driver navigation",
+        "status": "HARDWARE SYSTEM"
+      },
+      {
         "title": "Campus Delivery Robot",
         "desc": "Autonomous robot for on-campus package delivery using ROS and ESP32 motor drivers",
-        "status": "LIVE"
+        "status": "DEVELOPMENT"
       }
     ],
     "terminalSnippet": {

@@ -1,6 +1,74 @@
 [
   {
+    "id": "arduino-led-controller",
+    "projectNumber": "01",
+    "wing": "NEXTRONIX",
+    "tag": "// NEXTRONIX / ROBOTICS & IoT",
+    "status": "EMBEDDED BUILD",
+    "title": "Arduino LED Sequence & Pattern Controller",
+    "description": "An Arduino-based LED control project that demonstrates programmable lighting patterns using multiple LEDs connected through a breadboard. The system drives LEDs in sequential and animated patterns, demonstrating digital output control, GPIO programming, timing logic, and fundamental embedded-system concepts.",
+    "tech": [
+      "Arduino Uno",
+      "LEDs",
+      "Resistors",
+      "Breadboard",
+      "Jumper Wires",
+      "Embedded C/C++"
+    ],
+    "metrics": [
+      { "label": "Microcontroller", "val": "ATmega328P" },
+      { "label": "GPIO Logic", "val": "Digital Out" },
+      { "label": "Pattern Modes", "val": "Sequential" }
+    ],
+    "liveUrl": "#",
+    "previewType": "hardware",
+    "mediaFolder": "/projects-nx/project1",
+    "coverImage": "/projects-nx/project1/img1.jpg",
+    "videoUrl": "/projects-nx/project1/video1.mp4",
+    "galleryImages": [
+      "/projects-nx/project1/img1.jpg"
+    ],
+    "hasVideo": true,
+    "hasGallery": false
+  },
+  {
+    "id": "autonomous-obstacle-robot",
+    "projectNumber": "02",
+    "wing": "NEXTRONIX",
+    "tag": "// NEXTRONIX / ROBOTICS & IoT",
+    "status": "ROBOTICS & IOT",
+    "title": "Autonomous Obstacle Avoidance Robot",
+    "description": "A four-wheel autonomous robotic vehicle built around an Arduino microcontroller and ultrasonic distance sensing. The ultrasonic sensor continuously measures the distance ahead, while a servo-mounted sensor can scan the surroundings. When an obstacle is detected, the robot evaluates the available path and controls its motors through a motor-driver module to change direction and continue moving autonomously.",
+    "tech": [
+      "Arduino",
+      "HC-SR04 Ultrasonic Sensor",
+      "Servo Motor",
+      "DC Gear Motors",
+      "Motor Driver",
+      "4-Wheel Chassis",
+      "Battery Pack",
+      "Embedded C/C++"
+    ],
+    "metrics": [
+      { "label": "Sensors", "val": "HC-SR04" },
+      { "label": "Drivetrain", "val": "4WD Chassis" },
+      { "label": "Navigation", "val": "Autonomous" }
+    ],
+    "liveUrl": "#",
+    "previewType": "hardware",
+    "mediaFolder": "/projects-nx/project2",
+    "coverImage": "/projects-nx/project2/img1.jpg",
+    "galleryImages": [
+      "/projects-nx/project2/img1.jpg",
+      "/projects-nx/project2/img2.jpg"
+    ],
+    "hasVideo": false,
+    "hasGallery": true
+  },
+  {
     "id": "annie-knn",
+    "projectNumber": "03",
+    "wing": "GNOSVIA",
     "tag": "// GNOSVIA / Matrix",
     "status": "OPEN SOURCE / PYPI",
     "title": "Annie — Rust k-NN Search Engine",
@@ -16,6 +84,8 @@
   },
   {
     "id": "dskit-ml",
+    "projectNumber": "04",
+    "wing": "MATRIX",
     "tag": "// Matrix / ML",
     "status": "OPEN SOURCE / PYPI",
     "title": "DsKit — Unified Data Science & ML Framework",
@@ -31,6 +101,8 @@
   },
   {
     "id": "rag-assistant",
+    "projectNumber": "05",
+    "wing": "GNOSVIA",
     "tag": "// GNOSVIA / AI",
     "status": "CURRENT WORK",
     "title": "AI Knowledge Assistant — RAG System",
@@ -46,6 +118,8 @@
   },
   {
     "id": "smart-contract-auditor",
+    "projectNumber": "06",
+    "wing": "AEGIS",
     "tag": "// AEGIS / CYBERSEC",
     "status": "CURRENT WORK",
     "title": "Smart Contract Vulnerability & Audit Analysis",
@@ -61,6 +135,8 @@
   },
   {
     "id": "algo-arena-platform",
+    "projectNumber": "07",
+    "wing": "ACE",
     "tag": "// ACE / CP CONTESTS",
     "status": "OFFICIAL PLATFORM",
     "title": "Algo Arena — College CP Contest Platform",
