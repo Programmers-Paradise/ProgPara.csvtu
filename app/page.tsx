@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { ZoomBackground } from "@/components/ZoomBackground";
+import { ScrollGraphicalAnimation } from "@/components/ScrollGraphicalAnimation";
 import { LoaderOverlay } from "@/components/LoaderOverlay";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgressNav } from "@/components/ScrollProgressNav";
@@ -16,6 +17,7 @@ import { GallerySection } from "@/components/GallerySection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
+import { ClickSoundEffects } from "@/components/ClickSoundEffects";
 import { ReturnToTop } from "@/components/ReturnToTop";
 import { BackgroundMusic } from "@/components/BackgroundMusic";
 
@@ -47,11 +49,17 @@ export default function Home() {
       {/* Custom Spring Follower Cursor */}
       <CustomCursor />
 
+      {/* Global Interactive Button Click Sound Effects */}
+      <ClickSoundEffects />
+
       {/* Sticky Scroll Progress Bar & Floating Dot Navigation */}
       <ScrollProgressNav activeSection={activeSection} setActiveSection={setActiveSection} />
 
       {/* Background zoom on scroll */}
       <ZoomBackground />
+
+      {/* Interactive scroll-driven graphical animations & code stream */}
+      <ScrollGraphicalAnimation />
 
       {/* Interactive canvas loading screen with explicit Enter button */}
       <LoaderOverlay onEnter={handleLoaderEnter} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 export const NAV_SECTIONS = [
   { id: "home", label: "Home" },
@@ -20,37 +21,9 @@ interface ScrollProgressNavProps {
 }
 
 export function ScrollProgressNav({ activeSection, setActiveSection }: ScrollProgressNavProps) {
-  const progressBarRef = useRef<HTMLDivElement>(null);
-
-  // Ultra-Smooth Continuous Scroll Progress Tracking (requestAnimationFrame + native CSS scroll timeline)
-  useEffect(() => {
-    let ticking = false;
-
-    const updateProgress = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0 && progressBarRef.current) {
-        const progress = Math.min(1, Math.max(0, window.scrollY / totalHeight));
-        progressBarRef.current.style.transform = `scaleX(${progress})`;
-      }
-      ticking = false;
-    };
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateProgress);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", updateProgress, { passive: true });
-    updateProgress(); // Initial execution
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", updateProgress);
-    };
-  }, []);
+  // Ultra-Smooth Continuous Scroll Progress Tracking (Framer Motion)
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   // Intersection Observer for Active Section Detection
   useEffect(() => {
@@ -95,10 +68,9 @@ export function ScrollProgressNav({ activeSection, setActiveSection }: ScrollPro
         aria-hidden="true"
         className="fixed top-0 left-0 right-0 h-[3.5px] bg-[#12111A] z-[100] pointer-events-none"
       >
-        <div
-          ref={progressBarRef}
-          className="h-full w-full bg-gradient-to-r from-[#7C3AED] via-[#C4B5FD] to-[#7C3AED] shadow-[0_0_12px_rgba(167,139,250,0.9)] origin-center will-change-transform scroll-progress-fill"
-          style={{ transform: "scaleX(0)" }}
+        <motion.div
+          className="h-full w-full bg-gradient-to-r from-[#7C3AED] via-[#C4B5FD] to-[#7C3AED] shadow-[0_0_12px_rgba(167,139,250,0.9)] origin-left will-change-transform scroll-progress-fill"
+          style={{ scaleX }}
         />
       </div>
 

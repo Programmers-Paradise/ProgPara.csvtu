@@ -47,6 +47,9 @@ import {
   DoodleArrow,
   DoodleSparkle,
 } from "@/components/DoodleIllustrations";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { BorderBeam } from "@/components/BorderBeam";
+import { AnimatedStatCounter } from "@/components/AnimatedStatCounter";
 
 export interface ClubMember {
   name: string;
@@ -562,63 +565,65 @@ Submitted via ProgPara Technical Society Portal
                     </div>
                   )}
 
-                  <button
-                    onClick={() => setActiveClubId(club.id)}
-                    className={`w-full p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all flex flex-col items-center gap-1.5 sm:gap-3 cursor-pointer text-center relative ${
-                      isActive
-                        ? "scale-105"
-                        : "hover:scale-102 opacity-80 hover:opacity-100"
-                    }`}
-                    style={{
-                      backgroundColor: isActive
-                        ? `${club.accentColor}20`
-                        : "#1A1729",
-                      borderColor: isActive
-                        ? club.accentColor
-                        : "rgba(124, 58, 237, 0.4)",
-                      boxShadow: isActive
-                        ? `0 0 25px ${club.accentColor}40, 3px 3px 0px ${club.accentColor}`
-                        : "none",
-                    }}
-                  >
-                    {/* Node Logo Container */}
-                    <div
-                      className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#12111A] border-2 p-1.5 sm:p-2 flex items-center justify-center relative"
-                      style={{ borderColor: club.accentColor }}
+                  <Tilt3DCard maxTilt={14} glareColor={`${club.accentColor}35`}>
+                    <button
+                      onClick={() => setActiveClubId(club.id)}
+                      className={`w-full p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all flex flex-col items-center gap-1.5 sm:gap-3 cursor-pointer text-center relative ${
+                        isActive
+                          ? "scale-105"
+                          : "hover:scale-102 opacity-80 hover:opacity-100"
+                      }`}
+                      style={{
+                        backgroundColor: isActive
+                          ? `${club.accentColor}20`
+                          : "#1A1729",
+                        borderColor: isActive
+                          ? club.accentColor
+                          : "rgba(124, 58, 237, 0.4)",
+                        boxShadow: isActive
+                          ? `0 0 25px ${club.accentColor}40, 3px 3px 0px ${club.accentColor}`
+                          : "none",
+                      }}
                     >
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={club.logo}
-                        alt={club.name}
-                        className="w-full h-full object-contain filter drop-shadow"
-                      />
-                      {isActive && (
-                        <span
-                          className="absolute -top-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center text-[8px] sm:text-[9px] text-black font-black"
-                          style={{ backgroundColor: club.accentColor }}
-                        >
-                          ✓
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-center gap-1">
-                        <span className="text-[10px] sm:text-xs font-black uppercase text-[#F5F3FF]">
-                          {club.name}
-                        </span>
-                        {isAce && (
-                          <span className="text-[7px] sm:text-[8px] font-mono font-bold bg-[#F59E0B] text-black px-1 rounded">
-                            PARENT
+                      {/* Node Logo Container */}
+                      <div
+                        className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#12111A] border-2 p-1.5 sm:p-2 flex items-center justify-center relative"
+                        style={{ borderColor: club.accentColor }}
+                      >
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={club.logo}
+                          alt={club.name}
+                          className="w-full h-full object-contain filter drop-shadow"
+                        />
+                        {isActive && (
+                          <span
+                            className="absolute -top-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center text-[8px] sm:text-[9px] text-black font-black"
+                            style={{ backgroundColor: club.accentColor }}
+                          >
+                            ✓
                           </span>
                         )}
                       </div>
-                      <span className="text-[9px] sm:text-[10px] font-mono text-[#9C94B8] block truncate max-w-[90px] sm:max-w-[120px]">
-                        {club.badge}
-                      </span>
-                    </div>
-                  </button>
+
+                      <div>
+                        <div className="flex items-center justify-center gap-1">
+                          <span className="text-[10px] sm:text-xs font-black uppercase text-[#F5F3FF]">
+                            {club.name}
+                          </span>
+                          {isAce && (
+                            <span className="text-[7px] sm:text-[8px] font-mono font-bold bg-[#F59E0B] text-black px-1 rounded">
+                              PARENT
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-[9px] sm:text-[10px] font-mono text-[#9C94B8] block truncate max-w-[90px] sm:max-w-[120px]">
+                          {club.badge}
+                        </span>
+                      </div>
+                    </button>
+                  </Tilt3DCard>
                 </div>
               );
             })}
@@ -638,6 +643,9 @@ Submitted via ProgPara Technical Society Portal
             boxShadow: `6px 6px 0px ${activeClub.accentColor}`,
           }}
         >
+          {/* Moving Neon Light Trace Beam */}
+          <BorderBeam size={240} duration={6} colorFrom={activeClub.accentColor} colorTo="#8B5CF6" />
+
           {/* Top Stage Controls */}
           <div className="flex items-center justify-between border-b-2 border-white/10 pb-4 sm:pb-6 mb-6 sm:mb-8 relative z-20">
             <div className="flex items-center gap-3">
@@ -748,7 +756,7 @@ Submitted via ProgPara Technical Society Portal
                 <div className="flex items-center gap-6 pt-3 pb-3 border-y border-white/10">
                   <div className="flex items-baseline gap-2 font-mono">
                     <span className="text-3xl font-black text-[#F5F3FF]">
-                      {activeClub.stats.membersCount}
+                      <AnimatedStatCounter value={`${activeClub.stats.membersCount}+`} />
                     </span>
                     <span className="text-xs font-black text-[#9C94B8] uppercase">
                       MEMBERS
@@ -757,7 +765,7 @@ Submitted via ProgPara Technical Society Portal
                   <div className="w-px h-8 bg-white/10" />
                   <div className="flex items-baseline gap-2 font-mono">
                     <span className="text-3xl font-black text-[#F5F3FF]">
-                      {activeClub.stats.activeProjects}
+                      <AnimatedStatCounter value={`${activeClub.stats.activeProjects}+`} />
                     </span>
                     <span className="text-xs font-black text-[#9C94B8] uppercase">
                       {activeClub.stats.projectsLabel || "PROJECTS"}

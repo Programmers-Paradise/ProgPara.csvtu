@@ -5,17 +5,10 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 export function ZoomBackground() {
   const { scrollYProgress } = useScroll();
 
-  // Spring physics smoothing for 60fps butter-smooth scroll inertia
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 26,
-    restDelta: 0.0001,
-  });
-
-  // Hardware-accelerated scale, opacity, and parallax Y transforms
-  const scale = useTransform(smoothProgress, [0, 1], [1, 1.75]);
-  const opacity = useTransform(smoothProgress, [0, 0.5, 1], [0.45, 0.65, 0.8]);
-  const y = useTransform(smoothProgress, [0, 1], ["0%", "8%"]);
+  // Hardware-accelerated scale, opacity, and parallax Y transforms (smoothed naturally by Lenis now)
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.75]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.45, 0.65, 0.8]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
 
   return (
     <div className="fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden bg-[#0A0A0F] transform-gpu">

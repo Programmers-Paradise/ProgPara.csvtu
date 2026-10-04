@@ -6,6 +6,8 @@ import { Layers, Grid, ExternalLink, ShieldCheck, Play, Image as ImageIcon, X, C
 import { CodeBracketsIcon, GithubIcon } from "@/components/Icons";
 import { DoodleTape, DoodleSparkle } from "@/components/DoodleIllustrations";
 import { ClickStack, ProjectItem } from "@/components/ClickStack";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
+import { AnimatedStatCounter } from "@/components/AnimatedStatCounter";
 import projectsData from "@/data/projects.json";
 
 const initialProjects = projectsData as ProjectItem[];
@@ -191,11 +193,11 @@ export function ProjectsSection() {
           {filteredProjects.map((project, idx) => {
             const isGitHub = project.liveUrl?.includes("github.com");
             return (
-              <div
-                key={project.id}
-                onClick={() => handleOpenModal(project)}
-                className="cartoon-box overflow-hidden flex flex-col justify-between relative bg-[#12111A] border-2 border-[#7C3AED]/70 rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0px_#7C3AED] hover:shadow-[10px_10px_0px_#A78BFA] hover:border-[#A78BFA] transition-all duration-300 group cursor-pointer"
-              >
+              <Tilt3DCard key={project.id} maxTilt={10} glareColor="rgba(167, 139, 250, 0.22)">
+                <div
+                  onClick={() => handleOpenModal(project)}
+                  className="cartoon-box overflow-hidden flex flex-col justify-between relative bg-[#12111A] border-2 border-[#7C3AED]/70 rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0px_#7C3AED] hover:shadow-[10px_10px_0px_#A78BFA] hover:border-[#A78BFA] transition-all duration-300 group cursor-pointer h-full"
+                >
                 {idx < 2 && (
                   <DoodleTape className="absolute -top-3 left-8 z-20 hidden sm:block scale-90" />
                 )}
@@ -271,7 +273,7 @@ export function ProjectsSection() {
                     {project.metrics.map((m) => (
                       <div key={m.label} className="text-center">
                         <p className="text-base sm:text-xl font-black text-[#C4B5FD] font-mono drop-shadow-[0_0_8px_rgba(196,181,253,0.4)]">
-                          {m.val}
+                          <AnimatedStatCounter value={m.val} />
                         </p>
                         <p className="text-[9px] sm:text-[10px] text-[#9C94B8] font-mono uppercase tracking-wider font-bold truncate">
                           {m.label}
@@ -329,8 +331,9 @@ export function ProjectsSection() {
                   </div>
                 </div>
               </div>
-            );
-          })}
+            </Tilt3DCard>
+          );
+        })}
         </div>
       )}
 

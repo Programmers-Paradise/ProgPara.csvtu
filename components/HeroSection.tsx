@@ -14,6 +14,7 @@ import {
   DoodleSparkle,
   DoodleTape,
 } from "@/components/DoodleIllustrations";
+import { BorderBeam } from "@/components/BorderBeam";
 
 interface HeroSectionProps {
   isLoaderFinished?: boolean;
@@ -26,6 +27,8 @@ export function HeroSection({ isLoaderFinished = true }: HeroSectionProps) {
   const [isHeroHovered, setIsHeroHovered] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [showDeptInitial, setShowDeptInitial] = useState(true);
+  const [isHoveredDept, setIsHoveredDept] = useState(false);
 
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -60,6 +63,17 @@ export function HeroSection({ isLoaderFinished = true }: HeroSectionProps) {
 
     return () => clearTimeout(timer);
   }, [isLoaderFinished, currentSlideIndex, slideshowItems.length]);
+
+  useEffect(() => {
+    if (isLoaderFinished) {
+      const timer = setTimeout(() => {
+        setShowDeptInitial(false);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [isLoaderFinished]);
+
+  const showDept = showDeptInitial || isHoveredDept;
 
   // Preload all gallery slideshow images into browser cache immediately on mount
   useEffect(() => {
@@ -125,6 +139,8 @@ export function HeroSection({ isLoaderFinished = true }: HeroSectionProps) {
           onMouseLeave={() => setIsHeroHovered(false)}
           className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 w-[98%] max-w-[1400px] card-glow rounded-2xl sm:rounded-3xl overflow-hidden z-20 border-2 border-[#7C3AED]/50 p-5 sm:p-10 lg:p-14 min-h-[580px]"
         >
+          {/* Moving Neon Light Trace Beam */}
+          <BorderBeam size={260} duration={6} colorFrom="#06B6D4" colorTo="#8B5CF6" />
           {/* Layer 0: Background Circuit Grid Texture (Base Surface Layer z-0) */}
           <motion.div
             animate={{
@@ -205,21 +221,64 @@ export function HeroSection({ isLoaderFinished = true }: HeroSectionProps) {
                 y: mousePos.y * 15,
               }}
               transition={{ type: "spring", stiffness: 120, damping: 18 }}
-              className="relative mb-4 sm:mb-6 z-30"
+              className="relative mb-4 sm:mb-6 z-30 cursor-pointer"
+              onMouseEnter={() => setIsHoveredDept(true)}
+              onMouseLeave={() => setIsHoveredDept(false)}
+              onClick={() => setIsHoveredDept(!isHoveredDept)}
             >
               {/* Doodle Tape Sticker */}
               <DoodleTape className="absolute -top-5 -left-5 z-40 hidden sm:block rotate-[-6deg]" />
 
-              <h1 className="text-3xl sm:text-6xl lg:text-8xl font-black text-[#F5F3FF] leading-[0.92] tracking-tight uppercase font-sans select-none drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]">
-                Programmers&apos; <br />
-                <span
-                  className="text-purple-gradient relative inline-block animate-glitch"
-                  data-text="Paradise."
-                >
-                  Paradise.
-                  <span className="absolute bottom-1 left-0 right-0 h-2.5 sm:h-3.5 bg-[#7C3AED]/35 rounded-full -z-10" />
-                </span>
-              </h1>
+              <AnimatePresence mode="wait">
+                {showDept ? (
+                  <motion.div
+                    key="dept-title"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                    className="flex items-center gap-4 sm:gap-6 lg:gap-8"
+                  >
+                    <Image
+                      src="/csvtu-logo.png"
+                      alt="CSVTU Logo"
+                      width={180}
+                      height={180}
+                      className="object-contain drop-shadow-[0_0_15px_rgba(167,139,250,0.6)] w-[90px] sm:w-[130px] lg:w-[160px] h-auto shrink-0"
+                    />
+                    <div className="flex flex-col justify-center items-start">
+                      <span className="text-xl sm:text-3xl lg:text-4xl font-black text-[#E2E8F0] leading-[1.1] tracking-tight uppercase font-sans select-none drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]">
+                        Department of
+                      </span>
+                      <span className="text-2xl sm:text-4xl lg:text-[3.5rem] font-black text-purple-gradient uppercase font-sans select-none drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] leading-[1.1] tracking-tighter py-1">
+                        Computer Science <span className="whitespace-nowrap">& Engg</span>
+                      </span>
+                      <span className="text-xl sm:text-3xl lg:text-4xl font-black text-[#E2E8F0] leading-[1.1] tracking-tight uppercase font-sans select-none drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]">
+                        CSVTU UTD
+                      </span>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="ppts-title"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <h1 className="text-3xl sm:text-6xl lg:text-8xl font-black text-[#F5F3FF] leading-[0.92] tracking-tight uppercase font-sans select-none drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)]">
+                      Programmers&apos; <br />
+                      <span
+                        className="text-purple-gradient relative inline-block animate-glitch"
+                        data-text="Paradise."
+                      >
+                        Paradise.
+                        <span className="absolute bottom-1 left-0 right-0 h-2.5 sm:h-3.5 bg-[#7C3AED]/35 rounded-full -z-10" />
+                      </span>
+                    </h1>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
 
             {/* Subtitle Paragraph */}

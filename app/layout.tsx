@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Orbitron, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
+import { LenisProvider } from "@/components/LenisProvider";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -41,7 +42,9 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/ppts.png" />
       </head>
       <body className="antialiased bg-[#0A0A0F] text-[#F5F3FF] selection:bg-[#A78BFA]/30">
-        {children}
+        <LenisProvider>
+          {children}
+        </LenisProvider>
       </body>
     </html>
   );

@@ -1,7 +1,41 @@
 [
   {
-    "id": "arduino-led-controller",
+    "id": "annie-knn",
     "projectNumber": "01",
+    "wing": "GNOSVIA",
+    "tag": "// GNOSVIA / Matrix",
+    "status": "OPEN SOURCE / PYPI",
+    "title": "Annie — Rust k-NN Search Engine",
+    "description": "A lightning-fast, Rust-powered Approximate & Exact Nearest Neighbor vector search library for Python. Features SIMD acceleration, HNSW indexing, PyO3 bindings, CUDA GPU acceleration, and zero-copy NumPy integration.",
+    "tech": ["Rust", "Python", "SIMD", "PyO3", "CUDA", "HNSW"],
+    "metrics": [
+      { "label": "GitHub Stars", "val": "27 ⭐" },
+      { "label": "Downloads", "val": "241.54k+" },
+      { "label": "Speed", "val": "SIMD / GPU" }
+    ],
+    "liveUrl": "https://github.com/Programmers-Paradise/Annie",
+    "previewType": "analytics"
+  },
+  {
+    "id": "dskit-ml",
+    "projectNumber": "02",
+    "wing": "MATRIX",
+    "tag": "// Matrix / ML",
+    "status": "OPEN SOURCE / PYPI",
+    "title": "DsKit — Unified Data Science & ML Framework",
+    "description": "A comprehensive, community-driven Python wrapper library (Ak-dskit) containing 221+ functions that simplify end-to-end Data Science & Machine Learning pipelines into intuitive 1-line commands with SHAP explainability and AutoML.",
+    "tech": ["Python", "Machine Learning", "AutoML", "SHAP", "XGBoost", "PyPI"],
+    "metrics": [
+      { "label": "PyPI Package", "val": "Ak-dskit" },
+      { "label": "Downloads", "val": "11k+" },
+      { "label": "Demo Suites", "val": "12 Demos" }
+    ],
+    "liveUrl": "https://github.com/Programmers-Paradise/DsKit",
+    "previewType": "dashboard"
+  },
+  {
+    "id": "arduino-led-controller",
+    "projectNumber": "03",
     "wing": "NEXTRONIX",
     "tag": "// NEXTRONIX / ROBOTICS & IoT",
     "status": "EMBEDDED BUILD",
@@ -33,7 +67,7 @@
   },
   {
     "id": "autonomous-obstacle-robot",
-    "projectNumber": "02",
+    "projectNumber": "04",
     "wing": "NEXTRONIX",
     "tag": "// NEXTRONIX / ROBOTICS & IoT",
     "status": "ROBOTICS & IOT",
@@ -64,40 +98,6 @@
     ],
     "hasVideo": false,
     "hasGallery": true
-  },
-  {
-    "id": "annie-knn",
-    "projectNumber": "03",
-    "wing": "GNOSVIA",
-    "tag": "// GNOSVIA / Matrix",
-    "status": "OPEN SOURCE / PYPI",
-    "title": "Annie — Rust k-NN Search Engine",
-    "description": "A lightning-fast, Rust-powered Approximate & Exact Nearest Neighbor vector search library for Python. Features SIMD acceleration, HNSW indexing, PyO3 bindings, CUDA GPU acceleration, and zero-copy NumPy integration.",
-    "tech": ["Rust", "Python", "SIMD", "PyO3", "CUDA", "HNSW"],
-    "metrics": [
-      { "label": "GitHub Stars", "val": "27 ⭐" },
-      { "label": "Downloads", "val": "241.54k+" },
-      { "label": "Speed", "val": "SIMD / GPU" }
-    ],
-    "liveUrl": "https://github.com/Programmers-Paradise/Annie",
-    "previewType": "analytics"
-  },
-  {
-    "id": "dskit-ml",
-    "projectNumber": "04",
-    "wing": "MATRIX",
-    "tag": "// Matrix / ML",
-    "status": "OPEN SOURCE / PYPI",
-    "title": "DsKit — Unified Data Science & ML Framework",
-    "description": "A comprehensive, community-driven Python wrapper library (Ak-dskit) containing 221+ functions that simplify end-to-end Data Science & Machine Learning pipelines into intuitive 1-line commands with SHAP explainability and AutoML.",
-    "tech": ["Python", "Machine Learning", "AutoML", "SHAP", "XGBoost", "PyPI"],
-    "metrics": [
-      { "label": "PyPI Package", "val": "Ak-dskit" },
-      { "label": "Downloads", "val": "11k+" },
-      { "label": "Demo Suites", "val": "12 Demos" }
-    ],
-    "liveUrl": "https://github.com/Programmers-Paradise/DsKit",
-    "previewType": "dashboard"
   },
   {
     "id": "rag-assistant",
