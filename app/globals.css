@@ -269,4 +269,12 @@ body {
 
 .animate-scanline {
   animation: scanlineSweep 7s ease-in-out infinite;
-}
+}
+.cartoon-card {
+  box-shadow: var(--cartoon-shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cartoon-card:hover {
+  box-shadow: var(--cartoon-shadow-hover);
+  transform: translate(-2px, -2px);
+}
