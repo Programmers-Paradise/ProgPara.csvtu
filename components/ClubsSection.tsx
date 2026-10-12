@@ -50,6 +50,7 @@ import {
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { BorderBeam } from "@/components/BorderBeam";
 import { AnimatedStatCounter } from "@/components/AnimatedStatCounter";
+import ClubMembersButton from "@/components/ClubMembersButton";
 
 export interface ClubMember {
   name: string;
@@ -875,6 +876,9 @@ Submitted via ProgPara Technical Society Portal
                 boxShadow: `8px 8px 0px ${activeClub.accentColor}`,
               }}
             >
+            <div className="flex justify-end mb-4 relative z-10">
+              <ClubMembersButton club={activeClub} />
+            </div>  
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-white/10 pb-6 mb-6">
                 <div>
                   <div className="sticker-tag mb-2 inline-flex">
